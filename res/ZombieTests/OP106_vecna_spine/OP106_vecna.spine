@@ -1,0 +1,5079 @@
+{
+"skeleton": { "hash": "B1DMUC8PCSs", "spine": "4.0.64", "x": -143.5, "y": -105.5, "width": 262.5, "height": 413 },
+"bones": [
+	{ "name": "root" },
+	{ "name": "Vecna_root", "parent": "root", "y": -85, "scaleX": 0.5, "scaleY": 0.5 },
+	{ "name": "Vecna/shadow", "parent": "Vecna_root" },
+	{ "name": "vecna_core", "parent": "Vecna_root", "x": -34.62, "y": 338.98 },
+	{ "name": "Vecna/hup", "parent": "vecna_core", "x": 3.09, "y": -10.74 },
+	{ "name": "Vecna/body", "parent": "Vecna/hup", "length": 102.77, "rotation": 86.66, "x": -1.62, "y": 25.46 },
+	{ "name": "Vecna/body3", "parent": "Vecna/body", "length": 169.64, "rotation": -0.42, "x": 104.43, "y": 0.95 },
+	{ "name": "Vecna/arm_upper_l", "parent": "Vecna/body3", "length": 145.99, "rotation": 155.75, "x": 94.04, "y": 121.61 },
+	{ "name": "Vecna/arm_lower_l", "parent": "Vecna/arm_upper_l", "length": 153.1, "rotation": 22.63, "x": 147.43, "y": -2.71 },
+	{ "name": "Vecna/fist_l", "parent": "Vecna/arm_lower_l", "x": 147.09, "y": -1.59 },
+	{ "name": "Vecna/arm_upper_r", "parent": "Vecna/body3", "length": 170.06, "rotation": -153.23, "x": 93.6, "y": -106.02 },
+	{ "name": "Vecna/arm_lower_r", "parent": "Vecna/arm_upper_r", "length": 118.74, "rotation": -21.04, "x": 171.54, "y": -1.74 },
+	{ "name": "Vecna/hand_r", "parent": "Vecna/arm_lower_r", "x": 121.84, "y": 0.92 },
+	{ "name": "Vecna/thumb_r", "parent": "Vecna/hand_r", "x": 17.45, "y": -15.28 },
+	{ "name": "Vecna/middle_finger_r", "parent": "Vecna/hand_r", "x": 143.05, "y": 19.15 },
+	{ "name": "Vecna/ring_finger_r", "parent": "Vecna/hand_r", "x": 119.23, "y": 35.6 },
+	{ "name": "Vecna/pinky_r", "parent": "Vecna/hand_r", "x": 90.19, "y": 27.22 },
+	{ "name": "Vecna/leg_upper_l", "parent": "Vecna/hup", "length": 134.58, "rotation": -97.66, "x": -48.18, "y": 32.72 },
+	{
+		"name": "Vecna/leg_lower_l",
+		"parent": "Vecna/leg_upper_l",
+		"length": 175.96,
+		"rotation": 0.98,
+		"x": 133.27,
+		"y": -1.67,
+		"scaleX": 1.2638
+	},
+	{ "name": "Vecna/foot_l", "parent": "Vecna/leg_lower_l", "rotation": -97.85, "x": 143.96, "y": -0.77, "transform": "onlyTranslation" },
+	{ "name": "Vecna/leg_upper_r", "parent": "Vecna/hup", "length": 144.93, "rotation": -87.4, "x": 61.83, "y": 33.21 },
+	{
+		"name": "Vecna/leg_lower_r",
+		"parent": "Vecna/leg_upper_r",
+		"length": 162.81,
+		"rotation": 1.78,
+		"x": 141.98,
+		"y": -0.6,
+		"scaleX": 1.2783
+	},
+	{ "name": "Vecna/foot_r", "parent": "Vecna/leg_lower_r", "rotation": -87.25, "x": 129.56, "y": -1.68, "transform": "onlyTranslation" },
+	{ "name": "Vecna/head", "parent": "Vecna/body3", "x": 128.48, "y": 9.48 },
+	{ "name": "Vecna/jaw", "parent": "Vecna/head", "length": 96.29, "rotation": -175.19, "x": 34.39, "y": -22.64 },
+	{ "name": "Vecna/brows", "parent": "Vecna/head", "x": 88.14, "y": -15.11 },
+	{ "name": "Vecna/eye", "parent": "Vecna/head", "x": 61.21, "y": -17.76 },
+	{ "name": "Vecna/tentacle", "parent": "Vecna_root", "length": 214.01, "x": 61.65, "y": 465.51 },
+	{ "name": "Vecna/tentacle3", "parent": "Vecna/tentacle", "length": 214.72, "x": 214.16, "y": 0.91 },
+	{ "name": "Vecna/tentacle2", "parent": "Vecna/tentacle3", "length": 210.95, "x": 216.14, "y": -0.61 },
+	{ "name": "Vecna/tentacle5", "parent": "Vecna/tentacle2", "length": 185.64, "x": 210.64, "y": 1.05 },
+	{ "name": "Vecna/tentacle4", "parent": "Vecna/tentacle5", "length": 173.99, "x": 184.64, "y": 0.57 },
+	{ "name": "Vecna/tentacle7", "parent": "Vecna/tentacle4", "length": 182.22, "x": 172.47, "y": 0.52 },
+	{ "name": "Vecna/hit FX", "parent": "root", "x": 1288.92, "y": 419.83 },
+	{ "name": "Vecna/hit spark_1", "parent": "Vecna/hit FX", "x": 83.61, "y": 125.08 },
+	{ "name": "Vecna/hit spark_3", "parent": "Vecna/hit FX", "x": 131.67, "y": 10.53 },
+	{ "name": "Vecna/hit spark_2", "parent": "Vecna/hit FX", "x": 82.95, "y": -124.43 },
+	{ "name": "fire_root", "parent": "root", "x": -5.79, "y": -88.53 },
+	{ "name": "vecna_fire/glow", "parent": "fire_root" },
+	{ "name": "vecna_fire/ash", "parent": "fire_root", "x": 7.68, "y": 4.81 },
+	{ "name": "vecna_fire/skull", "parent": "fire_root", "x": -6.06, "y": 26.21 },
+	{ "name": "Vecna/thumb_l", "parent": "Vecna/fist_l", "x": 29.63, "y": 32.48 },
+	{ "name": "L_leg_IK", "parent": "vecna_core", "x": -90.39, "y": -330.75 },
+	{ "name": "R_leg_LK", "parent": "vecna_core", "x": 86.65, "y": -326.91 },
+	{ "name": "tentacle_mindlair", "parent": "Vecna/body3", "rotation": -86.24, "x": -11.77, "y": 2.48 }
+],
+"slots": [
+	{ "name": "vecna_fire/glow", "bone": "vecna_fire/glow" },
+	{ "name": "vecna_fire/skull", "bone": "vecna_fire/skull" },
+	{ "name": "vecna_fire/ash", "bone": "vecna_fire/ash" },
+	{ "name": "vecna_fire/fire_01", "bone": "fire_root" },
+	{ "name": "Vecna/shadow", "bone": "Vecna/shadow", "attachment": "Vecna/shadow" },
+	{ "name": "Vecna/tentacle", "bone": "Vecna/tentacle7" },
+	{ "name": "Vecna/hit FX", "bone": "Vecna/hit FX" },
+	{ "name": "Vecna/hit spark_1", "bone": "Vecna/hit spark_1" },
+	{ "name": "Vecna/hit spark_2", "bone": "Vecna/hit spark_2" },
+	{ "name": "Vecna/hit spark_3", "bone": "Vecna/hit spark_3" },
+	{ "name": "Vecna/arm_lower_r", "bone": "Vecna/arm_lower_r", "attachment": "Vecna/arm_lower_r" },
+	{ "name": "Vecna/pinky_r", "bone": "Vecna/pinky_r", "attachment": "Vecna/pinky_r" },
+	{ "name": "Vecna/ring_finger_r", "bone": "Vecna/ring_finger_r", "attachment": "Vecna/ring_finger_r" },
+	{ "name": "Vecna/middle_finger_r", "bone": "Vecna/middle_finger_r", "attachment": "Vecna/middle_finger_r" },
+	{ "name": "Vecna/hand_r", "bone": "Vecna/hand_r", "attachment": "Vecna/hand_r" },
+	{ "name": "Vecna/thumb_r", "bone": "Vecna/thumb_r", "attachment": "Vecna/thumb_r" },
+	{ "name": "Vecna/arm_upper_r", "bone": "Vecna/arm_upper_r", "attachment": "Vecna/arm_upper_r" },
+	{ "name": "Vecna/leg_lower_r", "bone": "Vecna/leg_lower_r", "attachment": "Vecna/leg_lower_r" },
+	{ "name": "Vecna/foot_r", "bone": "Vecna/foot_r", "attachment": "Vecna/foot_r" },
+	{ "name": "Vecna/leg_upper_r", "bone": "Vecna/leg_upper_r", "attachment": "Vecna/leg_upper_r" },
+	{ "name": "Vecna/leg_lower_l", "bone": "Vecna/leg_lower_l", "attachment": "Vecna/leg_lower_l" },
+	{ "name": "Vecna/foot_l", "bone": "Vecna/foot_l", "attachment": "Vecna/foot_l" },
+	{ "name": "Vecna/leg_upper_l", "bone": "Vecna/leg_upper_l", "attachment": "Vecna/leg_upper_l" },
+	{ "name": "Vecna/body", "bone": "Vecna/body3", "attachment": "Vecna/body" },
+	{ "name": "Vecna/hup", "bone": "Vecna/hup", "attachment": "Vecna/hup" },
+	{ "name": "Vecna/arm_lower_l", "bone": "Vecna/arm_lower_l", "attachment": "Vecna/arm_lower_l" },
+	{ "name": "Vecna/fist_l", "bone": "Vecna/fist_l", "attachment": "Vecna/fist_l" },
+	{ "name": "Vecna/thumb_l", "bone": "Vecna/thumb_l" },
+	{ "name": "Vecna/arm_upper_l", "bone": "Vecna/arm_upper_l", "attachment": "Vecna/arm_upper_l" },
+	{ "name": "Vecna/jaw", "bone": "Vecna/jaw", "attachment": "Vecna/jaw" },
+	{ "name": "Vecna/head", "bone": "Vecna/head", "attachment": "Vecna/head" },
+	{ "name": "Vecna/eyes", "bone": "Vecna/head", "attachment": "Vecna/eyes" },
+	{ "name": "Vecna/eye_pupils", "bone": "Vecna/eye", "attachment": "Vecna/eye_pupils" },
+	{ "name": "Vecna/eye", "bone": "Vecna/eye", "attachment": "Vecna/eye_hilight" },
+	{ "name": "brow", "bone": "Vecna/brows", "attachment": "Vecna/brows" },
+	{ "name": "tentacle_path", "bone": "root", "attachment": "tentacle_path" }
+],
+"ik": [
+	{
+		"name": "L_leg_IK",
+		"bones": [ "Vecna/leg_upper_l", "Vecna/leg_lower_l" ],
+		"target": "L_leg_IK",
+		"bendPositive": false,
+		"stretch": true
+	},
+	{
+		"name": "R_leg_LK",
+		"order": 1,
+		"bones": [ "Vecna/leg_upper_r", "Vecna/leg_lower_r" ],
+		"target": "R_leg_LK",
+		"bendPositive": false,
+		"stretch": true
+	}
+],
+"path": [
+	{
+		"name": "tentacle_path",
+		"order": 2,
+		"bones": [ "Vecna/tentacle", "Vecna/tentacle3", "Vecna/tentacle2", "Vecna/tentacle5", "Vecna/tentacle4", "Vecna/tentacle7" ],
+		"target": "tentacle_path"
+	}
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"brow": {
+				"Vecna/brows": { "x": 14.7, "y": 8.26, "rotation": -86.24, "width": 137, "height": 96 },
+				"Vecna/brows_laugh": { "x": 11.74, "y": 7.57, "rotation": -86.24, "width": 134, "height": 98 }
+			},
+			"tentacle_path": {
+				"tentacle_path": {
+					"type": "path",
+					"lengths": [ 484.71, 970.81 ],
+					"vertexCount": 6,
+					"vertices": [ -154.63, 229.76, -37.63, 160.97, 77.03, 93.55, 180.29, -38.06, 394.47, -37.8, 530.19, -37.63 ]
+				}
+			},
+			"Vecna/arm_lower_l": {
+				"Vecna/arm_lower_l": { "x": 72.46, "y": 8.14, "rotation": 95.37, "width": 115, "height": 206 }
+			},
+			"Vecna/arm_lower_r": {
+				"Vecna/arm_lower_r": { "x": 64, "y": 1.93, "rotation": 88.03, "width": 123, "height": 144 }
+			},
+			"Vecna/arm_upper_l": {
+				"Vecna/arm_upper_l": { "x": 93.8, "y": -13.87, "rotation": 118, "width": 141, "height": 243 }
+			},
+			"Vecna/arm_upper_r": {
+				"Vecna/arm_upper_r": { "x": 78.62, "y": 11.26, "rotation": 66.98, "width": 172, "height": 257 }
+			},
+			"Vecna/body": {
+				"Vecna/body": {
+					"type": "mesh",
+					"uvs": [ 0.65988, 0.99651, 0.77256, 0.91603, 0.85369, 0.78396, 0.90777, 0.6849, 0.93707, 0.60236, 0.96636, 0.51981, 1, 0.41044, 1, 0.2536, 0.87847, 0.21027, 0.7658, 0.17518, 0.74552, 0.0947, 0.68467, 0, 0.59115, 0, 0.49762, 0, 0.38833, 0, 0.27903, 0, 0.22269, 0.12772, 0.11677, 0.19995, 0, 0.32789, 0, 0.42592, 0, 0.52394, 0.0672, 0.66427, 0.14156, 0.7757, 0.15959, 0.92429, 0.25424, 0.96214, 0.34889, 1, 0.43903, 1, 0.52917, 1, 0.73655, 0.46788, 0.52199, 0.16439, 0.49399, 0.81269, 0.25418, 0.45136, 0.58306, 0.60197, 0.3292, 0.25931, 0.53139, 0.35326, 0.30752, 0.66101, 0.45698, 0.4658, 0.69172, 0.79171, 0.78947, 0.64133, 0.68683, 0.27429, 0.87802, 0.35606, 0.47531, 0.69083, 0.32078, 0.8109, 0.15418, 0.61522, 0.11656, 0.44397, 0.17342, 0.30166, 0.37321, 0.09198, 0.32965, 0.57676, 0.36887, 0.34689, 0.62946, 0.90338, 0.59879, 0.43297, 0.46851, 0.24858, 0.65549, 0.63896, 0.86862, 0.47742, 0.77325, 0.34229, 0.39772, 0.93086 ],
+					"triangles": [ 46, 15, 14, 16, 15, 46, 29, 13, 12, 46, 13, 29, 13, 46, 14, 51, 46, 29, 33, 16, 46, 33, 46, 51, 45, 17, 16, 10, 12, 11, 9, 29, 10, 33, 45, 16, 18, 17, 45, 54, 9, 8, 39, 9, 54, 48, 33, 51, 10, 29, 12, 9, 39, 29, 39, 51, 29, 34, 51, 39, 48, 51, 34, 40, 54, 8, 40, 8, 7, 40, 7, 6, 44, 19, 18, 50, 34, 39, 50, 39, 54, 45, 44, 18, 48, 31, 45, 48, 45, 33, 44, 45, 31, 36, 48, 34, 36, 34, 50, 31, 48, 36, 28, 50, 54, 53, 54, 40, 53, 40, 6, 28, 54, 53, 20, 19, 44, 47, 31, 36, 32, 36, 50, 41, 47, 36, 43, 44, 31, 43, 31, 47, 20, 44, 43, 35, 43, 47, 21, 20, 43, 35, 47, 41, 22, 21, 43, 22, 43, 35, 5, 53, 6, 32, 50, 28, 4, 53, 5, 52, 32, 28, 38, 28, 53, 38, 53, 4, 52, 28, 38, 3, 38, 4, 32, 41, 36, 2, 38, 3, 37, 52, 38, 37, 38, 2, 42, 35, 41, 22, 35, 42, 41, 37, 30, 52, 41, 32, 37, 41, 52, 42, 41, 30, 49, 30, 37, 1, 37, 2, 49, 37, 1, 23, 22, 42, 55, 42, 30, 24, 23, 42, 55, 24, 42, 0, 49, 1, 25, 24, 55, 27, 26, 55, 30, 27, 55, 49, 27, 30, 25, 55, 26, 0, 27, 49 ],
+					"vertices": [ 1, 5, -36.77, -64.53, 1, 1, 5, -6.02, -99.54, 1, 2, 5, 42.45, -123.2, 0.98064, 6, -61.07, -124.6, 0.01936, 2, 5, 78.68, -138.75, 0.8958, 6, -24.72, -139.89, 0.1042, 2, 5, 108.58, -146.57, 0.77648, 6, 5.23, -147.49, 0.22352, 2, 5, 138.47, -154.4, 0.63218, 6, 35.18, -155.1, 0.36782, 2, 5, 177.98, -163.08, 0.4715, 6, 74.75, -163.49, 0.5285, 2, 5, 233.72, -159.83, 0.34434, 6, 130.46, -159.83, 0.65566, 2, 5, 246.81, -119.38, 0.26144, 6, 143.26, -119.29, 0.73856, 2, 5, 257.14, -81.98, 0.10845, 6, 153.32, -81.82, 0.89155, 2, 5, 285.36, -73.71, 0.03009, 6, 181.47, -73.35, 0.96991, 2, 5, 317.86, -51.95, 0.00397, 6, 213.82, -51.34, 0.99603, 2, 5, 316.09, -21.51, 3.1E-4, 6, 211.82, -20.92, 0.99969, 1, 6, 209.82, 9.5, 1, 1, 6, 207.49, 45.06, 1, 1, 6, 205.16, 80.61, 1, 1, 6, 158.58, 95.96, 1, 1, 6, 130.66, 128.73, 1, 1, 6, 82.72, 163.73, 1, 2, 5, 153.5, 162.05, 0.00382, 6, 47.9, 161.45, 0.99618, 2, 5, 118.66, 160.02, 0.0294, 6, 13.08, 159.16, 0.9706, 2, 5, 70.07, 135.24, 0.18583, 6, -35.34, 134.03, 0.81417, 2, 5, 31.87, 108.73, 0.52111, 6, -73.34, 107.24, 0.47889, 2, 5, -20.59, 99.78, 0.81111, 6, -125.73, 97.91, 0.18889, 2, 5, -32.25, 68.19, 0.89317, 6, -137.16, 66.24, 0.10683, 2, 5, -43.91, 36.61, 0.96867, 6, -148.59, 34.57, 0.03133, 2, 5, -42.2, 7.27, 0.99602, 6, -146.66, 5.25, 0.00398, 1, 5, -40.49, -22.07, 1, 2, 5, 152.56, -78.53, 0.49436, 6, 48.72, -79.13, 0.50564, 2, 5, 256.35, -2.41, 3.0E-4, 6, 151.95, -2.26, 0.9997, 1, 5, 25.42, -6.74, 1, 2, 5, 149.28, 78.8, 0.00194, 6, 44.29, 78.17, 0.99806, 2, 5, 101.99, -31.36, 0.89823, 6, -2.19, -32.33, 0.10177, 1, 6, 114.11, 58.24, 1, 2, 5, 189.41, -9.39, 0.01183, 6, 85.06, -9.72, 0.98817, 2, 5, 75.78, 57.1, 0.34655, 6, -29.05, 55.93, 0.65345, 1, 6, 43.49, 11.86, 1, 2, 5, 36.62, -70.65, 0.99954, 6, -67.28, -72.1, 4.6E-4, 2, 5, 91.92, -99.35, 0.88781, 6, -11.77, -100.39, 0.11219, 2, 5, 220.42, -58.34, 0.11613, 6, 116.43, -58.44, 0.88387, 2, 5, 194.99, -122.25, 0.38313, 6, 91.46, -122.54, 0.61687, 2, 5, 68.37, 1.87, 0.99078, 6, -36.06, 0.65, 0.00922, 2, 5, 22.77, 49.67, 0.81273, 6, -82.01, 48.12, 0.18727, 2, 5, 89.15, 107.95, 0.15254, 6, -16.06, 106.88, 0.84746, 2, 5, 149.3, 123.74, 0.00654, 6, 43.97, 123.11, 0.99346, 1, 6, 95.74, 107.93, 1, 1, 6, 174.49, 47.83, 1, 2, 5, 106.15, 51.64, 0.06997, 6, 1.35, 50.7, 0.93003, 1, 6, 83.85, 43.3, 1, 1, 5, -4.24, -52.7, 1, 2, 5, 162.36, -32.97, 0.17958, 6, 58.18, -33.5, 0.82042, 1, 6, 120.9, 13.18, 1, 2, 5, 90.22, -55.69, 0.94143, 6, -13.79, -56.75, 0.05857, 2, 5, 151.68, -121.71, 0.57657, 6, 48.15, -122.31, 0.42343, 2, 5, 197.9, -87.87, 0.28315, 6, 94.12, -88.14, 0.71685, 2, 5, -18.41, 22.15, 0.98032, 6, -122.99, 20.3, 0.01968 ],
+					"hull": 28
+				}
+			},
+			"Vecna/eye": {
+				"Vecna/eye_hilight": { "x": -2.61, "y": 5.5, "rotation": -86.24, "width": 72, "height": 9 }
+			},
+			"Vecna/eyes": {
+				"Vecna/eyes": { "x": 59.33, "y": -15.72, "rotation": -86.24, "width": 111, "height": 46 },
+				"Vecna/eyes_laugh": { "x": 67.31, "y": -15.19, "rotation": -86.24, "width": 113, "height": 60 }
+			},
+			"Vecna/eye_pupils": {
+				"Vecna/eye_pupils": { "x": 0.28, "y": -0.32, "rotation": -86.24, "width": 74, "height": 20 }
+			},
+			"Vecna/fist_l": {
+				"Vecna/fist_l": { "x": 55.7, "y": 12.44, "rotation": 95.37, "width": 128, "height": 130 },
+				"Vecna/hand_l": { "x": 66.99, "y": 4.46, "rotation": 95.37, "width": 108, "height": 153 }
+			},
+			"Vecna/foot_l": {
+				"Vecna/foot_l": {
+					"x": 13.16,
+					"y": 18.55,
+					"scaleX": 0.5,
+					"scaleY": 0.5,
+					"rotation": 96.68,
+					"width": 173,
+					"height": 113
+				}
+			},
+			"Vecna/foot_r": {
+				"Vecna/foot_r": {
+					"x": 17.06,
+					"y": 24.72,
+					"scaleX": 0.5,
+					"scaleY": 0.5,
+					"rotation": 85.68,
+					"width": 187,
+					"height": 118
+				}
+			},
+			"Vecna/hand_r": {
+				"Vecna/hand_r": { "x": 96.81, "y": 17.19, "rotation": 88.03, "width": 126, "height": 238 }
+			},
+			"Vecna/head": {
+				"Vecna/head": { "x": 105.75, "y": 9.88, "rotation": -86.24, "width": 214, "height": 184 }
+			},
+			"Vecna/hit FX": {
+				"Vecna/hit FX": { "x": 21.08, "y": -0.33, "width": 118, "height": 215 }
+			},
+			"Vecna/hit spark_1": {
+				"Vecna/hit spark_1": { "x": 9.97, "y": 6.59, "width": 93, "height": 103 }
+			},
+			"Vecna/hit spark_2": {
+				"Vecna/hit spark_2": { "x": 10.63, "y": -7.9, "width": 93, "height": 103 }
+			},
+			"Vecna/hit spark_3": {
+				"Vecna/hit spark_3": { "x": 30.92, "y": -1.36, "width": 147, "height": 74 }
+			},
+			"Vecna/hup": {
+				"Vecna/hup": { "x": -7.96, "y": -1.74, "width": 217, "height": 107 }
+			},
+			"Vecna/jaw": {
+				"Vecna/jaw": { "x": 17.34, "y": -17.6, "rotation": 88.94, "width": 159, "height": 130 },
+				"Vecna/jaw_laugh": { "x": 44.35, "y": -17.1, "rotation": 88.94, "width": 161, "height": 156 }
+			},
+			"Vecna/leg_lower_l": {
+				"Vecna/leg_lower_l": { "x": 70.15, "y": -12.63, "rotation": 96.68, "width": 124, "height": 207 }
+			},
+			"Vecna/leg_lower_r": {
+				"Vecna/leg_lower_r": { "x": 60.36, "y": -2.04, "rotation": 85.62, "width": 120, "height": 207 }
+			},
+			"Vecna/leg_upper_l": {
+				"Vecna/leg_upper_l": { "x": 86.57, "y": -6.3, "rotation": 97.66, "width": 137, "height": 194 }
+			},
+			"Vecna/leg_upper_r": {
+				"Vecna/leg_upper_r": { "x": 84.23, "y": -6.62, "rotation": 87.4, "width": 125, "height": 194 }
+			},
+			"Vecna/middle_finger_r": {
+				"Vecna/middle_finger_r": { "x": 25.54, "y": -23.94, "rotation": 88.03, "width": 71, "height": 93 }
+			},
+			"Vecna/pinky_r": {
+				"Vecna/pinky_r": { "x": 19.34, "y": -18.48, "rotation": 88.03, "width": 78, "height": 70 }
+			},
+			"Vecna/ring_finger_r": {
+				"Vecna/ring_finger_r": { "x": 19.75, "y": -28.37, "rotation": 88.03, "width": 91, "height": 77 }
+			},
+			"Vecna/shadow": {
+				"Vecna/shadow": { "width": 400, "height": 82 }
+			},
+			"Vecna/tentacle": {
+				"Vecna/tentacle": {
+					"type": "mesh",
+					"uvs": [ 1, 1, 0.95833, 1, 0.91667, 1, 0.875, 1, 0.83333, 1, 0.79167, 1, 0.75, 1, 0.70833, 1, 0.66667, 1, 0.625, 1, 0.58333, 1, 0.54167, 1, 0.5, 1, 0.45833, 1, 0.41667, 1, 0.375, 1, 0.33333, 1, 0.29167, 1, 0.25, 1, 0.20833, 1, 0.16667, 1, 0.125, 1, 0.08333, 1, 0.04167, 1, 0, 1, 0, 0, 0.04167, 0, 0.08333, 0, 0.125, 0, 0.16667, 0, 0.20833, 0, 0.25, 0, 0.29167, 0, 0.33333, 0, 0.375, 0, 0.41667, 0, 0.45833, 0, 0.5, 0, 0.54167, 0, 0.58333, 0, 0.625, 0, 0.66667, 0, 0.70833, 0, 0.75, 0, 0.79167, 0, 0.83333, 0, 0.875, 0, 0.91667, 0, 0.95833, 0, 1, 0 ],
+					"triangles": [ 0, 1, 49, 1, 48, 49, 1, 2, 48, 2, 47, 48, 2, 3, 47, 3, 46, 47, 3, 4, 46, 4, 45, 46, 4, 5, 45, 5, 44, 45, 5, 6, 44, 6, 43, 44, 6, 7, 43, 7, 42, 43, 7, 8, 42, 8, 41, 42, 8, 9, 41, 9, 40, 41, 9, 10, 40, 10, 39, 40, 10, 11, 39, 11, 38, 39, 11, 12, 38, 12, 37, 38, 12, 13, 37, 13, 36, 37, 13, 14, 36, 14, 35, 36, 14, 15, 35, 15, 34, 35, 15, 16, 34, 16, 33, 34, 16, 17, 33, 17, 32, 33, 17, 18, 32, 18, 31, 32, 18, 19, 31, 19, 30, 31, 19, 20, 30, 20, 29, 30, 20, 21, 29, 21, 28, 29, 21, 22, 28, 22, 27, 28, 22, 23, 27, 23, 26, 27, 23, 24, 26, 24, 25, 26 ],
+					"vertices": [ 1, 32, 202.9, -32.48, 1, 1, 32, 152.9, -32.62, 1, 1, 32, 102.89, -32.76, 1, 1, 32, 52.9, -32.9, 1, 2, 31, 175.18, -32.54, 0.40549, 32, 2.9, -33.04, 0.59451, 1, 31, 125.18, -32.39, 1, 1, 31, 75.18, -32.24, 1, 2, 30, 210.09, -31.31, 0.03978, 31, 25.18, -32.09, 0.96022, 2, 30, 160.09, -31.59, 0.94831, 31, -24.82, -31.95, 0.05169, 1, 30, 110.09, -31.88, 1, 1, 30, 60.09, -32.16, 1, 2, 29, 220.55, -31.44, 0.25892, 30, 10.09, -32.44, 0.74108, 1, 29, 170.55, -31.44, 1, 1, 29, 120.55, -31.44, 1, 1, 29, 70.55, -31.44, 1, 2, 28, 236.81, -31.97, 0.09436, 29, 20.55, -31.44, 0.90564, 2, 28, 186.81, -32.17, 0.95916, 29, -29.45, -31.44, 0.04084, 1, 28, 136.81, -32.37, 1, 1, 28, 86.81, -32.58, 1, 1, 28, 36.82, -32.78, 1, 2, 27, 201.05, -32.11, 0.81141, 28, -13.18, -32.99, 0.18859, 1, 27, 151.05, -32.42, 1, 1, 27, 101.05, -32.73, 1, 1, 27, 51.05, -33.05, 1, 1, 27, 1.05, -33.36, 1, 1, 27, 0.64, 31.64, 1, 1, 27, 50.64, 31.95, 1, 1, 27, 100.64, 32.27, 1, 1, 27, 150.64, 32.58, 1, 2, 27, 200.64, 32.89, 0.79626, 28, -13.45, 32.01, 0.20374, 2, 27, 250.64, 33.2, 0.00369, 28, 36.55, 32.22, 0.99631, 1, 28, 86.55, 32.42, 1, 1, 28, 136.55, 32.63, 1, 2, 28, 186.55, 32.83, 0.97268, 29, -29.45, 33.56, 0.02732, 2, 28, 236.55, 33.03, 0.08423, 29, 20.55, 33.56, 0.91577, 1, 29, 70.55, 33.56, 1, 1, 29, 120.55, 33.56, 1, 1, 29, 170.55, 33.56, 1, 2, 29, 220.55, 33.56, 0.23702, 30, 9.72, 32.56, 0.76298, 1, 30, 59.72, 32.84, 1, 1, 30, 109.72, 33.12, 1, 2, 30, 159.72, 33.41, 0.9435, 31, -24.63, 33.05, 0.0565, 2, 30, 209.72, 33.69, 0.06788, 31, 25.37, 32.91, 0.93212, 1, 31, 75.37, 32.76, 1, 1, 31, 125.37, 32.61, 1, 2, 31, 175.37, 32.46, 0.43325, 32, 2.71, 31.96, 0.56675, 1, 32, 52.71, 32.1, 1, 1, 32, 102.71, 32.24, 1, 1, 32, 152.71, 32.38, 1, 1, 32, 202.71, 32.52, 1 ],
+					"hull": 50
+				}
+			},
+			"Vecna/thumb_l": {
+				"Vecna/thumb_l": { "x": 20.29, "y": 20.09, "rotation": 95.37, "width": 65, "height": 96 }
+			},
+			"Vecna/thumb_r": {
+				"Vecna/thumb_r": { "x": 49.45, "y": -8.02, "rotation": 88.03, "width": 83, "height": 147 }
+			},
+			"vecna_fire/ash": {
+				"vecna_fire/ash": { "x": -2.68, "y": 17.69, "width": 205, "height": 68 }
+			},
+			"vecna_fire/fire_01": {
+				"vecna_fire/fire_01": { "x": 79, "y": -12.5, "width": 62, "height": 20 },
+				"vecna_fire/fire_02": { "x": 58, "y": -13.5, "width": 96, "height": 28 },
+				"vecna_fire/fire_03": { "x": 29, "y": -11, "width": 144, "height": 33 },
+				"vecna_fire/fire_04": { "x": 20.5, "y": 0.5, "width": 189, "height": 57 },
+				"vecna_fire/fire_05": { "x": -33, "y": 20, "width": 304, "height": 95 },
+				"vecna_fire/fire_06": { "x": -28.5, "y": 26, "width": 340, "height": 108 },
+				"vecna_fire/fire_07": { "x": -35, "y": 48, "width": 341, "height": 152 },
+				"vecna_fire/fire_08": { "x": -34.5, "y": 62, "width": 363, "height": 189 },
+				"vecna_fire/fire_09": { "x": -36, "y": 119.5, "width": 413, "height": 308 },
+				"vecna_fire/fire_10": { "x": -30.5, "y": 135.5, "width": 461, "height": 341 },
+				"vecna_fire/fire_11": { "x": -38, "y": 167.5, "width": 493, "height": 401 },
+				"vecna_fire/fire_12": { "x": -33, "y": 193.5, "width": 541, "height": 453 },
+				"vecna_fire/fire_13": { "x": -30.5, "y": 208, "width": 536, "height": 488 },
+				"vecna_fire/fire_14": { "x": 15.5, "y": 233.5, "width": 650, "height": 545 },
+				"vecna_fire/fire_15": { "x": 31, "y": 262.5, "width": 647, "height": 599 },
+				"vecna_fire/fire_16": { "x": 26, "y": 297, "width": 686, "height": 673 },
+				"vecna_fire/fire_17": { "x": 32, "y": 304.5, "width": 686, "height": 750 },
+				"vecna_fire/fire_18": { "x": 13, "y": 312.5, "width": 749, "height": 813 },
+				"vecna_fire/fire_19": { "x": -5.5, "y": 467.5, "width": 930, "height": 1125 },
+				"vecna_fire/fire_20": { "x": -21.5, "y": 473.5, "width": 964, "height": 1150 },
+				"vecna_fire/fire_21": { "x": -20, "y": 556.5, "width": 980, "height": 998 },
+				"vecna_fire/fire_22": { "x": -19, "y": 569.5, "width": 991, "height": 1000 },
+				"vecna_fire/fire_23": { "x": -20, "y": 568.5, "width": 997, "height": 1007 },
+				"vecna_fire/fire_24": { "x": -97, "y": 569.5, "width": 849, "height": 1014 },
+				"vecna_fire/fire_25": { "x": 7, "y": 588, "width": 648, "height": 983 },
+				"vecna_fire/fire_26": { "x": -7.5, "y": 691, "width": 608, "height": 786 }
+			},
+			"vecna_fire/glow": {
+				"vecna_fire/glow": { "width": 620, "height": 187 }
+			},
+			"vecna_fire/skull": {
+				"vecna_fire/skull": { "x": -4.94, "y": 31.79, "width": 104, "height": 95 }
+			}
+		}
+	}
+],
+"events": {
+	"grapple_start_here": {}
+},
+"animations": {
+	"OP106/burn_death": {
+		"slots": {
+			"brow": {
+				"attachment": [
+					{ "time": 1.5, "name": null }
+				]
+			},
+			"Vecna/arm_lower_l": {
+				"attachment": [
+					{ "time": 1.5, "name": null }
+				]
+			},
+			"Vecna/arm_lower_r": {
+				"attachment": [
+					{ "time": 1.5, "name": null }
+				]
+			},
+			"Vecna/arm_upper_l": {
+				"attachment": [
+					{ "time": 1.5, "name": null }
+				]
+			},
+			"Vecna/arm_upper_r": {
+				"attachment": [
+					{ "time": 1.5, "name": null }
+				]
+			},
+			"Vecna/body": {
+				"attachment": [
+					{ "time": 1.5, "name": null }
+				]
+			},
+			"Vecna/eye": {
+				"attachment": [
+					{ "time": 1.5, "name": null }
+				]
+			},
+			"Vecna/eyes": {
+				"attachment": [
+					{ "time": 1.5, "name": null }
+				]
+			},
+			"Vecna/eye_pupils": {
+				"attachment": [
+					{ "time": 1.5, "name": null }
+				]
+			},
+			"Vecna/fist_l": {
+				"attachment": [
+					{ "time": 1.5, "name": null }
+				]
+			},
+			"Vecna/foot_l": {
+				"attachment": [
+					{ "time": 1.5, "name": null }
+				]
+			},
+			"Vecna/foot_r": {
+				"attachment": [
+					{ "time": 1.5, "name": null }
+				]
+			},
+			"Vecna/hand_r": {
+				"attachment": [
+					{ "time": 1.5, "name": null }
+				]
+			},
+			"Vecna/head": {
+				"attachment": [
+					{ "time": 1.5, "name": null }
+				]
+			},
+			"Vecna/hup": {
+				"attachment": [
+					{ "time": 1.5, "name": null }
+				]
+			},
+			"Vecna/jaw": {
+				"attachment": [
+					{ "time": 1.5, "name": null }
+				]
+			},
+			"Vecna/leg_lower_l": {
+				"attachment": [
+					{ "time": 1.5, "name": null }
+				]
+			},
+			"Vecna/leg_lower_r": {
+				"attachment": [
+					{ "time": 1.5, "name": null }
+				]
+			},
+			"Vecna/leg_upper_l": {
+				"attachment": [
+					{ "time": 1.5, "name": null }
+				]
+			},
+			"Vecna/leg_upper_r": {
+				"attachment": [
+					{ "time": 1.5, "name": null }
+				]
+			},
+			"Vecna/middle_finger_r": {
+				"attachment": [
+					{ "time": 1.5, "name": null }
+				]
+			},
+			"Vecna/pinky_r": {
+				"attachment": [
+					{ "time": 1.5, "name": null }
+				]
+			},
+			"Vecna/ring_finger_r": {
+				"attachment": [
+					{ "time": 1.5, "name": null }
+				]
+			},
+			"Vecna/shadow": {
+				"attachment": [
+					{ "time": 1.5, "name": null }
+				]
+			},
+			"Vecna/thumb_r": {
+				"attachment": [
+					{ "time": 1.5, "name": null }
+				]
+			},
+			"vecna_fire/ash": {
+				"attachment": [
+					{ "time": 1.5333, "name": "vecna_fire/ash" }
+				]
+			},
+			"vecna_fire/fire_01": {
+				"attachment": [
+					{ "time": 1, "name": "vecna_fire/fire_01" },
+					{ "time": 1.0333, "name": "vecna_fire/fire_02" },
+					{ "time": 1.0667, "name": "vecna_fire/fire_03" },
+					{ "time": 1.1, "name": "vecna_fire/fire_04" },
+					{ "time": 1.1333, "name": "vecna_fire/fire_05" },
+					{ "time": 1.1667, "name": "vecna_fire/fire_06" },
+					{ "time": 1.2, "name": "vecna_fire/fire_07" },
+					{ "time": 1.2333, "name": "vecna_fire/fire_08" },
+					{ "time": 1.2667, "name": "vecna_fire/fire_09" },
+					{ "time": 1.3, "name": "vecna_fire/fire_10" },
+					{ "time": 1.3333, "name": "vecna_fire/fire_11" },
+					{ "time": 1.3667, "name": "vecna_fire/fire_12" },
+					{ "time": 1.4, "name": "vecna_fire/fire_13" },
+					{ "time": 1.4333, "name": "vecna_fire/fire_14" },
+					{ "time": 1.4667, "name": "vecna_fire/fire_15" },
+					{ "time": 1.5, "name": "vecna_fire/fire_16" },
+					{ "time": 1.5333, "name": "vecna_fire/fire_17" },
+					{ "time": 1.5667, "name": "vecna_fire/fire_18" },
+					{ "time": 1.6, "name": "vecna_fire/fire_19" },
+					{ "time": 1.6333, "name": "vecna_fire/fire_20" },
+					{ "time": 1.6667, "name": "vecna_fire/fire_21" },
+					{ "time": 1.7, "name": "vecna_fire/fire_22" },
+					{ "time": 1.7333, "name": "vecna_fire/fire_23" },
+					{ "time": 1.7667, "name": "vecna_fire/fire_24" },
+					{ "time": 1.8, "name": "vecna_fire/fire_25" },
+					{ "time": 1.8333, "name": "vecna_fire/fire_26" },
+					{ "time": 1.8667, "name": null }
+				]
+			},
+			"vecna_fire/glow": {
+				"rgba": [
+					{ "time": 0.9, "color": "ffffff00" },
+					{ "time": 1.1667, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 1.6333, "color": "ffffffff" },
+					{ "time": 1.9, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "time": 0.9, "name": "vecna_fire/glow" }
+				]
+			},
+			"vecna_fire/skull": {
+				"attachment": [
+					{ "time": 1.6333, "name": "vecna_fire/skull" }
+				]
+			}
+		},
+		"bones": {
+			"Vecna/body": {
+				"rotate": [
+					{ "value": -8.25 },
+					{
+						"time": 1,
+						"value": -12.25,
+						"curve": [ 1.233, -12.25, 0.986, -10.03 ]
+					},
+					{ "time": 1.7, "value": -10.03 }
+				]
+			},
+			"Vecna/body3": {
+				"rotate": [
+					{ "value": -11.98 },
+					{
+						"time": 1,
+						"value": -15.99,
+						"curve": [ 1.233, -15.99, 0.986, 16.99 ]
+					},
+					{ "time": 1.7, "value": 16.99 }
+				]
+			},
+			"Vecna/arm_upper_r": {
+				"rotate": [
+					{
+						"value": 47.58,
+						"curve": [ 0.267, 47.58, 0.117, 30.31 ]
+					},
+					{
+						"time": 0.8,
+						"value": 30.31,
+						"curve": [ 0.867, 30.31, 0.933, 41.52 ]
+					},
+					{
+						"time": 1,
+						"value": 41.52,
+						"curve": [ 1.056, 41.52, 0.986, 106.77 ]
+					},
+					{ "time": 1.7, "value": 106.77 }
+				],
+				"translate": [
+					{
+						"curve": [ 0.267, 0, 0.117, 23.95, 0.267, 0, 0.117, 21.42 ]
+					},
+					{ "time": 0.8, "x": 23.95, "y": 21.42 }
+				]
+			},
+			"Vecna/arm_upper_l": {
+				"rotate": [
+					{
+						"value": 60.8,
+						"curve": [ 0.267, 60.8, 0.117, 73.1 ]
+					},
+					{
+						"time": 0.8,
+						"value": 73.1,
+						"curve": [ 0.867, 73.1, 0.933, 77.32 ]
+					},
+					{
+						"time": 1,
+						"value": 77.32,
+						"curve": [ 1.056, 77.32, 1.111, 116.97 ]
+					},
+					{ "time": 1.1667, "value": 116.97 }
+				]
+			},
+			"Vecna/arm_lower_l": {
+				"rotate": [
+					{
+						"value": 120.81,
+						"curve": [ 0.267, 120.81, 0.117, 107.69 ]
+					},
+					{
+						"time": 0.8,
+						"value": 107.69,
+						"curve": [ 0.867, 107.69, 0.933, 103.03 ]
+					},
+					{ "time": 1, "value": 103.03 }
+				],
+				"translate": [
+					{ "x": 39.9, "y": 2.26 }
+				]
+			},
+			"Vecna/head": {
+				"rotate": [
+					{
+						"value": -20.83,
+						"curve": [ 0.267, -20.83, 0.117, -25.48 ]
+					},
+					{
+						"time": 0.8,
+						"value": -25.48,
+						"curve": [ 0.867, -25.48, 0.933, -31.79 ]
+					},
+					{
+						"time": 1,
+						"value": -31.79,
+						"curve": [ 1.056, -31.79, 0.986, 2.35 ]
+					},
+					{ "time": 1.7, "value": 2.35 }
+				]
+			},
+			"Vecna/arm_lower_r": {
+				"rotate": [
+					{
+						"value": -167.88,
+						"curve": [ 0.267, -167.88, 0.117, -163.95 ]
+					},
+					{
+						"time": 0.8,
+						"value": -163.95,
+						"curve": [ 0.867, -163.95, 0.933, -171.2 ]
+					},
+					{
+						"time": 1,
+						"value": -171.2,
+						"curve": [ 1.056, -171.2, 0.986, -216.44 ]
+					},
+					{ "time": 1.7, "value": -216.44 }
+				]
+			},
+			"Vecna/hup": {
+				"rotate": [
+					{
+						"value": -11.54,
+						"curve": [ 0.267, -11.54, 0.117, -24.31 ]
+					},
+					{
+						"time": 0.8,
+						"value": -24.31,
+						"curve": [ 0.867, -24.31, 0.933, -36.45 ]
+					},
+					{
+						"time": 1,
+						"value": -36.45,
+						"curve": [ 1.056, -36.45, 0.986, 22.51 ]
+					},
+					{ "time": 1.7, "value": 22.51 }
+				],
+				"translate": [
+					{
+						"x": -2.36,
+						"y": -10.01,
+						"curve": [ 0.267, -2.36, 0.117, 24.57, 0.267, -10.01, 0.117, -22.17 ]
+					},
+					{
+						"time": 0.8,
+						"x": 24.57,
+						"y": -22.17,
+						"curve": [ 0.922, 24.57, 0.986, 51.76, 0.922, -22.17, 0.986, 11.82 ]
+					},
+					{ "time": 1.7, "x": 51.76, "y": 11.82 }
+				]
+			},
+			"Vecna/leg_upper_l": {
+				"rotate": [
+					{ "value": 14.35 }
+				]
+			},
+			"Vecna/hand_r": {
+				"rotate": [
+					{
+						"curve": [ 0.267, 0, 0.117, 9.13 ]
+					},
+					{ "time": 0.8, "value": 9.13 }
+				]
+			},
+			"Vecna/fist_l": {
+				"rotate": [
+					{},
+					{ "time": 1, "value": -0.41 }
+				]
+			},
+			"Vecna/leg_lower_l": {
+				"rotate": [
+					{ "value": -6.28 }
+				]
+			},
+			"Vecna/leg_upper_r": {
+				"rotate": [
+					{ "value": 37.84 }
+				]
+			},
+			"Vecna/leg_lower_r": {
+				"rotate": [
+					{ "value": -44.57 }
+				]
+			},
+			"Vecna/tentacle": {
+				"rotate": [
+					{ "value": -30.45 }
+				],
+				"translate": [
+					{ "x": -136.91, "y": 26.42 }
+				]
+			},
+			"Vecna/tentacle3": {
+				"rotate": [
+					{ "value": -6.36 }
+				],
+				"translate": [
+					{ "x": -0.86, "y": -17.17 }
+				]
+			},
+			"Vecna/tentacle2": {
+				"rotate": [
+					{ "value": 4.85 }
+				],
+				"translate": [
+					{ "x": -0.92, "y": 6.97 }
+				]
+			},
+			"Vecna/tentacle5": {
+				"rotate": [
+					{ "value": 11.42 }
+				],
+				"translate": [
+					{ "x": -0.66, "y": 18.51 }
+				]
+			},
+			"vecna_fire/skull": {
+				"rotate": [
+					{
+						"time": 1.8667,
+						"curve": [ 2.019, 0.87, 2.025, 4.55 ]
+					},
+					{ "time": 2.3333, "value": 4.55 }
+				],
+				"translatex": [
+					{},
+					{
+						"time": 1.6333,
+						"curve": [ 1.8, 0, 1.967, 0 ]
+					},
+					{ "time": 2.1333 }
+				],
+				"translatey": [
+					{},
+					{
+						"time": 1.6333,
+						"value": 283.81,
+						"curve": [ 1.816, 283.81, 1.927, 158.07 ]
+					},
+					{
+						"time": 2,
+						"curve": [ 2.025, 20.29, 2.059, 25.5 ]
+					},
+					{
+						"time": 2.1,
+						"value": 25.5,
+						"curve": [ 2.135, 25.5, 2.158, 19.54 ]
+					},
+					{ "time": 2.2 }
+				]
+			}
+		},
+		"drawOrder": [
+			{
+				"offsets": [
+					{ "slot": "Vecna/arm_lower_r", "offset": 17 },
+					{ "slot": "Vecna/pinky_r", "offset": 17 },
+					{ "slot": "Vecna/ring_finger_r", "offset": 17 },
+					{ "slot": "Vecna/middle_finger_r", "offset": 17 },
+					{ "slot": "Vecna/hand_r", "offset": 17 },
+					{ "slot": "Vecna/thumb_r", "offset": 17 },
+					{ "slot": "Vecna/arm_lower_l", "offset": 8 },
+					{ "slot": "Vecna/fist_l", "offset": 8 }
+				]
+			},
+			{
+				"time": 1,
+				"offsets": [
+					{ "slot": "vecna_fire/glow", "offset": 32 },
+					{ "slot": "vecna_fire/skull", "offset": 32 },
+					{ "slot": "vecna_fire/ash", "offset": 32 },
+					{ "slot": "vecna_fire/fire_01", "offset": 32 },
+					{ "slot": "Vecna/arm_lower_r", "offset": 13 },
+					{ "slot": "Vecna/pinky_r", "offset": 13 },
+					{ "slot": "Vecna/ring_finger_r", "offset": 13 },
+					{ "slot": "Vecna/middle_finger_r", "offset": 13 },
+					{ "slot": "Vecna/hand_r", "offset": 13 },
+					{ "slot": "Vecna/thumb_r", "offset": 13 },
+					{ "slot": "Vecna/arm_lower_l", "offset": 4 },
+					{ "slot": "Vecna/fist_l", "offset": 4 }
+				]
+			}
+		]
+	},
+	"OP106/hit_react": {
+		"slots": {
+			"Vecna/fist_l": {
+				"attachment": [
+					{ "time": 0.4, "name": "Vecna/hand_l" },
+					{ "time": 0.7333, "name": "Vecna/fist_l" }
+				]
+			},
+			"Vecna/thumb_l": {
+				"attachment": [
+					{ "time": 0.4, "name": "Vecna/thumb_l" },
+					{ "time": 0.7667, "name": null }
+				]
+			}
+		},
+		"bones": {
+			"Vecna/hup": {
+				"rotate": [
+					{
+						"curve": [ 0.033, 0, 0.033, -4.47 ]
+					},
+					{
+						"time": 0.0667,
+						"value": -4.47,
+						"curve": [ 0.122, -4.47, 0.178, -8.03 ]
+					},
+					{
+						"time": 0.2333,
+						"value": -8.03,
+						"curve": [ 0.256, -8.03, 0.244, -3.98 ]
+					},
+					{
+						"time": 0.3,
+						"value": -3.98,
+						"curve": [ 0.322, -3.98, 0.311, 9.5 ]
+					},
+					{
+						"time": 0.3667,
+						"value": 9.5,
+						"curve": [ 0.433, 9.5, 0.511, 11.55 ]
+					},
+					{
+						"time": 0.5667,
+						"value": 11.55,
+						"curve": [ 0.6, 11.55, 0.611, 9.5 ]
+					},
+					{
+						"time": 0.6667,
+						"value": 9.5,
+						"curve": [ 0.689, 9.5, 0.7, -4.47 ]
+					},
+					{
+						"time": 0.7333,
+						"value": -4.47,
+						"curve": [ 0.778, -4.47, 0.822, -6.37 ]
+					},
+					{ "time": 0.8667, "value": -6.37 },
+					{
+						"time": 0.9333,
+						"value": 1.48,
+						"curve": [ 0.967, 1.48, 1.044, 0 ]
+					},
+					{ "time": 1.1 }
+				],
+				"translate": [
+					{
+						"y": -0.74,
+						"curve": [ 0.033, 0, 0.033, -2.09, 0.033, -0.74, 0.033, -34.12 ]
+					},
+					{
+						"time": 0.0667,
+						"x": -2.09,
+						"y": -34.12,
+						"curve": [ 0.122, -2.09, 0.178, 10.43, 0.122, -34.12, 0.178, -54.99 ]
+					},
+					{
+						"time": 0.2333,
+						"x": 10.43,
+						"y": -54.99,
+						"curve": [ 0.256, 10.43, 0.244, 2.09, 0.256, -54.99, 0.244, -34.12 ]
+					},
+					{
+						"time": 0.3,
+						"x": 2.09,
+						"y": -34.12,
+						"curve": [ 0.322, 2.09, 0.311, -62.6, 0.322, -34.12, 0.311, 5.52 ]
+					},
+					{
+						"time": 0.3667,
+						"x": -62.6,
+						"y": 5.52,
+						"curve": [ 0.433, -62.6, 0.511, -75.11, 0.433, 5.52, 0.511, 7.61 ]
+					},
+					{
+						"time": 0.5667,
+						"x": -75.11,
+						"y": 7.61,
+						"curve": [ 0.6, -75.11, 0.611, -62.6, 0.6, 7.61, 0.611, 5.52 ]
+					},
+					{
+						"time": 0.6667,
+						"x": -62.6,
+						"y": 5.52,
+						"curve": [ 0.689, -62.6, 0.7, -2.09, 0.689, 5.52, 0.7, -34.12 ]
+					},
+					{
+						"time": 0.7333,
+						"x": -2.09,
+						"y": -34.12,
+						"curve": [ 0.778, -2.09, 0.822, 6.26, 0.778, -34.12, 0.822, -46.64 ]
+					},
+					{ "time": 0.8667, "x": 6.26, "y": -46.64 },
+					{
+						"time": 0.9333,
+						"x": -10.43,
+						"y": 13.87,
+						"curve": [ 0.967, -10.43, 1.044, 0, 0.967, 13.87, 1.044, -0.74 ]
+					},
+					{ "time": 1.1, "y": -0.74 }
+				]
+			},
+			"Vecna/body": {
+				"rotate": [
+					{
+						"value": -0.02,
+						"curve": [ 0.033, -0.02, 0.067, -6.17 ]
+					},
+					{
+						"time": 0.1,
+						"value": -6.17,
+						"curve": [ 0.144, -6.17, 0.189, -9.29 ]
+					},
+					{
+						"time": 0.2333,
+						"value": -9.29,
+						"curve": [ 0.256, -9.29, 0.278, -6.35 ]
+					},
+					{
+						"time": 0.3,
+						"value": -7.15,
+						"curve": [ 0.334, -8.32, 0.367, 1.4 ]
+					},
+					{
+						"time": 0.4,
+						"value": 1.4,
+						"curve": [ 0.467, 1.4, 0.533, 2.65 ]
+					},
+					{ "time": 0.6, "value": 2.65 },
+					{ "time": 0.7, "value": -0.02 },
+					{ "time": 0.7667, "value": -2.5 },
+					{
+						"time": 0.9333,
+						"value": 0.93,
+						"curve": [ 0.989, 0.93, 1.044, -0.02 ]
+					},
+					{ "time": 1.1, "value": -0.02 }
+				]
+			},
+			"Vecna/body3": {
+				"rotate": [
+					{
+						"value": -0.08,
+						"curve": [ 0.033, -0.08, 0.067, -6.22 ]
+					},
+					{
+						"time": 0.1,
+						"value": -6.22,
+						"curve": [ 0.144, -6.22, 0.189, -9.35 ]
+					},
+					{
+						"time": 0.2333,
+						"value": -9.35,
+						"curve": [ 0.256, -9.35, 0.278, -6.41 ]
+					},
+					{
+						"time": 0.3,
+						"value": -7.2,
+						"curve": [ 0.334, -8.37, 0.367, 1.35 ]
+					},
+					{
+						"time": 0.4,
+						"value": 1.35,
+						"curve": [ 0.467, 1.35, 0.533, 2.6 ]
+					},
+					{ "time": 0.6, "value": 2.6 },
+					{ "time": 0.7, "value": -0.08 },
+					{ "time": 0.7667, "value": -2.55 },
+					{
+						"time": 0.9333,
+						"value": 0.88,
+						"curve": [ 0.989, 0.88, 1.044, -0.08 ]
+					},
+					{ "time": 1.1, "value": -0.08 }
+				]
+			},
+			"Vecna/arm_upper_l": {
+				"rotate": [
+					{
+						"value": 0.18,
+						"curve": [ 0.033, 0.18, 0.067, -1.95 ]
+					},
+					{ "time": 0.1, "value": -1.95, "curve": "stepped" },
+					{
+						"time": 0.2667,
+						"value": -1.95,
+						"curve": [ 0.289, -1.95, 0.344, 16.09 ]
+					},
+					{
+						"time": 0.3667,
+						"value": 16.09,
+						"curve": [ 0.422, 16.09, 0.444, -47.49 ]
+					},
+					{
+						"time": 0.5,
+						"value": -47.49,
+						"curve": [ 0.544, -47.49, 0.589, -55.95 ]
+					},
+					{
+						"time": 0.6333,
+						"value": -55.95,
+						"curve": [ 0.656, -55.95, 0.678, -42.51 ]
+					},
+					{ "time": 0.7, "value": -42.51 },
+					{
+						"time": 0.7667,
+						"value": 14.29,
+						"curve": [ 0.811, 14.29, 0.856, -2.57 ]
+					},
+					{
+						"time": 0.9,
+						"value": -2.57,
+						"curve": [ 0.967, -2.57, 1.033, 0.18 ]
+					},
+					{ "time": 1.1, "value": 0.18 }
+				],
+				"translate": [
+					{
+						"curve": [ 0.033, 0, 0.067, -6.86, 0.033, 0, 0.067, -5.69 ]
+					},
+					{ "time": 0.1, "x": -6.86, "y": -5.69, "curve": "stepped" },
+					{ "time": 0.2667, "x": -6.86, "y": -5.69 },
+					{ "time": 0.7667 }
+				]
+			},
+			"Vecna/arm_lower_l": {
+				"rotate": [
+					{
+						"value": 0.3,
+						"curve": [ 0.056, 0.3, 0.111, 50.63 ]
+					},
+					{
+						"time": 0.1667,
+						"value": 50.63,
+						"curve": [ 0.211, 50.63, 0.256, 67.55 ]
+					},
+					{ "time": 0.3, "value": 67.55 },
+					{ "time": 0.4333, "value": -9.54 },
+					{ "time": 0.7, "value": 24.95 },
+					{
+						"time": 0.8,
+						"value": 52.29,
+						"curve": [ 0.844, 52.29, 0.889, -3.65 ]
+					},
+					{
+						"time": 0.9333,
+						"value": -3.65,
+						"curve": [ 0.989, -3.65, 1.044, 0.3 ]
+					},
+					{ "time": 1.1, "value": 0.3 }
+				],
+				"translate": [
+					{
+						"curve": [ 0.056, 0, 0.111, 44.14, 0.056, 0, 0.111, -0.3 ]
+					},
+					{ "time": 0.1667, "x": 44.14, "y": -0.3, "curve": "stepped" },
+					{
+						"time": 0.3,
+						"x": 44.14,
+						"y": -0.3,
+						"curve": [ 0.344, 44.14, 0.389, 0, 0.344, -0.3, 0.389, -0.3 ]
+					},
+					{ "time": 0.4333 },
+					{ "time": 0.7, "x": 42.96, "y": 12.63 },
+					{ "time": 0.7667, "x": 53.78, "y": 8.51 },
+					{
+						"time": 0.8,
+						"x": 59.19,
+						"y": 6.45,
+						"curve": [ 0.844, 59.19, 0.889, 8.7, 0.844, 3.7, 0.889, 2.77 ]
+					},
+					{
+						"time": 0.9333,
+						"x": 8.7,
+						"y": 2.77,
+						"curve": [ 0.989, 8.7, 1.044, 0, 0.989, 2.77, 1.044, 0 ]
+					},
+					{ "time": 1.1 }
+				]
+			},
+			"Vecna/fist_l": {
+				"rotate": [
+					{ "value": 1.09 }
+				]
+			},
+			"Vecna/arm_upper_r": {
+				"rotate": [
+					{
+						"value": 0.35,
+						"curve": [ 0.056, 0.35, 0.111, 18.34 ]
+					},
+					{ "time": 0.1667, "value": 18.34 },
+					{ "time": 0.3, "value": 14.07 },
+					{ "time": 0.6, "value": 65.16 },
+					{ "time": 0.7333, "value": 51.42 },
+					{
+						"time": 0.8,
+						"value": -4,
+						"curve": [ 0.856, -4, 0.911, 6.16 ]
+					},
+					{
+						"time": 0.9667,
+						"value": 6.16,
+						"curve": [ 1.011, 6.16, 1.056, 0.35 ]
+					},
+					{ "time": 1.1, "value": 0.35 }
+				],
+				"translate": [
+					{
+						"curve": [ 0.056, 0, 0.111, -0.67, 0.056, 0, 0.111, 5.03 ]
+					},
+					{ "time": 0.1667, "x": -0.67, "y": 5.03, "curve": "stepped" },
+					{ "time": 0.3, "x": -0.67, "y": 5.03 },
+					{ "time": 0.6, "x": 9.43, "y": 20.52 },
+					{ "time": 0.7333, "x": -35.53, "y": 25.01 },
+					{
+						"time": 0.8,
+						"x": 2.55,
+						"y": 10.46,
+						"curve": [ 0.856, 2.55, 0.911, 1.78, 0.856, 0, 0.911, -11.2 ]
+					},
+					{
+						"time": 0.9667,
+						"x": 1.78,
+						"y": -11.2,
+						"curve": [ 1.011, 1.78, 1.056, 0, 1.011, -11.2, 1.056, 0 ]
+					},
+					{ "time": 1.1 }
+				]
+			},
+			"Vecna/arm_lower_r": {
+				"rotate": [
+					{
+						"value": -0.22,
+						"curve": [ 0.067, -0.22, 0.133, -45.2 ]
+					},
+					{
+						"time": 0.2,
+						"value": -45.2,
+						"curve": [ 0.289, -45.2, 0.378, -17.86 ]
+					},
+					{ "time": 0.4667, "value": -17.86 },
+					{ "time": 0.6333, "value": 12.35 },
+					{ "time": 0.7, "value": 37.32 },
+					{
+						"time": 0.8,
+						"value": -11.25,
+						"curve": [ 0.867, -11.25, 0.933, 8.98 ]
+					},
+					{
+						"time": 1,
+						"value": 8.98,
+						"curve": [ 1.033, 8.98, 1.067, -0.22 ]
+					},
+					{ "time": 1.1, "value": -0.22 }
+				],
+				"translate": [
+					{
+						"curve": [ 0.067, 0, 0.133, -2.72, 0.067, 0, 0.133, 37.94 ]
+					},
+					{
+						"time": 0.2,
+						"x": -2.72,
+						"y": 37.94,
+						"curve": [ 0.289, -2.72, 0.378, -0.59, 0.289, 37.94, 0.378, 34.12 ]
+					},
+					{ "time": 0.4667, "x": -0.59, "y": 34.12 },
+					{ "time": 0.6333, "x": 0.19, "y": 1.37 },
+					{ "time": 0.7, "x": 0.09, "y": -33.88 },
+					{
+						"time": 0.8,
+						"x": 0.48,
+						"y": 2.72,
+						"curve": [ 0.867, 0.48, 0.933, 0, 0.867, 2.72, 0.933, 0 ]
+					},
+					{ "time": 1 }
+				]
+			},
+			"Vecna/hand_r": {
+				"rotate": [
+					{ "value": -0.74 }
+				]
+			},
+			"Vecna/middle_finger_r": {
+				"rotate": [
+					{ "value": -5.31 }
+				]
+			},
+			"Vecna/ring_finger_r": {
+				"rotate": [
+					{ "value": -7.05 }
+				]
+			},
+			"Vecna/pinky_r": {
+				"rotate": [
+					{ "value": -8.79 }
+				]
+			},
+			"Vecna/leg_upper_l": {
+				"rotate": [
+					{ "value": 1.23 }
+				]
+			},
+			"Vecna/leg_lower_l": {
+				"rotate": [
+					{ "value": -2.41 }
+				]
+			},
+			"Vecna/leg_upper_r": {
+				"rotate": [
+					{ "value": 2.14 }
+				]
+			},
+			"Vecna/leg_lower_r": {
+				"rotate": [
+					{ "value": -3.77 }
+				]
+			},
+			"Vecna/foot_r": {
+				"rotate": [
+					{
+						"time": 0.3,
+						"curve": [ 0.311, 0, 0.322, -43.29 ]
+					},
+					{
+						"time": 0.3333,
+						"value": -43.29,
+						"curve": [ 0.367, -43.29, 0.4, 35.68 ]
+					},
+					{
+						"time": 0.4333,
+						"value": 35.68,
+						"curve": [ 0.511, 35.68, 0.589, 41.4 ]
+					},
+					{ "time": 0.6667, "value": 41.4 },
+					{ "time": 0.7333 }
+				]
+			},
+			"Vecna/head": {
+				"rotate": [
+					{
+						"value": 0.61,
+						"curve": [ 0.044, 0.61, 0.089, -4.25 ]
+					},
+					{
+						"time": 0.1333,
+						"value": -4.25,
+						"curve": [ 0.178, -4.25, 0.222, -9.66 ]
+					},
+					{ "time": 0.2667, "value": -9.66 },
+					{ "time": 0.3667, "value": 15.86 },
+					{ "time": 0.6333, "value": 20.23 },
+					{ "time": 0.7667, "value": 4.82 },
+					{
+						"time": 0.8667,
+						"value": -3.66,
+						"curve": [ 0.9, -3.66, 0.933, 3.46 ]
+					},
+					{
+						"time": 0.9667,
+						"value": 3.46,
+						"curve": [ 1.011, 3.46, 1.056, 0.61 ]
+					},
+					{ "time": 1.1, "value": 0.61 }
+				],
+				"translate": [
+					{
+						"curve": [ 0.044, 0, 0.089, -34.25, 0.044, 0, 0.089, -23.66 ]
+					},
+					{
+						"time": 0.1333,
+						"x": -34.25,
+						"y": -23.66,
+						"curve": [ 0.178, -34.25, 0.222, -62.07, 0.178, -23.66, 0.222, -36.32 ]
+					},
+					{ "time": 0.2667, "x": -62.07, "y": -36.32 },
+					{ "time": 0.3667, "x": 25.94, "y": 6.94 },
+					{ "time": 0.6333, "x": 43.54, "y": 19.48 },
+					{ "time": 0.7667, "x": 29.77, "y": -3.07 },
+					{
+						"time": 0.8667,
+						"x": -13.7,
+						"y": -9.6,
+						"curve": [ 0.9, -13.7, 0.933, 15.31, 0.9, -9.6, 0.933, -1.46 ]
+					},
+					{
+						"time": 0.9667,
+						"x": 15.31,
+						"y": -1.46,
+						"curve": [ 1.011, 15.31, 1.056, 0, 1.011, -1.46, 1.056, 0 ]
+					},
+					{ "time": 1.1 }
+				]
+			},
+			"R_leg_LK": {
+				"translate": [
+					{
+						"time": 0.3,
+						"curve": [ 0.322, 0, 0.267, 34.61, 0.322, 0, 0.267, 75.71 ]
+					},
+					{
+						"time": 0.3667,
+						"x": 34.61,
+						"y": 75.71,
+						"curve": [ 0.444, 34.61, 0.5, 34.61, 0.444, 75.71, 0.5, 90.85 ]
+					},
+					{
+						"time": 0.6,
+						"x": 34.61,
+						"y": 90.85,
+						"curve": [ 0.633, 34.61, 0.6, 30.28, 0.633, 90.85, 0.6, 54.08 ]
+					},
+					{
+						"time": 0.7,
+						"x": 30.28,
+						"y": 54.08,
+						"curve": [ 0.722, 30.28, 0.667, 0, 0.722, 54.08, 0.667, 0 ]
+					},
+					{ "time": 0.7667 }
+				]
+			}
+		}
+	},
+	"OP106/idle": {
+		"bones": {
+			"Vecna/hup": {
+				"rotate": [
+					{
+						"curve": [ 0.4, 0, 0.8, -1.15 ]
+					},
+					{
+						"time": 1.2,
+						"value": -1.15,
+						"curve": [ 1.6, -1.15, 2, 0 ]
+					},
+					{ "time": 2.4 }
+				],
+				"translate": [
+					{
+						"y": -0.74,
+						"curve": [ 0.4, 0, 0.8, -4.43, 0.4, -0.74, 0.8, -0.65 ]
+					},
+					{
+						"time": 1.2,
+						"x": -4.43,
+						"y": -0.65,
+						"curve": [ 1.6, -4.43, 2, 0, 1.6, -0.65, 2, -0.74 ]
+					},
+					{ "time": 2.4, "y": -0.74 }
+				]
+			},
+			"Vecna/body": {
+				"rotate": [
+					{
+						"value": -0.02,
+						"curve": [ 0.036, -0.01, 0.068, 0 ]
+					},
+					{
+						"time": 0.1,
+						"curve": [ 0.5, 0, 0.9, -0.95 ]
+					},
+					{
+						"time": 1.3,
+						"value": -0.95,
+						"curve": [ 1.668, -0.95, 2.036, -0.15 ]
+					},
+					{ "time": 2.4, "value": -0.02 }
+				]
+			},
+			"Vecna/body3": {
+				"rotate": [
+					{
+						"value": -0.08,
+						"curve": [ 0.069, -0.03, 0.135, 0 ]
+					},
+					{
+						"time": 0.2,
+						"curve": [ 0.6, 0, 1, -2.96 ]
+					},
+					{
+						"time": 1.4,
+						"value": -2.96,
+						"curve": [ 1.735, -2.96, 2.069, -0.29 ]
+					},
+					{ "time": 2.4, "value": -0.08 }
+				]
+			},
+			"Vecna/arm_upper_l": {
+				"rotate": [
+					{
+						"value": 0.18,
+						"curve": [ 0.069, 0.08, 0.135, 0 ]
+					},
+					{
+						"time": 0.2,
+						"curve": [ 0.6, 0, 1, 3.55 ]
+					},
+					{
+						"time": 1.4,
+						"value": 3.55,
+						"curve": [ 1.735, 3.55, 2.069, 0.72 ]
+					},
+					{ "time": 2.4, "value": 0.18 }
+				]
+			},
+			"Vecna/arm_lower_l": {
+				"rotate": [
+					{
+						"value": 0.3,
+						"curve": [ 0.1, 0.12, 0.2, 0 ]
+					},
+					{
+						"time": 0.3,
+						"curve": [ 0.7, 0, 1.1, 1.87 ]
+					},
+					{
+						"time": 1.5,
+						"value": 1.87,
+						"curve": [ 1.8, 1.87, 2.1, 0.82 ]
+					},
+					{ "time": 2.4, "value": 0.3 }
+				]
+			},
+			"Vecna/fist_l": {
+				"rotate": [
+					{
+						"value": 1.09,
+						"curve": [ 0.133, 0.47, 0.267, 0 ]
+					},
+					{
+						"time": 0.4,
+						"curve": [ 0.8, 0, 1.2, 4.18 ]
+					},
+					{
+						"time": 1.6,
+						"value": 4.18,
+						"curve": [ 1.867, 4.18, 2.133, 2.33 ]
+					},
+					{ "time": 2.4, "value": 1.09 }
+				]
+			},
+			"Vecna/arm_upper_r": {
+				"rotate": [
+					{
+						"value": 0.35,
+						"curve": [ 0.069, 0.15, 0.135, 0 ]
+					},
+					{
+						"time": 0.2,
+						"curve": [ 0.6, 0, 1, 7.52 ]
+					},
+					{
+						"time": 1.4,
+						"value": 7.52,
+						"curve": [ 1.735, 7.52, 2.069, 1.38 ]
+					},
+					{ "time": 2.4, "value": 0.35 }
+				]
+			},
+			"Vecna/arm_lower_r": {
+				"rotate": [
+					{
+						"value": -0.22,
+						"curve": [ 0.1, -0.09, 0.2, 0 ]
+					},
+					{
+						"time": 0.3,
+						"curve": [ 0.7, 0, 1.1, -1.35 ]
+					},
+					{
+						"time": 1.5,
+						"value": -1.36,
+						"curve": [ 1.8, -1.36, 2.1, -0.6 ]
+					},
+					{ "time": 2.4, "value": -0.22 }
+				]
+			},
+			"Vecna/hand_r": {
+				"rotate": [
+					{
+						"value": -0.74,
+						"curve": [ 0.133, -0.32, 0.267, 0 ]
+					},
+					{
+						"time": 0.4,
+						"curve": [ 0.8, 0, 1.2, -2.82 ]
+					},
+					{
+						"time": 1.6,
+						"value": -2.82,
+						"curve": [ 1.867, -2.82, 2.133, -1.57 ]
+					},
+					{ "time": 2.4, "value": -0.74 }
+				]
+			},
+			"Vecna/middle_finger_r": {
+				"rotate": [
+					{
+						"value": -5.31,
+						"curve": [ 0.167, -2.46, 0.333, 0 ]
+					},
+					{
+						"time": 0.5,
+						"curve": [ 0.9, 0, 1.3, -14.1 ]
+					},
+					{
+						"time": 1.7,
+						"value": -14.1,
+						"curve": [ 1.933, -14.1, 2.167, -9.31 ]
+					},
+					{ "time": 2.4, "value": -5.31 }
+				]
+			},
+			"Vecna/ring_finger_r": {
+				"rotate": [
+					{
+						"value": -7.05,
+						"curve": [ 0.2, -3.53, 0.4, 0 ]
+					},
+					{
+						"time": 0.6,
+						"curve": [ 1, 0, 1.4, -14.1 ]
+					},
+					{
+						"time": 1.8,
+						"value": -14.1,
+						"curve": [ 2, -14.1, 2.2, -10.57 ]
+					},
+					{ "time": 2.4, "value": -7.05 }
+				]
+			},
+			"Vecna/pinky_r": {
+				"rotate": [
+					{
+						"value": -8.79,
+						"curve": [ 0.233, -4.79, 0.467, 0 ]
+					},
+					{
+						"time": 0.7,
+						"curve": [ 1.1, 0, 1.5, -14.1 ]
+					},
+					{
+						"time": 1.9,
+						"value": -14.1,
+						"curve": [ 2.067, -14.1, 2.233, -11.64 ]
+					},
+					{ "time": 2.4, "value": -8.79 }
+				]
+			},
+			"Vecna/leg_upper_l": {
+				"rotate": [
+					{
+						"value": 1.23,
+						"curve": [ 0.8, 1.23, 1.6, 1.23 ]
+					},
+					{ "time": 2.4, "value": 1.23 }
+				]
+			},
+			"Vecna/leg_lower_l": {
+				"rotate": [
+					{
+						"value": -2.41,
+						"curve": [ 0.8, -2.41, 1.6, -2.41 ]
+					},
+					{ "time": 2.4, "value": -2.41 }
+				]
+			},
+			"Vecna/leg_upper_r": {
+				"rotate": [
+					{
+						"value": 2.14,
+						"curve": [ 0.8, 2.14, 1.6, 2.14 ]
+					},
+					{ "time": 2.4, "value": 2.14 }
+				]
+			},
+			"Vecna/leg_lower_r": {
+				"rotate": [
+					{
+						"value": -3.77,
+						"curve": [ 0.8, -3.77, 1.6, -3.77 ]
+					},
+					{ "time": 2.4, "value": -3.77 }
+				]
+			},
+			"Vecna/head": {
+				"rotate": [
+					{
+						"value": 0.61,
+						"curve": [ 0.1, 0.25, 0.2, 0 ]
+					},
+					{
+						"time": 0.3,
+						"curve": [ 0.7, 0, 1.1, 5.31 ]
+					},
+					{
+						"time": 1.5,
+						"value": 5.31,
+						"curve": [ 1.8, 5.31, 2.1, 1.69 ]
+					},
+					{ "time": 2.4, "value": 0.61 }
+				]
+			}
+		}
+	},
+	"laugh_maniacally": {
+		"slots": {
+			"brow": {
+				"attachment": [
+					{ "time": 0.9333, "name": "Vecna/brows_laugh" }
+				]
+			},
+			"Vecna/eyes": {
+				"attachment": [
+					{ "time": 0.9333, "name": "Vecna/eyes_laugh" }
+				]
+			},
+			"Vecna/jaw": {
+				"attachment": [
+					{ "time": 0.9333, "name": "Vecna/jaw_laugh" }
+				]
+			}
+		},
+		"bones": {
+			"Vecna/jaw": {
+				"scale": [
+					{
+						"time": 0.9333,
+						"curve": [ 1.089, 1.095, 1.244, 1.285, 1.089, 1, 1.244, 1 ]
+					},
+					{
+						"time": 1.4,
+						"x": 1.285,
+						"curve": [ 1.433, 1.285, 1.467, 0.779, 1.433, 1, 1.467, 1 ]
+					},
+					{
+						"time": 1.5,
+						"x": 0.779,
+						"curve": [ 1.544, 0.779, 1.589, 1.009, 1.544, 1, 1.589, 1 ]
+					},
+					{
+						"time": 1.6333,
+						"x": 1.009,
+						"curve": [ 1.667, 1.009, 1.7, 0.688, 1.667, 1, 1.7, 1 ]
+					},
+					{
+						"time": 1.7333,
+						"x": 0.688,
+						"curve": [ 1.789, 0.688, 1.844, 0.943, 1.789, 1, 1.844, 1 ]
+					},
+					{
+						"time": 1.9,
+						"x": 0.943,
+						"curve": [ 1.933, 0.943, 1.967, 0.725, 1.933, 1, 1.967, 1 ]
+					},
+					{
+						"time": 2,
+						"x": 0.725,
+						"curve": [ 2.067, 0.725, 2.133, 0.912, 2.067, 1, 2.133, 1 ]
+					},
+					{
+						"time": 2.2,
+						"x": 0.912,
+						"curve": [ 2.333, 0.912, 2.467, 0.697, 2.333, 1, 2.467, 1 ]
+					},
+					{ "time": 2.6, "x": 0.697 }
+				]
+			},
+			"Vecna/body": {
+				"rotate": [
+					{
+						"value": -8.83,
+						"curve": [ 0.1, -8.83, 0.2, -10.33 ]
+					},
+					{
+						"time": 0.3,
+						"value": -10.33,
+						"curve": [ 0.333, -10.33, 0.367, -9.7 ]
+					},
+					{
+						"time": 0.4,
+						"value": -9.7,
+						"curve": [ 0.433, -9.7, 0.467, -10.29 ]
+					},
+					{
+						"time": 0.5,
+						"value": -10.29,
+						"curve": [ 0.533, -10.29, 0.567, -9.44 ]
+					},
+					{
+						"time": 0.6,
+						"value": -9.44,
+						"curve": [ 0.633, -9.44, 0.667, -10.57 ]
+					},
+					{
+						"time": 0.7,
+						"value": -10.57,
+						"curve": [ 0.733, -10.57, 0.767, -10.57 ]
+					},
+					{
+						"time": 0.8,
+						"value": -10.07,
+						"curve": [ 0.867, -9.07, 0.933, 2.35 ]
+					},
+					{
+						"time": 1,
+						"value": 4.54,
+						"curve": [ 1.133, 8.94, 1.267, 9.72 ]
+					},
+					{
+						"time": 1.4,
+						"value": 9.72,
+						"curve": [ 1.433, 9.72, 1.467, 5.68 ]
+					},
+					{
+						"time": 1.5,
+						"value": 5.68,
+						"curve": [ 1.544, 5.68, 1.589, 9.48 ]
+					},
+					{
+						"time": 1.6333,
+						"value": 9.48,
+						"curve": [ 1.667, 9.48, 1.7, 6.46 ]
+					},
+					{
+						"time": 1.7333,
+						"value": 6.46,
+						"curve": [ 1.789, 6.46, 1.844, 7.97 ]
+					},
+					{
+						"time": 1.9,
+						"value": 7.97,
+						"curve": [ 1.933, 7.97, 1.967, 4.71 ]
+					},
+					{
+						"time": 2,
+						"value": 4.71,
+						"curve": [ 2.067, 4.71, 2.133, 7.02 ]
+					},
+					{
+						"time": 2.2,
+						"value": 7.02,
+						"curve": [ 2.333, 7.02, 2.467, 2.31 ]
+					},
+					{ "time": 2.6, "value": 2.31 }
+				]
+			},
+			"Vecna/body3": {
+				"rotate": [
+					{
+						"value": -2.71,
+						"curve": [ 0.1, -2.71, 0.2, -6.09 ]
+					},
+					{
+						"time": 0.3,
+						"value": -6.51,
+						"curve": [ 0.333, -6.64, 0.367, -6.51 ]
+					},
+					{
+						"time": 0.4,
+						"value": -6.64,
+						"curve": [ 0.433, -6.78, 0.467, -7.99 ]
+					},
+					{
+						"time": 0.5,
+						"value": -7.99,
+						"curve": [ 0.533, -7.99, 0.567, -7.92 ]
+					},
+					{
+						"time": 0.6,
+						"value": -7.92,
+						"curve": [ 0.633, -7.92, 0.667, -9.55 ]
+					},
+					{
+						"time": 0.7,
+						"value": -9.81,
+						"curve": [ 0.733, -10.07, 0.767, -10.07 ]
+					},
+					{
+						"time": 0.8,
+						"value": -10.07,
+						"curve": [ 0.867, -10.07, 0.933, 2.91 ]
+					},
+					{
+						"time": 1,
+						"value": 4.54,
+						"curve": [ 1.133, 7.81, 1.267, 7.81 ]
+					},
+					{
+						"time": 1.4,
+						"value": 7.81,
+						"curve": [ 1.433, 7.81, 1.467, -1.07 ]
+					},
+					{
+						"time": 1.5,
+						"value": -1.07,
+						"curve": [ 1.544, -1.07, 1.589, 2.73 ]
+					},
+					{
+						"time": 1.6333,
+						"value": 2.73,
+						"curve": [ 1.667, 2.73, 1.7, -0.29 ]
+					},
+					{
+						"time": 1.7333,
+						"value": -0.29,
+						"curve": [ 1.789, -0.29, 1.844, 1.21 ]
+					},
+					{
+						"time": 1.9,
+						"value": 1.21,
+						"curve": [ 1.933, 1.21, 1.967, -2.04 ]
+					},
+					{
+						"time": 2,
+						"value": -2.04,
+						"curve": [ 2.067, -2.04, 2.133, 0.26 ]
+					},
+					{
+						"time": 2.2,
+						"value": 0.26,
+						"curve": [ 2.333, 0.26, 2.467, -4.44 ]
+					},
+					{ "time": 2.6, "value": -4.44 }
+				]
+			},
+			"Vecna/hup": {
+				"rotate": [
+					{
+						"value": -2.86,
+						"curve": [ 0.1, -2.86, 0.2, -7.14 ]
+					},
+					{
+						"time": 0.3,
+						"value": -8.86,
+						"curve": [ 0.333, -9.43, 0.367, -9.24 ]
+					},
+					{
+						"time": 0.4,
+						"value": -9.73,
+						"curve": [ 0.433, -10.22, 0.467, -11.36 ]
+					},
+					{
+						"time": 0.5,
+						"value": -11.82,
+						"curve": [ 0.533, -12.27, 0.567, -11.92 ]
+					},
+					{
+						"time": 0.6,
+						"value": -12.47,
+						"curve": [ 0.633, -13.02, 0.667, -14.5 ]
+					},
+					{
+						"time": 0.7,
+						"value": -15.1,
+						"curve": [ 0.733, -15.7, 0.767, -16.1 ]
+					},
+					{
+						"time": 0.8,
+						"value": -16.1,
+						"curve": [ 0.867, -16.1, 0.933, -10 ]
+					},
+					{
+						"time": 1,
+						"value": -8.41,
+						"curve": [ 1.133, -5.23, 1.267, -1.81 ]
+					},
+					{
+						"time": 1.4,
+						"value": -1.81,
+						"curve": [ 1.433, -1.81, 1.467, -6.96 ]
+					},
+					{
+						"time": 1.5,
+						"value": -6.96,
+						"curve": [ 1.544, -6.96, 1.589, -5.38 ]
+					},
+					{
+						"time": 1.6333,
+						"value": -5.38,
+						"curve": [ 1.667, -5.38, 1.7, -6.14 ]
+					},
+					{
+						"time": 1.7333,
+						"value": -6.14,
+						"curve": [ 1.789, -6.14, 1.844, -4.64 ]
+					},
+					{
+						"time": 1.9,
+						"value": -4.64,
+						"curve": [ 1.933, -4.64, 1.967, -7.9 ]
+					},
+					{
+						"time": 2,
+						"value": -7.9,
+						"curve": [ 2.067, -7.9, 2.133, -5.59 ]
+					},
+					{
+						"time": 2.2,
+						"value": -5.59,
+						"curve": [ 2.333, -5.59, 2.467, -10.29 ]
+					},
+					{ "time": 2.6, "value": -10.29 }
+				],
+				"translate": [
+					{
+						"x": -0.18,
+						"y": -3.64,
+						"curve": [ 0.267, -0.18, 0.533, -0.18, 0.267, -3.64, 0.533, -19.87 ]
+					},
+					{
+						"time": 0.8,
+						"x": 1.07,
+						"y": -19.87,
+						"curve": [ 0.867, 1.38, 0.933, 6.67, 0.867, -19.87, 0.933, 0.02 ]
+					},
+					{
+						"time": 1,
+						"x": 6.67,
+						"y": 0.25,
+						"curve": [ 1.133, 6.67, 1.267, -7.48, 1.133, 0.69, 1.267, 0.69 ]
+					},
+					{
+						"time": 1.4,
+						"x": -7.48,
+						"y": 0.69,
+						"curve": [ 1.8, -7.48, 2.2, -7.48, 1.8, 0.69, 2.2, 0.69 ]
+					},
+					{ "time": 2.6, "x": -7.48, "y": 0.69 }
+				]
+			},
+			"Vecna/arm_upper_l": {
+				"rotate": [
+					{ "value": 7.76 },
+					{ "time": 0.8, "value": 56.59 },
+					{ "time": 1, "value": -37.89 },
+					{ "time": 1.4, "value": -33.77 },
+					{ "time": 1.5, "value": -25.76 },
+					{ "time": 1.6333, "value": -30.32 },
+					{ "time": 2.6, "value": -14.55 }
+				]
+			},
+			"Vecna/arm_lower_l": {
+				"rotate": [
+					{
+						"value": 68.97,
+						"curve": [ 0.267, 68.97, 0.533, 103.57 ]
+					},
+					{
+						"time": 0.8,
+						"value": 103.57,
+						"curve": [ 0.867, 103.57, 0.933, 101.87 ]
+					},
+					{
+						"time": 1,
+						"value": 101.41,
+						"curve": [ 1.533, 97.68, 2.067, 90.96 ]
+					},
+					{ "time": 2.6, "value": 90.96 }
+				],
+				"translate": [
+					{
+						"x": 49.29,
+						"y": -4.46,
+						"curve": [ 0.333, 49.29, 0.667, 75.74, 0.333, -4.46, 0.667, 16.51 ]
+					},
+					{
+						"time": 1,
+						"x": 75.74,
+						"y": 16.51,
+						"curve": [ 1.533, 75.74, 2.067, 75.74, 1.533, 16.51, 2.067, 16.51 ]
+					},
+					{ "time": 2.6, "x": 75.74, "y": 16.51 }
+				]
+			},
+			"Vecna/arm_lower_r": {
+				"rotate": [
+					{
+						"value": -80.87,
+						"curve": [ 0.267, -80.87, 0.533, -80.87 ]
+					},
+					{
+						"time": 0.8,
+						"value": -80.87,
+						"curve": [ 0.867, -80.87, 0.933, -93.62 ]
+					},
+					{ "time": 1, "value": -100 }
+				]
+			},
+			"Vecna/arm_upper_r": {
+				"rotate": [
+					{
+						"value": 6.98,
+						"curve": [ 0.267, 6.98, 0.533, 6.98 ]
+					},
+					{
+						"time": 0.8,
+						"value": 6.98,
+						"curve": [ 0.867, 6.98, 0.933, 27.98 ]
+					},
+					{
+						"time": 1,
+						"value": 28.04,
+						"curve": [ 1.133, 28.15, 1.267, 28.04 ]
+					},
+					{
+						"time": 1.4,
+						"value": 28.15,
+						"curve": [ 1.433, 28.17, 1.467, 37.22 ]
+					},
+					{
+						"time": 1.5,
+						"value": 37.22,
+						"curve": [ 1.544, 37.22, 1.589, 35.31 ]
+					},
+					{ "time": 1.6333, "value": 34.36 }
+				]
+			},
+			"Vecna/head": {
+				"rotate": [
+					{
+						"value": -12.42,
+						"curve": [ 0.267, -12.42, 0.533, -41.03 ]
+					},
+					{
+						"time": 0.8,
+						"value": -41.03,
+						"curve": [ 0.867, -41.03, 0.933, 13.84 ]
+					},
+					{
+						"time": 1,
+						"value": 17.13,
+						"curve": [ 1.133, 23.7, 1.267, 23.7 ]
+					},
+					{
+						"time": 1.4,
+						"value": 23.7,
+						"curve": [ 1.433, 23.7, 1.467, 19.08 ]
+					},
+					{
+						"time": 1.5,
+						"value": 17.78,
+						"curve": [ 1.578, 14.75, 1.656, 10.72 ]
+					},
+					{
+						"time": 1.7333,
+						"value": 10.72,
+						"curve": [ 1.789, 10.72, 1.844, 12.43 ]
+					},
+					{
+						"time": 1.9,
+						"value": 13.45,
+						"curve": [ 2, 15.29, 2.1, 17.36 ]
+					},
+					{ "time": 2.2, "value": 19.31 }
+				]
+			},
+			"Vecna/brows": {
+				"translate": [
+					{
+						"curve": [ 0.178, 0, 0.356, -19.4, 0.178, 0, 0.356, 0 ]
+					},
+					{ "time": 0.5333, "x": -19.4, "curve": "stepped" },
+					{
+						"time": 0.8,
+						"x": -19.4,
+						"curve": [ 0.844, -19.4, 0.889, 10.75, 0.844, 0, 0.889, 0 ]
+					},
+					{ "time": 0.9333, "x": 10.75 }
+				],
+				"scale": [
+					{
+						"time": 0.8,
+						"curve": [ 0.844, 1, 0.889, 0.949, 0.844, 1, 0.889, 1 ]
+					},
+					{
+						"time": 0.9333,
+						"x": 0.93,
+						"curve": [ 1.089, 0.861, 1.244, 0.737, 1.089, 1, 1.244, 1 ]
+					},
+					{
+						"time": 1.4,
+						"x": 0.737,
+						"curve": [ 1.433, 0.737, 1.467, 0.817, 1.433, 1, 1.467, 1 ]
+					},
+					{ "time": 1.5, "x": 0.817 }
+				]
+			},
+			"Vecna/tentacle": {
+				"translate": [
+					{ "time": 2.6, "x": -136.91, "y": 26.42 }
+				]
+			},
+			"Vecna/tentacle3": {
+				"translate": [
+					{ "time": 2.6, "x": -0.86, "y": -17.17 }
+				]
+			},
+			"Vecna/tentacle2": {
+				"translate": [
+					{ "time": 2.6, "x": -0.92, "y": 6.97 }
+				]
+			}
+		},
+		"drawOrder": [
+			{
+				"offsets": [
+					{ "slot": "Vecna/arm_lower_l", "offset": 7 },
+					{ "slot": "Vecna/fist_l", "offset": 7 },
+					{ "slot": "Vecna/thumb_l", "offset": 7 }
+				]
+			}
+		]
+	},
+	"OP106/mind_palace_idle": {
+		"bones": {
+			"L_leg_IK": {
+				"translate": [
+					{
+						"x": 49.49,
+						"y": 1.52,
+						"curve": [ 0.036, 49.35, 0.068, 49.21, 0.036, 1.52, 0.068, 1.52 ]
+					},
+					{
+						"time": 0.1,
+						"x": 49.21,
+						"y": 1.52,
+						"curve": [ 0.5, 49.21, 0.9, 61.19, 0.5, 1.52, 0.9, 1.52 ]
+					},
+					{
+						"time": 1.3,
+						"x": 61.19,
+						"y": 1.52,
+						"curve": [ 1.668, 61.19, 2.036, 51.11, 1.668, 1.52, 2.036, 1.52 ]
+					},
+					{ "time": 2.4, "x": 49.49, "y": 1.52 }
+				]
+			},
+			"R_leg_LK": {
+				"translate": [
+					{
+						"x": -84.41,
+						"y": 6,
+						"curve": [ 0.036, -84.36, 0.068, -84.3, 0.036, 6, 0.068, 6 ]
+					},
+					{
+						"time": 0.1,
+						"x": -84.3,
+						"y": 6,
+						"curve": [ 0.5, -84.3, 0.9, -88.8, 0.5, 6, 0.9, 6 ]
+					},
+					{
+						"time": 1.3,
+						"x": -88.8,
+						"y": 6,
+						"curve": [ 1.668, -88.8, 2.036, -85.02, 1.668, 6, 2.036, 6 ]
+					},
+					{ "time": 2.4, "x": -84.41, "y": 6 }
+				]
+			},
+			"Vecna/hup": {
+				"rotate": [
+					{ "value": 0.15 }
+				]
+			},
+			"vecna_core": {
+				"translate": [
+					{
+						"y": 89.68,
+						"curve": [ 0.4, 0, 0.8, 0, 0.4, 89.68, 0.8, 149.05 ]
+					},
+					{
+						"time": 1.2,
+						"y": 149.05,
+						"curve": [ 1.6, 0, 2, 0, 1.6, 149.05, 2, 89.68 ]
+					},
+					{ "time": 2.4, "y": 89.68 }
+				]
+			},
+			"Vecna/body": {
+				"rotate": [
+					{
+						"value": -1.62,
+						"curve": [ 0.036, -1.63, 0.068, -1.64 ]
+					},
+					{
+						"time": 0.1,
+						"value": -1.64,
+						"curve": [ 0.5, -1.64, 0.9, -0.79 ]
+					},
+					{
+						"time": 1.3,
+						"value": -0.79,
+						"curve": [ 1.668, -0.79, 2.036, -1.51 ]
+					},
+					{ "time": 2.4, "value": -1.62 }
+				]
+			},
+			"Vecna/body3": {
+				"rotate": [
+					{
+						"value": 6.95,
+						"curve": [ 0.069, 6.91, 0.135, 6.89 ]
+					},
+					{
+						"time": 0.2,
+						"value": 6.89,
+						"curve": [ 0.6, 6.89, 1, 7.74 ]
+					},
+					{
+						"time": 1.4,
+						"value": 7.74,
+						"curve": [ 1.735, 7.74, 2.069, 7.15 ]
+					},
+					{ "time": 2.4, "value": 6.95 }
+				]
+			},
+			"Vecna/head": {
+				"rotate": [
+					{
+						"value": 4.33,
+						"curve": [ 0.1, 4.13, 0.2, 3.98 ]
+					},
+					{
+						"time": 0.3,
+						"value": 3.98,
+						"curve": [ 0.7, 3.98, 1.1, 6.15 ]
+					},
+					{
+						"time": 1.5,
+						"value": 6.15,
+						"curve": [ 1.8, 6.15, 2.1, 4.94 ]
+					},
+					{ "time": 2.4, "value": 4.33 }
+				]
+			},
+			"Vecna/brows": {
+				"translate": [
+					{
+						"x": -14.27,
+						"y": -2.76,
+						"curve": [ 0.133, -14.83, 0.267, -15.27, 0.133, -2.86, 0.267, -2.93 ]
+					},
+					{
+						"time": 0.4,
+						"x": -15.27,
+						"y": -2.93,
+						"curve": [ 0.8, -15.27, 1.2, -11.43, 0.8, -2.93, 1.2, -2.3 ]
+					},
+					{
+						"time": 1.6,
+						"x": -11.43,
+						"y": -2.3,
+						"curve": [ 1.867, -11.43, 2.133, -13.13, 1.867, -2.3, 2.133, -2.58 ]
+					},
+					{ "time": 2.4, "x": -14.27, "y": -2.76 }
+				],
+				"scale": [
+					{
+						"x": 1.169,
+						"curve": [ 0.133, 1.195, 0.267, 1.215, 0.133, 1, 0.267, 1 ]
+					},
+					{
+						"time": 0.4,
+						"x": 1.215,
+						"curve": [ 0.8, 1.215, 1.2, 1.04, 0.8, 1, 1.2, 1 ]
+					},
+					{
+						"time": 1.6,
+						"x": 1.04,
+						"curve": [ 1.867, 1.04, 2.133, 1.117, 1.867, 1, 2.133, 1 ]
+					},
+					{ "time": 2.4, "x": 1.169 }
+				]
+			},
+			"Vecna/arm_upper_l": {
+				"rotate": [
+					{
+						"value": 4.32,
+						"curve": [ 0.069, 4.25, 0.135, 4.19 ]
+					},
+					{
+						"time": 0.2,
+						"value": 4.19,
+						"curve": [ 0.6, 4.19, 1, 5.87 ]
+					},
+					{
+						"time": 1.4,
+						"value": 5.87,
+						"curve": [ 1.735, 5.87, 2.069, 4.71 ]
+					},
+					{ "time": 2.4, "value": 4.32 }
+				]
+			},
+			"Vecna/arm_upper_r": {
+				"rotate": [
+					{
+						"value": -19.47,
+						"curve": [ 0.069, -19.38, 0.135, -19.31 ]
+					},
+					{
+						"time": 0.2,
+						"value": -19.31,
+						"curve": [ 0.6, -19.31, 1, -21.36 ]
+					},
+					{
+						"time": 1.4,
+						"value": -21.36,
+						"curve": [ 1.735, -21.36, 2.069, -19.94 ]
+					},
+					{ "time": 2.4, "value": -19.47 }
+				]
+			},
+			"Vecna/arm_lower_r": {
+				"rotate": [
+					{
+						"value": 56.56,
+						"curve": [ 0.1, 57.28, 0.2, 57.78 ]
+					},
+					{
+						"time": 0.3,
+						"value": 57.78,
+						"curve": [ 0.7, 57.78, 1.1, 50.15 ]
+					},
+					{
+						"time": 1.5,
+						"value": 50.16,
+						"curve": [ 1.8, 50.16, 2.1, 54.42 ]
+					},
+					{ "time": 2.4, "value": 56.56 }
+				],
+				"translate": [
+					{ "x": 6.01, "y": -12.38 }
+				],
+				"scale": [
+					{ "y": -1 }
+				]
+			},
+			"Vecna/arm_lower_l": {
+				"rotate": [
+					{
+						"value": -40.43,
+						"curve": [ 0.1, -40.92, 0.2, -41.26 ]
+					},
+					{
+						"time": 0.3,
+						"value": -41.26,
+						"curve": [ 0.7, -41.26, 1.1, -36.08 ]
+					},
+					{
+						"time": 1.5,
+						"value": -36.08,
+						"curve": [ 1.8, -36.08, 2.1, -38.98 ]
+					},
+					{ "time": 2.4, "value": -40.43 }
+				],
+				"translate": [
+					{ "x": 23.39, "y": 30.48 }
+				],
+				"scale": [
+					{ "y": -1 }
+				]
+			},
+			"Vecna/foot_r": {
+				"rotate": [
+					{
+						"value": -9.49,
+						"curve": [ 0.4, -9.49, 0.8, -12.23 ]
+					},
+					{
+						"time": 1.2,
+						"value": -12.23,
+						"curve": [ 1.6, -12.23, 2, -9.49 ]
+					},
+					{ "time": 2.4, "value": -9.49 }
+				]
+			},
+			"Vecna/foot_l": {
+				"rotate": [
+					{
+						"value": -12.1,
+						"curve": [ 0.4, -12.1, 0.8, -18.76 ]
+					},
+					{
+						"time": 1.2,
+						"value": -18.76,
+						"curve": [ 1.6, -18.76, 2, -12.1 ]
+					},
+					{ "time": 2.4, "value": -12.1 }
+				]
+			},
+			"Vecna/leg_lower_r": {
+				"rotate": [
+					{ "value": -28.78 }
+				],
+				"translate": [
+					{ "x": 8.9, "y": 24.67 }
+				]
+			},
+			"Vecna/leg_upper_l": {
+				"rotate": [
+					{ "value": 26.03 }
+				],
+				"translate": [
+					{ "x": -15.71, "y": -3.45 }
+				]
+			},
+			"Vecna/leg_upper_r": {
+				"rotate": [
+					{ "value": 1.81 }
+				],
+				"translate": [
+					{ "x": 4.98, "y": -0.79 }
+				]
+			},
+			"Vecna/shadow": {
+				"scale": [
+					{
+						"x": 0.9,
+						"y": 0.9,
+						"curve": [ 0.4, 0.9, 0.8, 0.8, 0.4, 0.9, 0.8, 0.8 ]
+					},
+					{
+						"time": 1.2,
+						"x": 0.8,
+						"y": 0.8,
+						"curve": [ 1.6, 0.8, 2, 0.9, 1.6, 0.8, 2, 0.9 ]
+					},
+					{ "time": 2.4, "x": 0.9, "y": 0.9 }
+				]
+			},
+			"Vecna/fist_l": {
+				"rotate": [
+					{
+						"value": 0.97,
+						"curve": [ 0.133, 0.42, 0.267, 0 ]
+					},
+					{
+						"time": 0.4,
+						"curve": [ 0.8, 0, 1.2, 3.73 ]
+					},
+					{
+						"time": 1.6,
+						"value": 3.73,
+						"curve": [ 1.867, 3.73, 2.133, 2.08 ]
+					},
+					{ "time": 2.4, "value": 0.97 }
+				]
+			},
+			"Vecna/hand_r": {
+				"rotate": [
+					{
+						"value": -1.03,
+						"curve": [ 0.133, -0.45, 0.267, 0 ]
+					},
+					{
+						"time": 0.4,
+						"curve": [ 0.8, 0, 1.2, -3.95 ]
+					},
+					{
+						"time": 1.6,
+						"value": -3.95,
+						"curve": [ 1.867, -3.95, 2.133, -2.2 ]
+					},
+					{ "time": 2.4, "value": -1.03 }
+				]
+			},
+			"Vecna/middle_finger_r": {
+				"rotate": [
+					{
+						"value": -5.09,
+						"curve": [ 0.167, -2.35, 0.333, 0 ]
+					},
+					{
+						"time": 0.5,
+						"curve": [ 0.9, 0, 1.3, -13.52 ]
+					},
+					{
+						"time": 1.7,
+						"value": -13.52,
+						"curve": [ 1.933, -13.52, 2.167, -8.92 ]
+					},
+					{ "time": 2.4, "value": -5.09 }
+				]
+			},
+			"Vecna/ring_finger_r": {
+				"rotate": [
+					{
+						"value": -6.76,
+						"curve": [ 0.2, -3.38, 0.4, 0 ]
+					},
+					{
+						"time": 0.6,
+						"curve": [ 1, 0, 1.4, -13.52 ]
+					},
+					{
+						"time": 1.8,
+						"value": -13.52,
+						"curve": [ 2, -13.52, 2.2, -10.14 ]
+					},
+					{ "time": 2.4, "value": -6.76 }
+				]
+			},
+			"Vecna/pinky_r": {
+				"rotate": [
+					{
+						"value": -8.43,
+						"curve": [ 0.233, -4.59, 0.467, 0 ]
+					},
+					{
+						"time": 0.7,
+						"curve": [ 1.1, 0, 1.5, -13.52 ]
+					},
+					{
+						"time": 1.9,
+						"value": -13.52,
+						"curve": [ 2.067, -13.52, 2.233, -11.16 ]
+					},
+					{ "time": 2.4, "value": -8.43 }
+				]
+			},
+			"Vecna/leg_lower_l": {
+				"rotate": [
+					{ "value": -25.33 }
+				]
+			}
+		},
+		"ik": {
+			"L_leg_IK": [
+				{
+					"bendPositive": false,
+					"stretch": true,
+					"curve": [ 0.036, 1, 0.068, 1, 0.036, 0, 0.068, 0 ]
+				},
+				{
+					"time": 0.1,
+					"bendPositive": false,
+					"stretch": true,
+					"curve": [ 0.9, 1, 1.636, 1, 0.9, 0, 1.636, 0 ]
+				},
+				{ "time": 2.4, "bendPositive": false, "stretch": true }
+			],
+			"R_leg_LK": [
+				{
+					"bendPositive": false,
+					"stretch": true,
+					"curve": [ 0.036, 1, 0.068, 1, 0.036, 0, 0.068, 0 ]
+				},
+				{
+					"time": 0.1,
+					"bendPositive": false,
+					"stretch": true,
+					"curve": [ 0.9, 1, 1.636, 1, 0.9, 0, 1.636, 0 ]
+				},
+				{ "time": 2.4, "bendPositive": false, "stretch": true }
+			]
+		}
+	},
+	"OP106/run": {
+		"bones": {
+			"vecna_core": {
+				"rotate": [
+					{},
+					{ "time": 0.1667, "value": -0.01 },
+					{ "time": 0.6667 },
+					{ "time": 0.8333, "value": -0.01 },
+					{ "time": 1.3333 }
+				]
+			},
+			"Vecna/hup": {
+				"rotate": [
+					{ "value": -1.33 },
+					{ "time": 0.1667, "value": -3.19 },
+					{ "time": 0.5, "value": -0.5 },
+					{ "time": 0.6667, "value": -1.33 },
+					{ "time": 0.8333, "value": -3.19 },
+					{ "time": 1.1667, "value": -0.5 },
+					{ "time": 1.3333, "value": -1.33 }
+				],
+				"translatex": [
+					{},
+					{ "time": 0.3333, "value": 5.58 },
+					{ "time": 0.6667 },
+					{ "time": 1, "value": -6.46 },
+					{ "time": 1.3333 }
+				],
+				"translatey": [
+					{ "value": -7.92 },
+					{ "time": 0.1667, "value": -15.12 },
+					{ "time": 0.3333, "value": -9.36 },
+					{ "time": 0.5, "value": -2.86 },
+					{ "time": 0.6667, "value": -19.67 },
+					{ "time": 0.8333, "value": -26.87 },
+					{ "time": 1, "value": -14.66 },
+					{ "time": 1.1667, "value": -2.86 },
+					{ "time": 1.3333, "value": -7.92 }
+				]
+			},
+			"Vecna/leg_upper_r": {
+				"rotate": [
+					{ "value": 27.82 }
+				],
+				"translate": [
+					{ "x": -32.83, "y": -10.98 },
+					{ "time": 0.6667, "x": -12.49, "y": -18.37 },
+					{ "time": 1.3333, "x": -32.83, "y": -10.98 }
+				]
+			},
+			"R_leg_LK": {
+				"rotate": [
+					{},
+					{ "time": 0.1667, "value": -0.01 },
+					{ "time": 0.6667 }
+				],
+				"translate": [
+					{ "x": 11.52 },
+					{ "time": 0.1667, "x": -38.89 },
+					{ "time": 0.6667, "x": -174.62 },
+					{ "time": 0.8333, "x": -201.1, "y": 36.98 },
+					{ "time": 1.3333, "x": 11.52 }
+				]
+			},
+			"L_leg_IK": {
+				"rotate": [
+					{},
+					{ "time": 0.1667, "value": -0.01 },
+					{ "time": 0.6667 }
+				],
+				"translate": [
+					{ "x": -24.48 },
+					{ "time": 0.1667, "x": -87.85, "y": 37.45 },
+					{ "time": 0.6667, "x": 152.61 },
+					{ "time": 1.1667, "x": 19.79 },
+					{ "time": 1.3333, "x": -24.48 }
+				]
+			},
+			"root": {
+				"rotate": [
+					{},
+					{ "time": 0.1667, "value": -0.01 },
+					{ "time": 0.6667 },
+					{ "time": 0.8333, "value": -0.01 },
+					{ "time": 1.3333 }
+				]
+			},
+			"Vecna_root": {
+				"rotate": [
+					{},
+					{ "time": 0.1667, "value": -0.01 },
+					{ "time": 0.6667 },
+					{ "time": 0.8333, "value": -0.01 },
+					{ "time": 1.3333 }
+				]
+			},
+			"Vecna/shadow": {
+				"rotate": [
+					{},
+					{ "time": 0.1667, "value": -0.01 },
+					{ "time": 0.6667 },
+					{ "time": 0.8333, "value": -0.01 },
+					{ "time": 1.3333 }
+				]
+			},
+			"Vecna/body": {
+				"rotate": [
+					{
+						"curve": [ 0.043, 0.68, 0.111, 2.11 ]
+					},
+					{
+						"time": 0.1667,
+						"value": 2.11,
+						"curve": [ 0.333, 2.11, 0.5, 0.96 ]
+					},
+					{
+						"time": 0.6667,
+						"curve": [ 0.722, -0.32, 0.778, -1.74 ]
+					},
+					{
+						"time": 0.8333,
+						"value": -1.74,
+						"curve": [ 1, -1.74, 1.194, -0.77 ]
+					},
+					{ "time": 1.3333 }
+				],
+				"translate": [
+					{
+						"time": 0.6667,
+						"curve": [ 0.889, 0, 1.111, 0, 0.889, 0, 1.111, 0 ]
+					},
+					{ "time": 1.3333 }
+				]
+			},
+			"Vecna/body3": {
+				"rotate": [
+					{
+						"curve": [ 0.039, 0.7, 0.111, 2.11 ]
+					},
+					{
+						"time": 0.1667,
+						"value": 2.11,
+						"curve": [ 0.333, 2.11, 0.5, 0.93 ]
+					},
+					{
+						"time": 0.6667,
+						"curve": [ 0.722, -0.31, 0.778, -1.62 ]
+					},
+					{
+						"time": 0.8333,
+						"value": -1.62,
+						"curve": [ 1, -1.62, 1.204, -1.18 ]
+					},
+					{ "time": 1.3333 }
+				],
+				"translate": [
+					{
+						"time": 0.6667,
+						"curve": [ 0.889, 0, 1.111, 0, 0.889, 0, 1.111, 0 ]
+					},
+					{ "time": 1.3333 }
+				]
+			},
+			"Vecna/arm_upper_l": {
+				"rotate": [
+					{
+						"curve": [ 0.07, 2.92, 0.222, 8.41 ]
+					},
+					{
+						"time": 0.3333,
+						"value": 8.41,
+						"curve": [ 0.444, 8.41, 0.556, 2.55 ]
+					},
+					{
+						"time": 0.6667,
+						"curve": [ 0.778, -2.55, 0.889, -6.89 ]
+					},
+					{
+						"time": 1,
+						"value": -6.89,
+						"curve": [ 1.111, -6.89, 1.243, -2.75 ]
+					},
+					{ "time": 1.3333 }
+				],
+				"translate": [
+					{
+						"time": 0.6667,
+						"curve": [ 0.889, 0, 1.111, 0, 0.889, 0, 1.111, 0 ]
+					},
+					{ "time": 1.3333 }
+				]
+			},
+			"Vecna/arm_lower_l": {
+				"rotate": [
+					{
+						"value": 10,
+						"curve": [ 0.117, 10.84, 0.222, 15.89 ]
+					},
+					{
+						"time": 0.3333,
+						"value": 15.89,
+						"curve": [ 0.444, 15.89, 0.556, 12.4 ]
+					},
+					{
+						"time": 0.6667,
+						"value": 12.4,
+						"curve": [ 0.778, 12.4, 0.889, 19.51 ]
+					},
+					{
+						"time": 1,
+						"value": 19.51,
+						"curve": [ 1.111, 19.51, 1.196, 10.52 ]
+					},
+					{ "time": 1.3333, "value": 10 }
+				],
+				"translate": [
+					{
+						"curve": [ 0.222, 0, 0.444, 0, 0.222, 0, 0.444, 0 ]
+					},
+					{ "time": 0.6667 }
+				]
+			},
+			"Vecna/fist_l": {
+				"rotate": [
+					{
+						"curve": [ 0.111, 0, 0.222, 13.13 ]
+					},
+					{
+						"time": 0.3333,
+						"value": 13.13,
+						"curve": [ 0.444, 13.13, 0.556, 0.02 ]
+					},
+					{
+						"time": 0.6667,
+						"curve": [ 0.722, -0.01, 0.778, -0.01 ]
+					},
+					{
+						"time": 0.8333,
+						"value": -0.01,
+						"curve": [ 1, -0.01, 1.167, 0 ]
+					},
+					{ "time": 1.3333 }
+				],
+				"translate": [
+					{
+						"time": 0.6667,
+						"curve": [ 0.889, 0, 1.111, 0, 0.889, 0, 1.111, 0 ]
+					},
+					{ "time": 1.3333 }
+				]
+			},
+			"Vecna/arm_upper_r": {
+				"rotate": [
+					{
+						"curve": [ 0.103, 4.38, 0.222, 6.51 ]
+					},
+					{
+						"time": 0.3333,
+						"value": 6.51,
+						"curve": [ 0.444, 6.51, 0.556, 2.22 ]
+					},
+					{
+						"time": 0.6667,
+						"curve": [ 0.778, -2.22, 0.889, -6.83 ]
+					},
+					{
+						"time": 1,
+						"value": -6.83,
+						"curve": [ 1.111, -6.83, 1.225, -3.11 ]
+					},
+					{ "time": 1.3333 }
+				],
+				"translate": [
+					{
+						"curve": [ 0.222, 0, 0.444, 0, 0.222, 0, 0.444, 0 ]
+					},
+					{ "time": 0.6667 }
+				]
+			},
+			"Vecna/arm_lower_r": {
+				"rotate": [
+					{
+						"curve": [ 0.111, 0, 0.222, -8.16 ]
+					},
+					{
+						"time": 0.3333,
+						"value": -8.16,
+						"curve": [ 0.444, -8.16, 0.556, 0 ]
+					},
+					{
+						"time": 0.6667,
+						"curve": [ 0.778, 0, 0.889, -7.88 ]
+					},
+					{
+						"time": 1,
+						"value": -7.88,
+						"curve": [ 1.111, -7.88, 1.222, 0 ]
+					},
+					{ "time": 1.3333 }
+				],
+				"translate": [
+					{
+						"time": 0.6667,
+						"curve": [ 0.889, 0, 1.111, 0, 0.889, 0, 1.111, 0 ]
+					},
+					{ "time": 1.3333 }
+				]
+			},
+			"Vecna/hand_r": {
+				"rotate": [
+					{
+						"curve": [ 0.111, 0, 0.222, -8.95 ]
+					},
+					{
+						"time": 0.3333,
+						"value": -8.95,
+						"curve": [ 0.444, -8.95, 0.556, 0 ]
+					},
+					{
+						"time": 0.6667,
+						"curve": [ 0.778, 0, 0.889, -0.01 ]
+					},
+					{
+						"time": 1,
+						"value": -0.01,
+						"curve": [ 1.111, -0.01, 1.222, 0 ]
+					},
+					{ "time": 1.3333 }
+				],
+				"translate": [
+					{
+						"time": 0.6667,
+						"curve": [ 0.889, 0, 1.111, 0, 0.889, 0, 1.111, 0 ]
+					},
+					{ "time": 1.3333 }
+				]
+			},
+			"Vecna/thumb_r": {
+				"rotate": [
+					{
+						"curve": [ 0.056, 0, 0.111, -0.01 ]
+					},
+					{
+						"time": 0.1667,
+						"value": -0.01,
+						"curve": [ 0.333, -0.01, 0.5, 0 ]
+					},
+					{
+						"time": 0.6667,
+						"curve": [ 0.722, 0, 0.778, -0.01 ]
+					},
+					{
+						"time": 0.8333,
+						"value": -0.01,
+						"curve": [ 1, -0.01, 1.167, 0 ]
+					},
+					{ "time": 1.3333 }
+				],
+				"translate": [
+					{
+						"curve": [ 0.222, 0, 0.444, 0, 0.222, 0, 0.444, 0 ]
+					},
+					{ "time": 0.6667 }
+				]
+			},
+			"Vecna/middle_finger_r": {
+				"rotate": [
+					{},
+					{ "time": 0.1667, "value": -0.01 },
+					{ "time": 0.6667 },
+					{ "time": 0.8333, "value": -0.01 },
+					{ "time": 1.3333 }
+				]
+			},
+			"Vecna/ring_finger_r": {
+				"rotate": [
+					{},
+					{ "time": 0.1667, "value": -0.01 },
+					{ "time": 0.6667 },
+					{ "time": 0.8333, "value": -0.01 },
+					{ "time": 1.3333 }
+				]
+			},
+			"Vecna/pinky_r": {
+				"rotate": [
+					{
+						"curve": [ 0.056, 0, 0.111, -0.01 ]
+					},
+					{
+						"time": 0.1667,
+						"value": -0.01,
+						"curve": [ 0.333, -0.01, 0.5, 0 ]
+					},
+					{
+						"time": 0.6667,
+						"curve": [ 0.722, 0, 0.778, -0.01 ]
+					},
+					{
+						"time": 0.8333,
+						"value": -0.01,
+						"curve": [ 1, -0.01, 1.167, 0 ]
+					},
+					{ "time": 1.3333 }
+				],
+				"translate": [
+					{
+						"time": 0.6667,
+						"curve": [ 0.889, 0, 1.111, 0, 0.889, 0, 1.111, 0 ]
+					},
+					{ "time": 1.3333 }
+				]
+			},
+			"Vecna/leg_upper_l": {
+				"rotate": [
+					{ "value": 7.13 }
+				],
+				"translate": [
+					{},
+					{ "time": 0.6667, "x": -16.87, "y": -5.25 },
+					{ "time": 1.3333 }
+				]
+			},
+			"Vecna/leg_lower_l": {
+				"rotate": [
+					{ "value": -18.41 }
+				]
+			},
+			"Vecna/foot_l": {
+				"rotate": [
+					{ "value": -10.66 },
+					{ "time": 0.1667, "value": -29.93 },
+					{ "time": 0.5, "value": -15.67 },
+					{ "time": 0.6667, "value": 16.73 },
+					{ "time": 0.8333, "value": -0.01, "curve": "stepped" },
+					{ "time": 1.1667, "value": -0.01 },
+					{ "time": 1.3333, "value": -10.66 }
+				]
+			},
+			"Vecna/leg_lower_r": {
+				"rotate": [
+					{ "value": -33.79 }
+				]
+			},
+			"Vecna/foot_r": {
+				"rotate": [
+					{ "value": 12.18 },
+					{ "time": 0.1667, "value": -0.01 },
+					{ "time": 0.5 },
+					{ "time": 0.6667, "value": -9.63 },
+					{ "time": 0.8333, "value": -22.95 },
+					{ "time": 1.1667, "value": -16.55 },
+					{ "time": 1.3333, "value": 12.18 }
+				]
+			},
+			"Vecna/head": {
+				"rotate": [
+					{
+						"curve": [ 0.056, 0, 0.111, -3.91 ]
+					},
+					{
+						"time": 0.1667,
+						"value": -3.91,
+						"curve": [ 0.333, -3.91, 0.5, -1.8 ]
+					},
+					{
+						"time": 0.6667,
+						"curve": [ 0.722, 0.6, 0.778, 3.28 ]
+					},
+					{
+						"time": 0.8333,
+						"value": 3.28,
+						"curve": [ 1, 3.28, 1.167, 0 ]
+					},
+					{ "time": 1.3333 }
+				],
+				"translate": [
+					{
+						"time": 0.6667,
+						"curve": [ 0.889, 0, 1.111, 0, 0.889, 0, 1.111, 0 ]
+					},
+					{ "time": 1.3333 }
+				]
+			},
+			"Vecna/jaw": {
+				"rotate": [
+					{},
+					{ "time": 0.1667, "value": -0.01 },
+					{ "time": 0.6667 },
+					{ "time": 0.8333, "value": -0.01 },
+					{ "time": 1.3333 }
+				]
+			},
+			"Vecna/brows": {
+				"rotate": [
+					{},
+					{ "time": 0.1667, "value": -0.01 },
+					{ "time": 0.6667 },
+					{ "time": 0.8333, "value": -0.01 },
+					{ "time": 1.3333 }
+				]
+			},
+			"Vecna/eye": {
+				"rotate": [
+					{},
+					{ "time": 0.1667, "value": -0.01 },
+					{ "time": 0.6667 },
+					{ "time": 0.8333, "value": -0.01 },
+					{ "time": 1.3333 }
+				]
+			},
+			"Vecna/tentacle": {
+				"rotate": [
+					{
+						"curve": [ 0.056, 0, 0.111, -0.01 ]
+					},
+					{
+						"time": 0.1667,
+						"value": -0.01,
+						"curve": [ 0.333, -0.01, 0.5, 0 ]
+					},
+					{
+						"time": 0.6667,
+						"curve": [ 0.722, 0, 0.778, -0.01 ]
+					},
+					{
+						"time": 0.8333,
+						"value": -0.01,
+						"curve": [ 1, -0.01, 1.167, 0 ]
+					},
+					{ "time": 1.3333 }
+				],
+				"translate": [
+					{
+						"time": 0.6667,
+						"curve": [ 0.889, 0, 1.111, 0, 0.889, 0, 1.111, 0 ]
+					},
+					{ "time": 1.3333 }
+				]
+			},
+			"Vecna/tentacle3": {
+				"rotate": [
+					{
+						"curve": [ 0.056, 0, 0.111, -0.01 ]
+					},
+					{
+						"time": 0.1667,
+						"value": -0.01,
+						"curve": [ 0.333, -0.01, 0.5, 0 ]
+					},
+					{
+						"time": 0.6667,
+						"curve": [ 0.722, 0, 0.778, -0.01 ]
+					},
+					{
+						"time": 0.8333,
+						"value": -0.01,
+						"curve": [ 1, -0.01, 1.167, 0 ]
+					},
+					{ "time": 1.3333 }
+				],
+				"translate": [
+					{
+						"curve": [ 0.222, 0, 0.444, 0, 0.222, 0, 0.444, 0 ]
+					},
+					{ "time": 0.6667 }
+				]
+			},
+			"fire_root": {
+				"rotate": [
+					{},
+					{ "time": 0.1667, "value": -0.01 },
+					{ "time": 0.6667 },
+					{ "time": 0.8333, "value": -0.01 },
+					{ "time": 1.3333 }
+				]
+			},
+			"vecna_fire/glow": {
+				"rotate": [
+					{},
+					{ "time": 0.1667, "value": -0.01 },
+					{ "time": 0.6667 },
+					{ "time": 0.8333, "value": -0.01 },
+					{ "time": 1.3333 }
+				]
+			},
+			"vecna_fire/ash": {
+				"rotate": [
+					{},
+					{ "time": 0.1667, "value": -0.01 },
+					{ "time": 0.6667 },
+					{ "time": 0.8333, "value": -0.01 },
+					{ "time": 1.3333 }
+				]
+			},
+			"vecna_fire/skull": {
+				"rotate": [
+					{},
+					{ "time": 0.1667, "value": -0.01 },
+					{ "time": 0.6667 },
+					{ "time": 0.8333, "value": -0.01 },
+					{ "time": 1.3333 }
+				]
+			},
+			"Vecna/thumb_l": {
+				"rotate": [
+					{
+						"curve": [ 0.056, 0, 0.111, -0.01 ]
+					},
+					{
+						"time": 0.1667,
+						"value": -0.01,
+						"curve": [ 0.333, -0.01, 0.5, 0 ]
+					},
+					{
+						"time": 0.6667,
+						"curve": [ 0.722, 0, 0.778, -0.01 ]
+					},
+					{
+						"time": 0.8333,
+						"value": -0.01,
+						"curve": [ 1, -0.01, 1.167, 0 ]
+					},
+					{ "time": 1.3333 }
+				],
+				"translate": [
+					{
+						"time": 0.6667,
+						"curve": [ 0.889, 0, 1.111, 0, 0.889, 0, 1.111, 0 ]
+					},
+					{ "time": 1.3333 }
+				]
+			},
+			"tentacle_mindlair": {
+				"rotate": [
+					{},
+					{ "time": 0.1667, "value": -0.01 },
+					{ "time": 0.6667 },
+					{ "time": 0.8333, "value": -0.01 },
+					{ "time": 1.3333 }
+				]
+			}
+		}
+	},
+	"OP106/tentacle_grapple": {
+		"slots": {
+			"Vecna/tentacle": {
+				"attachment": [
+					{ "name": "Vecna/tentacle" }
+				]
+			}
+		},
+		"bones": {
+			"Vecna/arm_lower_r": {
+				"rotate": [
+					{
+						"value": 110.19,
+						"curve": [ 0.089, 110.19, 0.178, 123.7 ]
+					},
+					{
+						"time": 0.2667,
+						"value": 123.7,
+						"curve": [ 0.311, 123.7, 0.356, 23.66 ]
+					},
+					{
+						"time": 0.4,
+						"value": 23.66,
+						"curve": [ 0.6, 23.66, 0.764, 37.68 ]
+					},
+					{ "time": 1, "value": 37.68 }
+				],
+				"scale": [
+					{ "y": -1 }
+				]
+			},
+			"Vecna/arm_upper_r": {
+				"rotate": [
+					{
+						"value": -45.71,
+						"curve": [ 0.089, -45.71, 0.178, -53.94 ]
+					},
+					{
+						"time": 0.2667,
+						"value": -53.94,
+						"curve": [ 0.311, -53.94, 0.356, 41.15 ]
+					},
+					{
+						"time": 0.4,
+						"value": 42.04,
+						"curve": [ 0.6, 46.04, 0.764, 46.04 ]
+					},
+					{ "time": 1, "value": 46.04 }
+				]
+			},
+			"Vecna/hup": {
+				"rotate": [
+					{
+						"value": -7.88,
+						"curve": [ 0.089, -7.88, 0.178, -11.32 ]
+					},
+					{
+						"time": 0.2667,
+						"value": -11.32,
+						"curve": [ 0.311, -11.32, 0.356, -3.96 ]
+					},
+					{
+						"time": 0.4,
+						"value": -3.55,
+						"curve": [ 0.6, -1.71, 0.764, -1.71 ]
+					},
+					{ "time": 1, "value": -1.71 }
+				],
+				"translate": [
+					{
+						"x": 7.96,
+						"y": -9.55,
+						"curve": [ 0.089, 7.96, 0.178, 11.86, 0.089, -9.55, 0.178, -16.98 ]
+					},
+					{
+						"time": 0.2667,
+						"x": 17.33,
+						"y": -16.98,
+						"curve": [ 0.311, 20.06, 0.356, 27.49, 0.311, -16.98, 0.356, -13.6 ]
+					},
+					{ "time": 0.4, "x": 32.57, "y": -11.9 }
+				]
+			},
+			"Vecna/body": {
+				"rotate": [
+					{
+						"value": -6.38,
+						"curve": [ 0.133, -6.38, 0.267, 0.41 ]
+					},
+					{
+						"time": 0.4,
+						"value": 1.16,
+						"curve": [ 0.6, 2.29, 0.764, 2.29 ]
+					},
+					{ "time": 1, "value": 2.29 }
+				]
+			},
+			"Vecna/body3": {
+				"rotate": [
+					{
+						"value": -6.38,
+						"curve": [ 0.133, -6.38, 0.267, 0.41 ]
+					},
+					{
+						"time": 0.4,
+						"value": 1.16,
+						"curve": [ 0.6, 2.29, 0.764, 2.29 ]
+					},
+					{ "time": 1, "value": 2.29 }
+				]
+			},
+			"Vecna/arm_upper_l": {
+				"rotate": [
+					{
+						"value": -12.36,
+						"curve": [ 0.089, -12.36, 0.178, -18.19 ]
+					},
+					{
+						"time": 0.2667,
+						"value": -18.19,
+						"curve": [ 0.311, -18.19, 0.356, -5.11 ]
+					},
+					{
+						"time": 0.4,
+						"value": -4.25,
+						"curve": [ 0.6, -0.38, 0.764, -0.38 ]
+					},
+					{ "time": 1, "value": -0.38 }
+				]
+			},
+			"Vecna/arm_lower_l": {
+				"rotate": [
+					{
+						"value": 15.42,
+						"curve": [ 0.089, 15.42, 0.178, 25.93 ]
+					},
+					{
+						"time": 0.2667,
+						"value": 25.93,
+						"curve": [ 0.311, 25.93, 0.356, 13.46 ]
+					},
+					{
+						"time": 0.4,
+						"value": 13.46,
+						"curve": [ 0.6, 13.46, 0.764, 17.56 ]
+					},
+					{ "time": 1, "value": 17.56 }
+				],
+				"translate": [
+					{
+						"curve": [ 0.089, 0, 0.178, 21.06, 0.089, 0, 0.178, -4.86 ]
+					},
+					{ "time": 0.2667, "x": 21.06, "y": -4.86 }
+				]
+			},
+			"Vecna/fist_l": {
+				"rotate": [
+					{ "value": 18.03 }
+				]
+			},
+			"Vecna/head": {
+				"rotate": [
+					{
+						"value": 12.91,
+						"curve": [ 0.089, 12.91, 0.178, 18.76 ]
+					},
+					{
+						"time": 0.2667,
+						"value": 18.76,
+						"curve": [ 0.311, 18.76, 0.356, -7.02 ]
+					},
+					{
+						"time": 0.4,
+						"value": -8.03,
+						"curve": [ 0.6, -12.54, 0.764, -12.54 ]
+					},
+					{ "time": 1, "value": -12.54 }
+				]
+			},
+			"Vecna/tentacle": {
+				"translate": [
+					{ "x": -513.48, "y": -809.61 }
+				],
+				"scale": [
+					{
+						"x": 0,
+						"curve": [ 0.423, 0.126, 0.309, 1, 0.423, 1.126, 0.309, 1 ]
+					},
+					{ "time": 0.4 }
+				]
+			},
+			"root": {
+				"translate": [
+					{
+						"curve": [ 0.089, 0, 0.178, 0, 0.089, 0, 0.178, 0 ]
+					},
+					{ "time": 0.2667 }
+				]
+			},
+			"Vecna/hand_r": {
+				"rotate": [
+					{
+						"curve": [ 0.133, 0, 0.267, -31.98 ]
+					},
+					{ "time": 0.4, "value": -31.98 }
+				]
+			},
+			"Vecna/thumb_r": {
+				"rotate": [
+					{
+						"curve": [ 0.089, 0, 0.178, -26.84 ]
+					},
+					{
+						"time": 0.2667,
+						"value": -26.84,
+						"curve": [ 0.311, -26.84, 0.356, -15.95 ]
+					},
+					{
+						"time": 0.4,
+						"value": -10.51,
+						"curve": [ 0.402, -10.21, 0.8, 4.18 ]
+					},
+					{ "time": 1, "value": 4.18 }
+				]
+			},
+			"Vecna/middle_finger_r": {
+				"rotate": [
+					{
+						"curve": [ 0.089, 0, 0.178, 27.19 ]
+					},
+					{
+						"time": 0.2667,
+						"value": 27.19,
+						"curve": [ 0.311, 27.19, 0.356, 5.2 ]
+					},
+					{
+						"time": 0.4,
+						"value": -5.79,
+						"curve": [ 0.401, -6, 0.8, -34.89 ]
+					},
+					{ "time": 1, "value": -34.89 }
+				]
+			},
+			"Vecna/ring_finger_r": {
+				"rotate": [
+					{
+						"curve": [ 0.089, 0, 0.178, 27.19 ]
+					},
+					{
+						"time": 0.2667,
+						"value": 27.19,
+						"curve": [ 0.311, 27.19, 0.356, 5.2 ]
+					},
+					{
+						"time": 0.4,
+						"value": -5.79,
+						"curve": [ 0.401, -6, 0.8, -34.89 ]
+					},
+					{ "time": 1, "value": -34.89 }
+				]
+			},
+			"Vecna/pinky_r": {
+				"rotate": [
+					{
+						"curve": [ 0.089, 0, 0.178, 27.19 ]
+					},
+					{
+						"time": 0.2667,
+						"value": 27.19,
+						"curve": [ 0.311, 27.19, 0.356, 5.2 ]
+					},
+					{
+						"time": 0.4,
+						"value": -5.79,
+						"curve": [ 0.401, -6, 0.8, -34.89 ]
+					},
+					{ "time": 1, "value": -34.89 }
+				]
+			},
+			"Vecna/leg_upper_l": {
+				"rotate": [
+					{ "value": 12.57 }
+				]
+			},
+			"Vecna/leg_lower_l": {
+				"rotate": [
+					{ "value": -11.34 }
+				]
+			},
+			"Vecna/leg_upper_r": {
+				"rotate": [
+					{ "value": 30.04 }
+				]
+			},
+			"Vecna/leg_lower_r": {
+				"rotate": [
+					{ "value": -40.34 }
+				]
+			},
+			"Vecna/tentacle7": {
+				"scale": [
+					{
+						"x": 0,
+						"curve": [ 0.423, 0.126, 0.309, 1, 0.423, 1.126, 0.309, 1 ]
+					},
+					{ "time": 0.4 }
+				]
+			},
+			"Vecna/tentacle3": {
+				"scale": [
+					{
+						"x": 0,
+						"curve": [ 0.423, 0.126, 0.309, 1, 0.423, 1.126, 0.309, 1 ]
+					},
+					{ "time": 0.4 }
+				]
+			},
+			"Vecna/tentacle2": {
+				"scale": [
+					{
+						"x": 0,
+						"curve": [ 0.423, 0.126, 0.309, 1, 0.423, 1.126, 0.309, 1 ]
+					},
+					{ "time": 0.4 }
+				]
+			},
+			"Vecna/tentacle5": {
+				"scale": [
+					{
+						"x": 0,
+						"curve": [ 0.423, 0.126, 0.309, 1, 0.423, 1.126, 0.309, 1 ]
+					},
+					{ "time": 0.4 }
+				]
+			},
+			"Vecna/tentacle4": {
+				"scale": [
+					{
+						"x": 0,
+						"curve": [ 0.423, 0.126, 0.309, 1, 0.423, 1.126, 0.309, 1 ]
+					},
+					{ "time": 0.4 }
+				]
+			}
+		},
+		"deform": {
+			"default": {
+				"tentacle_path": {
+					"tentacle_path": [
+						{
+							"time": 0.4,
+							"offset": 6,
+							"vertices": [ 0.4729, 6.14812, 0.4729, 6.14812, 0.4729, 6.14812 ]
+						},
+						{
+							"time": 0.5667,
+							"vertices": [ -2.94183, -3.4617, -2.94183, -3.4617, -2.94183, -3.4617, -46.98767, 5.69435, -46.98767, 5.69435, -46.98767, 5.69435 ]
+						},
+						{
+							"time": 0.8,
+							"vertices": [ 18.99124, -0.3589, 18.99124, -0.3589, 18.99124, -0.3589, 25.74426, 49.50874, 25.74426, 49.50874, 25.74426, 49.50874 ]
+						}
+					]
+				}
+			}
+		},
+		"events": [
+			{ "time": 0.4, "name": "grapple_start_here" }
+		]
+	},
+	"OP106/tentacle_grapple_idle": {
+		"slots": {
+			"Vecna/tentacle": {
+				"attachment": [
+					{ "name": "Vecna/tentacle" }
+				]
+			}
+		},
+		"bones": {
+			"Vecna/arm_lower_r": {
+				"rotate": [
+					{
+						"value": 37.68,
+						"curve": [ 0.089, 37.68, 0.178, 35.19 ]
+					},
+					{
+						"time": 0.2667,
+						"value": 35.19,
+						"curve": [ 0.344, 35.19, 0.422, 37.68 ]
+					},
+					{ "time": 0.5, "value": 37.68 }
+				],
+				"scale": [
+					{ "y": -1 }
+				]
+			},
+			"Vecna/arm_upper_r": {
+				"rotate": [
+					{
+						"value": 46.04,
+						"curve": [ 0.089, 46.04, 0.178, 43.55 ]
+					},
+					{
+						"time": 0.2667,
+						"value": 43.55,
+						"curve": [ 0.344, 43.55, 0.422, 46.04 ]
+					},
+					{ "time": 0.5, "value": 46.04 }
+				]
+			},
+			"Vecna/hup": {
+				"rotate": [
+					{ "value": -1.71 }
+				],
+				"translate": [
+					{ "x": 32.57, "y": -11.9 }
+				]
+			},
+			"Vecna/body": {
+				"rotate": [
+					{
+						"value": 2.29,
+						"curve": [ 0.089, 2.29, 0.178, 2 ]
+					},
+					{
+						"time": 0.2667,
+						"value": 2,
+						"curve": [ 0.344, 2, 0.422, 2.29 ]
+					},
+					{ "time": 0.5, "value": 2.29 }
+				]
+			},
+			"Vecna/body3": {
+				"rotate": [
+					{
+						"value": 2.29,
+						"curve": [ 0.089, 2.29, 0.178, 2 ]
+					},
+					{
+						"time": 0.2667,
+						"value": 2,
+						"curve": [ 0.344, 2, 0.422, 2.29 ]
+					},
+					{ "time": 0.5, "value": 2.29 }
+				]
+			},
+			"Vecna/arm_upper_l": {
+				"rotate": [
+					{
+						"value": -0.38,
+						"curve": [ 0.089, -0.38, 0.178, -2.56 ]
+					},
+					{
+						"time": 0.2667,
+						"value": -2.56,
+						"curve": [ 0.344, -2.56, 0.422, -0.38 ]
+					},
+					{ "time": 0.5, "value": -0.38 }
+				]
+			},
+			"Vecna/arm_lower_l": {
+				"rotate": [
+					{
+						"value": 17.56,
+						"curve": [ 0.089, 17.56, 0.178, 15.37 ]
+					},
+					{
+						"time": 0.2667,
+						"value": 15.37,
+						"curve": [ 0.344, 15.37, 0.422, 17.56 ]
+					},
+					{ "time": 0.5, "value": 17.56 }
+				],
+				"translate": [
+					{ "x": 21.06, "y": -4.86 }
+				]
+			},
+			"Vecna/fist_l": {
+				"rotate": [
+					{ "value": 18.03 }
+				]
+			},
+			"Vecna/head": {
+				"rotate": [
+					{
+						"value": -12.54,
+						"curve": [ 0.089, -12.54, 0.178, -5.25 ]
+					},
+					{
+						"time": 0.2667,
+						"value": -5.25,
+						"curve": [ 0.344, -5.25, 0.422, -12.54 ]
+					},
+					{ "time": 0.5, "value": -12.54 }
+				]
+			},
+			"Vecna/tentacle": {
+				"rotate": [
+					{ "value": -30.45 }
+				],
+				"translate": [
+					{ "x": -98.93, "y": 25.71 }
+				]
+			},
+			"root": {
+				"translate": [
+					{}
+				]
+			},
+			"Vecna/hand_r": {
+				"rotate": [
+					{ "value": -31.98 }
+				]
+			},
+			"Vecna/thumb_r": {
+				"rotate": [
+					{
+						"value": 4.18,
+						"curve": [ 0.089, 4.18, 0.178, 13.73 ]
+					},
+					{
+						"time": 0.2667,
+						"value": 13.73,
+						"curve": [ 0.344, 13.73, 0.422, 4.18 ]
+					},
+					{ "time": 0.5, "value": 4.18 }
+				]
+			},
+			"Vecna/middle_finger_r": {
+				"rotate": [
+					{
+						"value": -34.89,
+						"curve": [ 0.089, -34.89, 0.178, -53.69 ]
+					},
+					{
+						"time": 0.2667,
+						"value": -53.69,
+						"curve": [ 0.344, -53.69, 0.422, -34.89 ]
+					},
+					{ "time": 0.5, "value": -34.89 }
+				]
+			},
+			"Vecna/ring_finger_r": {
+				"rotate": [
+					{
+						"value": -34.89,
+						"curve": [ 0.089, -34.89, 0.178, -45.58 ]
+					},
+					{
+						"time": 0.2667,
+						"value": -45.58,
+						"curve": [ 0.344, -45.58, 0.422, -34.89 ]
+					},
+					{ "time": 0.5, "value": -34.89 }
+				]
+			},
+			"Vecna/pinky_r": {
+				"rotate": [
+					{
+						"value": -34.89,
+						"curve": [ 0.089, -34.89, 0.178, -53.69 ]
+					},
+					{
+						"time": 0.2667,
+						"value": -53.69,
+						"curve": [ 0.344, -53.69, 0.422, -34.89 ]
+					},
+					{ "time": 0.5, "value": -34.89 }
+				]
+			},
+			"Vecna/leg_upper_l": {
+				"rotate": [
+					{ "value": 8.12 }
+				]
+			},
+			"Vecna/leg_lower_l": {
+				"rotate": [
+					{ "value": -19.69 }
+				]
+			},
+			"Vecna/leg_upper_r": {
+				"rotate": [
+					{
+						"value": 17.08,
+						"curve": [ 0.167, 17.08, 0.333, 17.08 ]
+					},
+					{ "time": 0.5, "value": 17.08 }
+				]
+			},
+			"Vecna/leg_lower_r": {
+				"rotate": [
+					{
+						"value": -35.24,
+						"curve": [ 0.167, -35.24, 0.333, -35.24 ]
+					},
+					{ "time": 0.5, "value": -35.24 }
+				]
+			},
+			"Vecna/tentacle3": {
+				"rotate": [
+					{ "value": 0.85 }
+				],
+				"translate": [
+					{ "x": -0.18, "y": -1.8 }
+				]
+			},
+			"Vecna/tentacle2": {
+				"rotate": [
+					{ "value": 7.42 }
+				],
+				"translate": [
+					{
+						"x": -1.75,
+						"y": 13,
+						"curve": [ 0.167, -1.75, 0.333, -1.75, 0.167, 13, 0.333, 13 ]
+					},
+					{ "time": 0.5, "x": -1.75, "y": 13 }
+				]
+			},
+			"Vecna/tentacle5": {
+				"rotate": [
+					{ "value": 9.82 }
+				],
+				"translate": [
+					{
+						"x": -1.04,
+						"y": 16.79,
+						"curve": [ 0.167, -1.04, 0.333, -1.04, 0.167, 16.79, 0.333, 16.79 ]
+					},
+					{ "time": 0.5, "x": -1.04, "y": 16.79 }
+				]
+			}
+		},
+		"deform": {
+			"default": {
+				"tentacle_path": {
+					"tentacle_path": [
+						{
+							"vertices": [ 18.99124, -0.3589, 18.99124, -0.3589, 18.99124, -0.3589, 26.71826, 49.50874, 26.71826, 49.50874, 26.71826, 49.50874 ],
+							"curve": [ 0.089, 0, 0.178, 1 ]
+						},
+						{
+							"time": 0.2667,
+							"vertices": [ 47.11865, 7.06482, 36.37216, -8.59193, 19.95714, -19.26169, 26.71826, 33.04262, 26.71826, 33.04262, 26.71826, 33.04262 ],
+							"curve": [ 0.344, 0, 0.422, 1 ]
+						},
+						{
+							"time": 0.5,
+							"vertices": [ 18.99124, -0.3589, 18.99124, -0.3589, 18.99124, -0.3589, 26.71826, 49.50874, 26.71826, 49.50874, 26.71826, 49.50874 ]
+						}
+					]
+				}
+			}
+		}
+	},
+	"OP106/tentacle_squeeze": {
+		"slots": {
+			"Vecna/tentacle": {
+				"attachment": [
+					{ "name": "Vecna/tentacle" }
+				]
+			}
+		},
+		"bones": {
+			"Vecna/arm_lower_r": {
+				"rotate": [
+					{
+						"value": 37.68,
+						"curve": [ 0.089, 37.68, 0.178, 25.04 ]
+					},
+					{
+						"time": 0.2667,
+						"value": 25.04,
+						"curve": [ 0.344, 25.04, 0.322, 71.11 ]
+					},
+					{
+						"time": 0.4,
+						"value": 71.11,
+						"curve": [ 0.544, 71.11, 0.459, 82.88 ]
+					},
+					{
+						"time": 0.8333,
+						"value": 82.88,
+						"curve": [ 0.989, 82.88, 0.828, 101.66 ]
+					},
+					{ "time": 1.4, "value": -0.22 }
+				],
+				"translate": [
+					{
+						"time": 0.4,
+						"curve": [ 0.7, 0, 0.828, 0, 0.7, 0, 0.828, 0 ]
+					},
+					{ "time": 1.4 }
+				],
+				"scale": [
+					{ "y": -1, "curve": "stepped" },
+					{
+						"time": 0.9667,
+						"y": -1,
+						"curve": [ 0.978, 1, 0.989, 1, 0.978, -1, 0.989, 1 ]
+					},
+					{ "time": 1 }
+				]
+			},
+			"Vecna/arm_upper_r": {
+				"rotate": [
+					{
+						"value": 46.04,
+						"curve": [ 0.089, 46.04, 0.178, 36.66 ]
+					},
+					{
+						"time": 0.2667,
+						"value": 36.66,
+						"curve": [ 0.344, 36.66, 0.322, 61.78 ]
+					},
+					{
+						"time": 0.4,
+						"value": 61.78,
+						"curve": [ 0.544, 61.78, 0.459, 73.55 ]
+					},
+					{
+						"time": 0.8333,
+						"value": 73.55,
+						"curve": [ 0.989, 73.55, 0.828, 90.09 ]
+					},
+					{ "time": 1.4, "value": 0.35 }
+				],
+				"translate": [
+					{
+						"time": 0.4,
+						"curve": [ 0.7, 0, 0.828, 0, 0.7, 0, 0.828, 0 ]
+					},
+					{ "time": 1.4 }
+				]
+			},
+			"Vecna/hup": {
+				"rotate": [
+					{
+						"value": -1.71,
+						"curve": [ 0.115, -1.71, 0.182, 0.07 ]
+					},
+					{
+						"time": 0.2667,
+						"value": 0.07,
+						"curve": [ 0.306, 0.07, 0.348, -7.27 ]
+					},
+					{
+						"time": 0.4,
+						"value": -7.27,
+						"curve": [ 0.544, -7.27, 0.459, -8.25 ]
+					},
+					{
+						"time": 0.8333,
+						"value": -8.25,
+						"curve": [ 0.989, -8.25, 0.828, -10.1 ]
+					},
+					{ "time": 1.4 }
+				],
+				"translate": [
+					{
+						"x": 32.57,
+						"y": -11.9,
+						"curve": [ 0.167, 32.57, 0.233, 31.92, 0.167, -11.9, 0.233, -16.93 ]
+					},
+					{
+						"time": 0.4,
+						"x": 31.92,
+						"y": -16.93,
+						"curve": [ 0.544, 31.92, 0.459, 35.12, 0.544, -16.93, 0.459, -17.39 ]
+					},
+					{
+						"time": 0.8333,
+						"x": 35.12,
+						"y": -17.39,
+						"curve": [ 0.989, 35.12, 0.828, 43.06, 0.989, -17.39, 0.828, -21.15 ]
+					},
+					{ "time": 1.4, "y": -0.74 }
+				]
+			},
+			"Vecna/body": {
+				"rotate": [
+					{
+						"value": 2.29,
+						"curve": [ 0.089, 2.29, 0.178, 4.15 ]
+					},
+					{
+						"time": 0.2667,
+						"value": 4.15,
+						"curve": [ 0.344, 4.15, 0.322, -3.62 ]
+					},
+					{
+						"time": 0.4,
+						"value": -3.62,
+						"curve": [ 0.544, -3.62, 0.459, -6.99 ]
+					},
+					{
+						"time": 0.8333,
+						"value": -6.99,
+						"curve": [ 0.989, -6.99, 0.828, -8.56 ]
+					},
+					{ "time": 1.4, "value": -0.02 }
+				],
+				"translate": [
+					{
+						"time": 0.4,
+						"curve": [ 0.7, 0, 0.828, 0, 0.7, 0, 0.828, 0 ]
+					},
+					{ "time": 1.4 }
+				]
+			},
+			"Vecna/body3": {
+				"rotate": [
+					{
+						"value": 2.29,
+						"curve": [ 0.089, 2.29, 0.178, 4.15 ]
+					},
+					{
+						"time": 0.2667,
+						"value": 4.15,
+						"curve": [ 0.344, 4.15, 0.322, -3.62 ]
+					},
+					{
+						"time": 0.4,
+						"value": -3.62,
+						"curve": [ 0.544, -3.62, 0.459, -6.99 ]
+					},
+					{
+						"time": 0.8333,
+						"value": -6.99,
+						"curve": [ 0.989, -6.99, 0.828, -8.57 ]
+					},
+					{ "time": 1.4, "value": -0.08 }
+				],
+				"translate": [
+					{
+						"time": 0.4,
+						"curve": [ 0.7, 0, 0.828, 0, 0.7, 0, 0.828, 0 ]
+					},
+					{ "time": 1.4 }
+				]
+			},
+			"Vecna/arm_upper_l": {
+				"rotate": [
+					{
+						"value": -0.38,
+						"curve": [ 0.089, -0.38, 0.178, -9.27 ]
+					},
+					{
+						"time": 0.2667,
+						"value": -9.27,
+						"curve": [ 0.344, -9.27, 0.322, -0.38 ]
+					},
+					{
+						"time": 0.4,
+						"value": -0.38,
+						"curve": [ 0.544, -0.38, 0.459, -5.73 ]
+					},
+					{
+						"time": 0.8333,
+						"value": -5.73,
+						"curve": [ 0.989, -5.73, 0.828, -7.08 ]
+					},
+					{ "time": 1.4, "value": 0.18 }
+				],
+				"translate": [
+					{
+						"time": 0.4,
+						"curve": [ 0.7, 0, 0.828, 0, 0.7, 0, 0.828, 0 ]
+					},
+					{ "time": 1.4 }
+				]
+			},
+			"Vecna/arm_lower_l": {
+				"rotate": [
+					{
+						"value": 17.56,
+						"curve": [ 0.089, 17.56, 0.178, 19.88 ]
+					},
+					{
+						"time": 0.2667,
+						"value": 19.88,
+						"curve": [ 0.344, 19.88, 0.322, 17.56 ]
+					},
+					{
+						"time": 0.4,
+						"value": 17.56,
+						"curve": [ 0.544, 17.56, 0.459, 31 ]
+					},
+					{
+						"time": 0.8333,
+						"value": 31,
+						"curve": [ 0.989, 31, 0.828, 37.93 ]
+					},
+					{ "time": 1.4, "value": 0.3 }
+				],
+				"translate": [
+					{ "x": 21.06, "y": -4.86, "curve": "stepped" },
+					{
+						"time": 0.4,
+						"x": 21.06,
+						"y": -4.86,
+						"curve": [ 0.7, 21.06, 0.828, 13.4, 0.7, -4.86, 0.828, -3.1 ]
+					},
+					{ "time": 1.4 }
+				]
+			},
+			"Vecna/fist_l": {
+				"rotate": [
+					{ "value": 18.03, "curve": "stepped" },
+					{
+						"time": 0.4,
+						"value": 18.03,
+						"curve": [ 0.7, 18.03, 0.828, 11.87 ]
+					},
+					{ "time": 1.4, "value": 1.09 }
+				],
+				"translate": [
+					{
+						"time": 0.4,
+						"curve": [ 0.7, 0, 0.828, 0, 0.7, 0, 0.828, 0 ]
+					},
+					{ "time": 1.4 }
+				]
+			},
+			"Vecna/head": {
+				"rotate": [
+					{
+						"value": -12.54,
+						"curve": [ 0.089, -12.54, 0.178, -9.22 ]
+					},
+					{
+						"time": 0.2667,
+						"value": -9.22,
+						"curve": [ 0.344, -9.22, 0.322, 6.46 ]
+					},
+					{
+						"time": 0.4,
+						"value": 6.46,
+						"curve": [ 0.544, 6.46, 0.459, -2.18 ]
+					},
+					{
+						"time": 0.8333,
+						"value": -2.18,
+						"curve": [ 0.989, -2.18, 0.828, -2.82 ]
+					},
+					{ "time": 1.4, "value": 0.61 }
+				],
+				"translate": [
+					{
+						"time": 0.4,
+						"curve": [ 0.7, 0, 0.828, 0, 0.7, 0, 0.828, 0 ]
+					},
+					{ "time": 1.4 }
+				]
+			},
+			"Vecna/tentacle": {
+				"rotate": [
+					{ "value": -30.45 }
+				],
+				"translate": [
+					{ "x": -98.93, "y": 25.71 }
+				],
+				"scale": [
+					{
+						"curve": [ 0.083, 1, 0.142, 1, 0.083, 1, 0.142, 1.585 ]
+					},
+					{
+						"time": 0.2,
+						"y": 1.585,
+						"curve": [ 0.258, 1, 0.317, 1, 0.258, 1.585, 0.317, 1 ]
+					},
+					{
+						"time": 0.4,
+						"curve": [ 0.436, 1, 0.469, 1, 0.436, 1, 0.469, 1.135 ]
+					},
+					{
+						"time": 0.5,
+						"y": 1.135,
+						"curve": [ 0.593, 1, 0.526, 1, 0.593, 1.135, 0.526, 0.67 ]
+					},
+					{
+						"time": 0.7667,
+						"y": 0.67,
+						"curve": [ 1.27, 1, 1.31, 0, 1.27, 0.67, 1.31, 1 ]
+					},
+					{ "time": 1.4, "x": 0 }
+				]
+			},
+			"root": {
+				"translate": [
+					{ "curve": "stepped" },
+					{
+						"time": 0.4,
+						"curve": [ 0.7, 0, 0.828, 0, 0.7, 0, 0.828, 0 ]
+					},
+					{ "time": 1.4 }
+				]
+			},
+			"Vecna_root": {
+				"translate": [
+					{
+						"time": 0.4,
+						"curve": [ 0.7, 0, 0.828, 0, 0.7, 0, 0.828, 0 ]
+					},
+					{ "time": 1.4 }
+				]
+			},
+			"Vecna/hand_r": {
+				"rotate": [
+					{
+						"value": -31.98,
+						"curve": [ 0.089, -31.98, 0.178, -26.32 ]
+					},
+					{
+						"time": 0.2667,
+						"value": -26.32,
+						"curve": [ 0.311, -26.32, 0.367, -50.04 ]
+					},
+					{
+						"time": 0.4,
+						"value": -50.04,
+						"curve": [ 0.544, -50.04, 0.689, -54.66 ]
+					},
+					{
+						"time": 0.8333,
+						"value": -54.66,
+						"curve": [ 0.989, -54.66, 0.828, -66.84 ]
+					},
+					{ "time": 1.4, "value": -0.74 }
+				],
+				"translate": [
+					{
+						"time": 0.4,
+						"curve": [ 0.7, 0, 0.828, 0, 0.7, 0, 0.828, 0 ]
+					},
+					{ "time": 1.4 }
+				]
+			},
+			"Vecna/thumb_r": {
+				"rotate": [
+					{
+						"value": 4.18,
+						"curve": [ 0.089, 4.18, 0.178, 13.73 ]
+					},
+					{
+						"time": 0.2667,
+						"value": 13.73,
+						"curve": [ 0.344, 13.73, 0.322, 4.18 ]
+					},
+					{
+						"time": 0.4,
+						"value": 4.18,
+						"curve": [ 0.7, 4.18, 0.828, 2.67 ]
+					},
+					{ "time": 1.4 }
+				],
+				"translate": [
+					{
+						"time": 0.4,
+						"curve": [ 0.7, 0, 0.828, 0, 0.7, 0, 0.828, 0 ]
+					},
+					{ "time": 1.4 }
+				]
+			},
+			"Vecna/middle_finger_r": {
+				"rotate": [
+					{
+						"value": -34.89,
+						"curve": [ 0.089, -34.89, 0.178, -53.69 ]
+					},
+					{
+						"time": 0.2667,
+						"value": -53.69,
+						"curve": [ 0.344, -53.69, 0.322, -34.89 ]
+					},
+					{
+						"time": 0.4,
+						"value": -34.89,
+						"curve": [ 0.7, -34.89, 0.828, -24.12 ]
+					},
+					{ "time": 1.4, "value": -5.31 }
+				],
+				"translate": [
+					{
+						"time": 0.4,
+						"curve": [ 0.7, 0, 0.828, 0, 0.7, 0, 0.828, 0 ]
+					},
+					{ "time": 1.4 }
+				]
+			},
+			"Vecna/ring_finger_r": {
+				"rotate": [
+					{
+						"value": -34.89,
+						"curve": [ 0.089, -34.89, 0.178, -45.58 ]
+					},
+					{
+						"time": 0.2667,
+						"value": -45.58,
+						"curve": [ 0.344, -45.58, 0.322, -34.89 ]
+					},
+					{
+						"time": 0.4,
+						"value": -34.89,
+						"curve": [ 0.7, -34.89, 0.828, -24.74 ]
+					},
+					{ "time": 1.4, "value": -7.05 }
+				],
+				"translate": [
+					{
+						"time": 0.4,
+						"curve": [ 0.7, 0, 0.828, 0, 0.7, 0, 0.828, 0 ]
+					},
+					{ "time": 1.4 }
+				]
+			},
+			"Vecna/pinky_r": {
+				"rotate": [
+					{
+						"value": -34.89,
+						"curve": [ 0.089, -34.89, 0.178, -53.69 ]
+					},
+					{
+						"time": 0.2667,
+						"value": -53.69,
+						"curve": [ 0.344, -53.69, 0.322, -34.89 ]
+					},
+					{
+						"time": 0.4,
+						"value": -34.89,
+						"curve": [ 0.7, -34.89, 0.828, -25.39 ]
+					},
+					{ "time": 1.4, "value": -8.79 }
+				],
+				"translate": [
+					{
+						"time": 0.4,
+						"curve": [ 0.7, 0, 0.828, 0, 0.7, 0, 0.828, 0 ]
+					},
+					{ "time": 1.4 }
+				]
+			},
+			"Vecna/leg_upper_l": {
+				"rotate": [
+					{ "value": 8.12, "curve": "stepped" },
+					{
+						"time": 0.4,
+						"value": 8.12,
+						"curve": [ 0.7, 8.12, 0.828, 5.62 ]
+					},
+					{ "time": 1.4, "value": 1.23 }
+				],
+				"translate": [
+					{
+						"time": 0.4,
+						"curve": [ 0.7, 0, 0.828, 0, 0.7, 0, 0.828, 0 ]
+					},
+					{ "time": 1.4 }
+				]
+			},
+			"Vecna/leg_lower_l": {
+				"rotate": [
+					{ "value": -19.69, "curve": "stepped" },
+					{
+						"time": 0.4,
+						"value": -19.69,
+						"curve": [ 0.7, -19.69, 0.828, -13.39 ]
+					},
+					{ "time": 1.4, "value": -2.41 }
+				],
+				"translate": [
+					{
+						"time": 0.4,
+						"curve": [ 0.7, 0, 0.828, 0, 0.7, 0, 0.828, 0 ]
+					},
+					{ "time": 1.4 }
+				]
+			},
+			"Vecna/foot_l": {
+				"rotate": [
+					{
+						"time": 0.4,
+						"curve": [ 0.7, 0, 0.828, 0 ]
+					},
+					{ "time": 1.4 }
+				],
+				"translate": [
+					{
+						"time": 0.4,
+						"curve": [ 0.7, 0, 0.828, 0, 0.7, 0, 0.828, 0 ]
+					},
+					{ "time": 1.4 }
+				]
+			},
+			"Vecna/leg_upper_r": {
+				"rotate": [
+					{
+						"value": 17.08,
+						"curve": [ 0.167, 17.08, 0.233, 17.08 ]
+					},
+					{
+						"time": 0.4,
+						"value": 17.08,
+						"curve": [ 0.7, 17.08, 0.828, 11.64 ]
+					},
+					{ "time": 1.4, "value": 2.14 }
+				],
+				"translate": [
+					{
+						"time": 0.4,
+						"curve": [ 0.7, 0, 0.828, 0, 0.7, 0, 0.828, 0 ]
+					},
+					{ "time": 1.4 }
+				]
+			},
+			"Vecna/leg_lower_r": {
+				"rotate": [
+					{
+						"value": -35.24,
+						"curve": [ 0.167, -35.24, 0.233, -35.24 ]
+					},
+					{
+						"time": 0.4,
+						"value": -35.24,
+						"curve": [ 0.7, -35.24, 0.828, -23.77 ]
+					},
+					{ "time": 1.4, "value": -3.77 }
+				],
+				"translate": [
+					{
+						"time": 0.4,
+						"curve": [ 0.7, 0, 0.828, 0, 0.7, 0, 0.828, 0 ]
+					},
+					{ "time": 1.4 }
+				]
+			},
+			"Vecna/foot_r": {
+				"rotate": [
+					{
+						"time": 0.4,
+						"curve": [ 0.7, 0, 0.828, 0 ]
+					},
+					{ "time": 1.4 }
+				],
+				"translate": [
+					{
+						"time": 0.4,
+						"curve": [ 0.7, 0, 0.828, 0, 0.7, 0, 0.828, 0 ]
+					},
+					{ "time": 1.4 }
+				]
+			},
+			"Vecna/jaw": {
+				"rotate": [
+					{
+						"time": 0.4,
+						"curve": [ 0.7, 0, 0.828, 0 ]
+					},
+					{ "time": 1.4 }
+				],
+				"translate": [
+					{
+						"time": 0.4,
+						"curve": [ 0.7, 0, 0.828, 0, 0.7, 0, 0.828, 0 ]
+					},
+					{ "time": 1.4 }
+				]
+			},
+			"Vecna/brows": {
+				"translate": [
+					{
+						"curve": [ 0.167, 0, 0.233, 8.53, 0.167, 0, 0.233, 0 ]
+					},
+					{
+						"time": 0.4,
+						"x": 8.53,
+						"curve": [ 0.563, 8.53, 0.675, -3.04, 0.563, 0, 0.675, 0 ]
+					},
+					{
+						"time": 0.8333,
+						"x": -3.04,
+						"curve": [ 0.97, -3.04, 1.139, 0, 0.97, 0, 1.139, 0 ]
+					},
+					{ "time": 1.4 }
+				]
+			},
+			"Vecna/eye": {
+				"translate": [
+					{
+						"time": 0.4,
+						"curve": [ 0.7, 0, 0.828, 0, 0.7, 0, 0.828, 0 ]
+					},
+					{ "time": 1.4 }
+				]
+			},
+			"fire_root": {
+				"translate": [
+					{
+						"time": 0.4,
+						"curve": [ 0.7, 0, 0.828, 0, 0.7, 0, 0.828, 0 ]
+					},
+					{ "time": 1.4 }
+				]
+			},
+			"vecna_fire/ash": {
+				"translate": [
+					{
+						"time": 0.4,
+						"curve": [ 0.7, 0, 0.828, 0, 0.7, 0, 0.828, 0 ]
+					},
+					{ "time": 1.4 }
+				]
+			},
+			"vecna_fire/skull": {
+				"translate": [
+					{
+						"time": 0.4,
+						"curve": [ 0.7, 0, 0.828, 0, 0.7, 0, 0.828, 0 ]
+					},
+					{ "time": 1.4 }
+				]
+			},
+			"Vecna/thumb_l": {
+				"translate": [
+					{
+						"time": 0.4,
+						"curve": [ 0.7, 0, 0.828, 0, 0.7, 0, 0.828, 0 ]
+					},
+					{ "time": 1.4 }
+				]
+			},
+			"L_leg_IK": {
+				"translate": [
+					{
+						"time": 0.4,
+						"curve": [ 0.7, 0, 0.828, 0, 0.7, 0, 0.828, 0 ]
+					},
+					{ "time": 1.4 }
+				]
+			},
+			"R_leg_LK": {
+				"translate": [
+					{
+						"time": 0.4,
+						"curve": [ 0.7, 0, 0.828, 0, 0.7, 0, 0.828, 0 ]
+					},
+					{ "time": 1.4 }
+				]
+			},
+			"Vecna/tentacle3": {
+				"rotate": [
+					{ "value": 0.85, "curve": "stepped" },
+					{
+						"time": 0.4,
+						"value": 0.85,
+						"curve": [ 0.7, 0.85, 0.828, 0.54 ]
+					},
+					{ "time": 1.4 }
+				],
+				"translate": [
+					{ "x": -0.18, "y": -1.8, "curve": "stepped" },
+					{
+						"time": 0.4,
+						"x": -0.18,
+						"y": -1.8,
+						"curve": [ 0.7, -0.18, 0.828, -0.1, 0.7, -1.8, 0.828, -1.15 ]
+					},
+					{ "time": 1.4 }
+				]
+			},
+			"Vecna/tentacle2": {
+				"rotate": [
+					{ "value": 7.42, "curve": "stepped" },
+					{ "time": 0.4, "value": 7.42 },
+					{ "time": 1.1667 }
+				],
+				"translate": [
+					{
+						"x": -1.75,
+						"y": 13,
+						"curve": [ 0.167, -1.75, 0.233, -1.75, 0.167, 13, 0.233, 13 ]
+					},
+					{ "time": 0.4, "x": -1.75, "y": 13 },
+					{ "time": 1.1667 }
+				]
+			},
+			"Vecna/tentacle5": {
+				"rotate": [
+					{ "value": 9.82 }
+				],
+				"translate": [
+					{
+						"x": -1.04,
+						"y": 16.79,
+						"curve": [ 0.167, -1.04, 0.233, -1.04, 0.167, 16.79, 0.233, 16.79 ]
+					},
+					{ "time": 0.4, "x": -1.04, "y": 16.79 }
+				]
+			}
+		},
+		"deform": {
+			"default": {
+				"tentacle_path": {
+					"tentacle_path": [
+						{
+							"vertices": [ 18.99124, -0.3589, 18.99124, -0.3589, 18.99124, -0.3589, 26.71826, 49.50874, 26.71826, 49.50874, 26.71826, 49.50874 ],
+							"curve": [ 0.089, 0, 0.178, 1 ]
+						},
+						{
+							"time": 0.2667,
+							"vertices": [ 47.11865, 7.06482, 36.37216, -8.59193, 19.95714, -19.26169, 26.71826, 33.04262, 26.71826, 33.04262, 26.71826, 33.04262 ],
+							"curve": [ 0.344, 0, 0.322, 1 ]
+						},
+						{
+							"time": 0.4,
+							"vertices": [ 18.99124, -0.3589, 18.99124, -0.3589, 18.99124, -0.3589, 26.71826, 49.50874, 26.71826, 49.50874, 26.71826, 49.50874 ]
+						}
+					]
+				}
+			}
+		}
+	},
+	"OP106/tentacle_whip": {
+		"slots": {
+			"Vecna/hit FX": {
+				"rgba": [
+					{ "time": 0.4333, "color": "ffffffff" },
+					{ "time": 0.5667, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "time": 0.4333, "name": "Vecna/hit FX" }
+				]
+			},
+			"Vecna/hit spark_1": {
+				"rgba": [
+					{ "time": 0.5, "color": "ffffffff" },
+					{ "time": 0.7, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "time": 0.5, "name": "Vecna/hit spark_1" },
+					{ "time": 0.7, "name": null }
+				]
+			},
+			"Vecna/hit spark_2": {
+				"rgba": [
+					{ "time": 0.5, "color": "ffffffff" },
+					{ "time": 0.7, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "time": 0.5, "name": "Vecna/hit spark_2" },
+					{ "time": 0.7, "name": null }
+				]
+			},
+			"Vecna/hit spark_3": {
+				"rgba": [
+					{ "time": 0.5, "color": "ffffffff" },
+					{ "time": 0.7, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "time": 0.5, "name": "Vecna/hit spark_3" },
+					{ "time": 0.7, "name": null }
+				]
+			},
+			"Vecna/tentacle": {
+				"rgba": [
+					{ "time": 0.5667, "color": "ffffffff" },
+					{ "time": 0.8, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "name": "Vecna/tentacle" }
+				]
+			}
+		},
+		"bones": {
+			"Vecna/hup": {
+				"rotate": [
+					{ "value": -1.24 },
+					{
+						"time": 0.2667,
+						"value": -0.35,
+						"curve": [ 0.444, -0.35, 0.201, -3.15 ]
+					},
+					{ "time": 0.8, "value": -3.15 }
+				]
+			},
+			"Vecna/body": {
+				"rotate": [
+					{
+						"value": 5.88,
+						"curve": [ 0.089, 5.88, 0.178, 4.54 ]
+					},
+					{
+						"time": 0.2667,
+						"value": 4.54,
+						"curve": [ 0.311, 4.54, 0.356, 4.74 ]
+					},
+					{
+						"time": 0.4,
+						"value": 3.03,
+						"curve": [ 0.403, 2.91, 0.437, 2.17 ]
+					},
+					{ "time": 0.9333, "value": 2.17 }
+				]
+			},
+			"Vecna/body3": {
+				"rotate": [
+					{
+						"value": 5.88,
+						"curve": [ 0.089, 5.88, 0.178, 4.54 ]
+					},
+					{
+						"time": 0.2667,
+						"value": 4.54,
+						"curve": [ 0.311, 4.54, 0.549, 3.25 ]
+					},
+					{ "time": 0.9333, "value": 3.03 }
+				]
+			},
+			"Vecna/arm_upper_l": {
+				"rotate": [
+					{
+						"value": -6.4,
+						"curve": [ 0.089, -6.4, 0.178, -8.74 ]
+					},
+					{
+						"time": 0.2667,
+						"value": -8.74,
+						"curve": [ 0.444, -8.74, 0.622, -5.26 ]
+					},
+					{ "time": 0.8, "value": -5.26 }
+				]
+			},
+			"Vecna/arm_lower_l": {
+				"rotate": [
+					{
+						"value": -4.39,
+						"curve": [ 0.089, -4.39, 0.179, 1.08 ]
+					},
+					{
+						"time": 0.2667,
+						"value": 2.72,
+						"curve": [ 0.444, 6.06, 0.3, 5.68 ]
+					},
+					{ "time": 0.8, "value": 5.68 }
+				]
+			},
+			"Vecna/fist_l": {
+				"rotate": [
+					{ "value": 9.91 },
+					{ "time": 0.8, "value": 11.06 }
+				]
+			},
+			"Vecna/arm_upper_r": {
+				"rotate": [
+					{
+						"value": 10.55,
+						"curve": [ 0.089, 10.55, 0.178, 17.21 ]
+					},
+					{
+						"time": 0.2667,
+						"value": 17.21,
+						"curve": [ 0.311, 17.21, 0.356, 11.41 ]
+					},
+					{
+						"time": 0.4,
+						"value": 9.06,
+						"curve": [ 0.467, 5.51, 0.677, 4.8 ]
+					},
+					{ "time": 0.9333, "value": 4.8 }
+				]
+			},
+			"Vecna/arm_lower_r": {
+				"rotate": [
+					{
+						"value": 3.54,
+						"curve": [ 0.089, 3.54, 0.178, -4.6 ]
+					},
+					{
+						"time": 0.2667,
+						"value": -10.59,
+						"curve": [ 0.289, -12.07, 0.354, -14.17 ]
+					},
+					{
+						"time": 0.4,
+						"value": -14.79,
+						"curve": [ 0.568, -17.06, 0.677, -16.26 ]
+					},
+					{ "time": 0.9333, "value": -16.26 }
+				]
+			},
+			"Vecna/hand_r": {
+				"rotate": [
+					{
+						"curve": [ 0.133, 0, 0.267, -23.39 ]
+					},
+					{ "time": 0.4, "value": -23.39 }
+				]
+			},
+			"Vecna/thumb_r": {
+				"rotate": [
+					{
+						"value": -4.92,
+						"curve": [ 0.089, -4.92, 0.178, -13.43 ]
+					},
+					{
+						"time": 0.2667,
+						"value": -13.43,
+						"curve": [ 0.311, -13.43, 0.356, 4.29 ]
+					},
+					{
+						"time": 0.4,
+						"value": 6.71,
+						"curve": [ 0.533, 13.96, 0.544, 15.55 ]
+					},
+					{ "time": 0.8, "value": 15.55 }
+				]
+			},
+			"Vecna/middle_finger_r": {
+				"rotate": [
+					{
+						"value": 3.38,
+						"curve": [ 0.089, 3.38, 0.178, 23.9 ]
+					},
+					{
+						"time": 0.2667,
+						"value": 23.9,
+						"curve": [ 0.311, 23.9, 0.356, -14.33 ]
+					},
+					{
+						"time": 0.4,
+						"value": -20.8,
+						"curve": [ 0.533, -40.21, 0.392, -53.75 ]
+					},
+					{ "time": 0.8, "value": -53.75 }
+				]
+			},
+			"Vecna/ring_finger_r": {
+				"rotate": [
+					{
+						"value": 3.38,
+						"curve": [ 0.089, 3.38, 0.178, 23.9 ]
+					},
+					{
+						"time": 0.2667,
+						"value": 23.9,
+						"curve": [ 0.311, 23.9, 0.356, -14.33 ]
+					},
+					{
+						"time": 0.4,
+						"value": -20.8,
+						"curve": [ 0.533, -40.22, 0.544, -53.75 ]
+					},
+					{ "time": 0.8, "value": -53.75 }
+				]
+			},
+			"Vecna/pinky_r": {
+				"rotate": [
+					{
+						"value": 3.38,
+						"curve": [ 0.089, 3.38, 0.178, 23.9 ]
+					},
+					{
+						"time": 0.2667,
+						"value": 23.9,
+						"curve": [ 0.311, 23.9, 0.356, -14.33 ]
+					},
+					{
+						"time": 0.4,
+						"value": -20.8,
+						"curve": [ 0.533, -40.21, 0.544, -53.75 ]
+					},
+					{ "time": 0.8, "value": -53.75 }
+				]
+			},
+			"Vecna/leg_upper_l": {
+				"rotate": [
+					{ "value": 13.75 }
+				]
+			},
+			"Vecna/leg_lower_l": {
+				"rotate": [
+					{ "value": -2.41 }
+				]
+			},
+			"Vecna/leg_upper_r": {
+				"rotate": [
+					{ "value": 32.61 }
+				],
+				"translate": [
+					{ "x": -35.39, "y": -13.53 }
+				]
+			},
+			"Vecna/leg_lower_r": {
+				"rotate": [
+					{ "value": -3.77 }
+				]
+			},
+			"Vecna/head": {
+				"rotate": [
+					{
+						"value": -12.04,
+						"curve": [ 0.089, -12.04, 0.178, -4.56 ]
+					},
+					{
+						"time": 0.2667,
+						"value": -4.56,
+						"curve": [ 0.5, -4.56, 0.4, -13.94 ]
+					},
+					{ "time": 0.8, "value": -13.94 }
+				]
+			},
+			"Vecna/brows": {
+				"translate": [
+					{},
+					{ "time": 0.2667, "x": 4.05 },
+					{ "time": 0.4, "x": -2.67 }
+				]
+			},
+			"Vecna/tentacle": {
+				"rotate": [
+					{
+						"value": -12.43,
+						"curve": [ 0.067, 8.03, 0.121, 34.77 ]
+					},
+					{
+						"time": 0.2667,
+						"value": 34.77,
+						"curve": [ 0.349, 34.77, 0.381, -7.11 ]
+					},
+					{
+						"time": 0.4,
+						"value": -13.72,
+						"curve": [ 0.429, -23.46, 0.54, -57.96 ]
+					},
+					{ "time": 0.9333, "value": -57.96 }
+				],
+				"translate": [
+					{ "x": -8.09, "y": 88.96 }
+				],
+				"scale": [
+					{
+						"x": 0,
+						"y": 0,
+						"curve": [ 0.089, 0, 0.178, 1, 0.089, 0, 0.178, 1 ]
+					},
+					{ "time": 0.2667 }
+				]
+			},
+			"L_leg_IK": {
+				"translate": [
+					{ "x": -15.07 }
+				]
+			},
+			"Vecna/tentacle3": {
+				"rotate": [
+					{
+						"value": -12.43,
+						"curve": [ 0.089, -12.43, 0.211, 34.77 ]
+					},
+					{
+						"time": 0.3,
+						"value": 34.77,
+						"curve": [ 0.344, 34.77, 0.389, -9.49 ]
+					},
+					{
+						"time": 0.4333,
+						"value": -13.72,
+						"curve": [ 0.567, -26.41, 0.7, -26.41 ]
+					},
+					{ "time": 0.8333, "value": -26.41 }
+				]
+			},
+			"Vecna/tentacle2": {
+				"rotate": [
+					{
+						"value": -12.43,
+						"curve": [ 0.089, -12.43, 0.244, 34.77 ]
+					},
+					{
+						"time": 0.3333,
+						"value": 34.77,
+						"curve": [ 0.378, 34.77, 0.422, -9.49 ]
+					},
+					{
+						"time": 0.4667,
+						"value": -13.72,
+						"curve": [ 0.6, -26.41, 0.733, -26.41 ]
+					},
+					{ "time": 0.8667, "value": -26.41 }
+				]
+			},
+			"Vecna/tentacle5": {
+				"rotate": [
+					{
+						"value": -12.43,
+						"curve": [ 0.089, -12.43, 0.244, 34.77 ]
+					},
+					{
+						"time": 0.3333,
+						"value": 34.77,
+						"curve": [ 0.378, 34.77, 0.422, -9.49 ]
+					},
+					{
+						"time": 0.4667,
+						"value": -13.72,
+						"curve": [ 0.6, -26.41, 0.733, -26.41 ]
+					},
+					{ "time": 0.8667, "value": -26.41 }
+				]
+			},
+			"Vecna/tentacle4": {
+				"rotate": [
+					{
+						"value": -12.43,
+						"curve": [ 0.089, -12.43, 0.278, 34.77 ]
+					},
+					{
+						"time": 0.3667,
+						"value": 34.77,
+						"curve": [ 0.411, 34.77, 0.456, -9.49 ]
+					},
+					{
+						"time": 0.5,
+						"value": -13.72,
+						"curve": [ 0.633, -26.41, 0.767, -26.41 ]
+					},
+					{ "time": 0.9, "value": -26.41 }
+				]
+			},
+			"Vecna/tentacle7": {
+				"rotate": [
+					{
+						"value": -12.43,
+						"curve": [ 0.089, -12.43, 0.311, 34.77 ]
+					},
+					{
+						"time": 0.4,
+						"value": 34.77,
+						"curve": [ 0.444, 34.77, 0.489, -9.49 ]
+					},
+					{
+						"time": 0.5333,
+						"value": -13.72,
+						"curve": [ 0.667, -26.41, 0.8, -26.41 ]
+					},
+					{ "time": 0.9333, "value": -26.41 }
+				]
+			},
+			"Vecna/hit FX": {
+				"translate": [
+					{ "x": -740.77, "y": -381.02 }
+				],
+				"scale": [
+					{ "x": 0.5, "y": 0.5, "curve": "stepped" },
+					{ "time": 0.4333, "x": 0.5, "y": 0.5 },
+					{ "time": 0.6667, "x": 1.3, "y": 1.3 }
+				]
+			}
+		},
+		"path": {
+			"tentacle_path": {
+				"mix": [
+					{ "mixRotate": 0, "mixX": 0 }
+				]
+			}
+		},
+		"drawOrder": [
+			{
+				"offsets": [
+					{ "slot": "Vecna/arm_lower_r", "offset": 9 },
+					{ "slot": "Vecna/pinky_r", "offset": 9 },
+					{ "slot": "Vecna/ring_finger_r", "offset": 9 },
+					{ "slot": "Vecna/middle_finger_r", "offset": 9 },
+					{ "slot": "Vecna/hand_r", "offset": 9 },
+					{ "slot": "Vecna/thumb_r", "offset": 9 }
+				]
+			}
+		]
+	}
+}
+}

@@ -1,0 +1,10 @@
+{
+    csl: true
+    projects:
+    [
+        {
+            name: "Tower Battles"
+            id: "6871c437fc748737ddddf45a"
+        }
+    ]
+}

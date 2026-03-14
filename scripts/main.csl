@@ -1,0 +1,457 @@
+import "core:ao"
+
+ao_before_scene_load :: proc() {
+    // Called before the scene is loaded
+}
+
+ao_start :: proc() {
+    init_towers();
+    Economy.register_currency("Credits", get_asset(Texture_Asset, ""));
+}
+
+// ---------------------------------------------------------------------------------------------------------
+// LOBBY SYSTEM CONSTANTS & GLOBALS
+// ---------------------------------------------------------------------------------------------------------
+
+GAME_ID_SOLO :: "6987cf5469b5b0bbdcdab04b"; 
+GAME_ID_COOP :: "69935318f8c7f73f960c92df";
+GAME_ID_TRIO :: "6993534ef8c7f73f960c931d"; 
+GAME_ID_QUAD :: "69936094f8c7f73f960c98fd"; 
+
+LOBBY_MODE_NONE :: 0;
+LOBBY_MODE_SOLO :: 1;
+LOBBY_MODE_COOP :: 2;
+LOBBY_MODE_TRIO :: 3;
+LOBBY_MODE_QUAD :: 4;
+
+// Global Queues
+QUEUE_SOLO: [..]Player;
+QUEUE_COOP: [..]Player;
+QUEUE_TRIO: [..]Player;
+QUEUE_QUAD: [..]Player;
+
+// Global Timers for each mode
+TIMER_SOLO: f32 = -1.0;
+TIMER_COOP: f32 = -1.0;
+TIMER_TRIO: f32 = -1.0;
+TIMER_QUAD: f32 = -1.0;
+
+// Global States for each mode (0 = Waiting, 1 = Starting, 2 = Loading)
+STATE_SOLO: int = 0;
+STATE_COOP: int = 0;
+STATE_TRIO: int = 0;
+STATE_QUAD: int = 0;
+
+
+
+// Helper to get max players for a mode
+get_max_players_for_mode :: proc(mode: int) -> int {
+    if mode == LOBBY_MODE_SOLO return 1;
+    if mode == LOBBY_MODE_COOP return 2;
+    if mode == LOBBY_MODE_TRIO return 3;
+    if mode == LOBBY_MODE_QUAD return 4;
+    return 0;
+}
+
+// Get destination Game ID
+get_game_id_for_mode :: proc(mode: int) -> string {
+    if mode == LOBBY_MODE_SOLO return GAME_ID_SOLO;
+    if mode == LOBBY_MODE_COOP return GAME_ID_COOP;
+    if mode == LOBBY_MODE_TRIO return GAME_ID_TRIO;
+    if mode == LOBBY_MODE_QUAD return GAME_ID_QUAD;
+    return "";
+}
+
+// ---------------------------------------------------------------------------------------------------------
+
+
+ao_update :: proc(dt: float) {
+    // Called once per frame
+    if Game.is_server() {
+        process_lobbies_v2(dt);
+    }
+}
+
+ao_late_update :: proc(dt: float) {
+    // Called once per frame after physics has been resolved
+}
+
+Hub_Lock_Effect :: class : Effect_Base {
+    effect_start :: method() {
+        player_specific.freeze_player = true;
+        player_specific.disable_movement_inputs = true;
+    }
+}
+
+
+Player :: class : Player_Base {
+    mainMenuVisible: bool;
+    menuMode: int;
+    
+    // Tower Data
+    towers_data: Player_Towers;
+    initialised: bool;
+
+    // Lobby Data (Synced)
+    lobby_mode: int;        // LOBBY_MODE_...
+    lobby_timer: f32;       
+    lobby_state: int;       
+
+    // Signals from Client UI to Server
+    request_lobby_join_mode: int;
+    request_lobby_leave: bool;
+
+
+    ao_start :: method() {
+        // Called when this component is created
+        mainMenuVisible = true;
+        menuMode = 0;
+        initialised = false;
+        
+        lobby_mode = 0;
+        lobby_timer = -1.0;
+        lobby_state = 0;
+        request_lobby_join_mode = 0;
+        request_lobby_leave = false;
+
+        if Game.is_server() {
+            ALL_PLAYERS->append(this);
+        }
+
+        lock := new(Hub_Lock_Effect);
+        this.entity->set_active_effect(lock);
+    }
+
+    ao_update :: method(dt: float) {
+        // Called once per frame
+        if !initialised && this->get_user_id() != "" {
+            log_info("Player ready, initialising data...");
+            
+            // Load Tower Data
+            if !Save.try_get_json(this, "towers_data", ref towers_data) {
+                towers_data.version = 1;
+                towers_data.owned_ids->append("scout");
+                towers_data.equipped_ids->append("scout");
+                
+                // Give 250 credits for free the first time
+                Economy.deposit_currency(this, "Credits", 250);
+                Save.set_json(this, "towers_data", ref towers_data);
+            }
+            
+            initialised = true;
+            log_info("Player data initialised.");
+        }
+    }
+
+    ao_late_update :: method(dt: float) {
+        // Called once per frame after physics has been resolved
+        log_info("Player.ao_late_update called");
+        if this == null {
+            log_info("Player is null in ao_late_update");
+            return;
+        }
+        
+        if this->is_local_or_server() {
+            if mainMenuVisible && initialised {
+                log_info("Calling draw_main_menu");
+                draw_main_menu(this);
+            }
+        }
+    }
+
+    ao_end :: method() {
+        // Called when this component is destroyed
+        if !Game.is_server() return;
+        
+        // Remove from ALL_PLAYERS
+        idx := 0;
+        while idx < ALL_PLAYERS.count {
+            if ALL_PLAYERS[idx] == this {
+                ALL_PLAYERS->unordered_remove_by_index(idx);
+                break;
+            }
+            idx += 1;
+        }
+
+        leave_lobby(this);
+    }
+
+    ao_can_use_ability :: method(ability: Ability_Base) -> bool {
+        // Called to determine if the player is allowed to use the given ability
+        return true;
+    }
+
+    ao_can_use_interactable :: method(interactable: Interactable) -> bool {
+        // Called to determine if the player is allowed to use the given interactable
+        return true;
+    }
+
+    ao_on_interactable_used :: method(interactable: Interactable) {
+        // Called when the player uses the given interactable
+    }
+
+    ao_on_holding_interactable :: method(interactable: Interactable) {
+        // Called once per frame while the player is holding on the interactable
+    }
+
+    ao_on_state_sync :: method() {
+        // Called on the client after applying a state sync from the server
+        // Use this to override things for the local player only like name colors or lighting for example
+    }
+}
+
+// Purchase Product IDs
+CREDITS_100_ID  :: "6989738f5fa423bdefe5dede";
+CREDITS_500_ID  :: "698975843fbc0230b7f548cd";
+CREDITS_1000_ID :: "6989759a5fa423bdefe5df20";
+CREDITS_5000_ID :: "698975ad7bc024d7494c432d";
+
+ao_purchase_handler :: proc(player: Player, id: string) -> bool {
+    log_info("ao_purchase_handler triggered for product ID: %", {id});
+    
+    if player == null {
+        log_info("ao_purchase_handler: player is null!");
+        return false;
+    }
+
+    switch id {
+        case CREDITS_100_ID: {
+            before := Economy.get_balance(player, "Credits");
+            log_info("Granting 100 Credits to %. Current: %", {player->get_user_id(), before});
+            Economy.deposit_currency(player, "Credits", 100);
+            after := Economy.get_balance(player, "Credits");
+            log_info("Grant successful for %. New balance: %", {player->get_user_id(), after});
+            Notifier.notify(player, "Purchase successful! +100 Credits");
+            return true;
+        }
+        case CREDITS_500_ID: {
+            before := Economy.get_balance(player, "Credits");
+            log_info("Granting 500 Credits to %. Current: %", {player->get_user_id(), before});
+            Economy.deposit_currency(player, "Credits", 500);
+            after := Economy.get_balance(player, "Credits");
+            log_info("Grant successful for %. New balance: %", {player->get_user_id(), after});
+            Notifier.notify(player, "Purchase successful! +500 Credits");
+            return true;
+        }
+        case CREDITS_1000_ID: {
+            before := Economy.get_balance(player, "Credits");
+            log_info("Granting 1000 Credits to %. Current: %", {player->get_user_id(), before});
+            Economy.deposit_currency(player, "Credits", 1000);
+            after := Economy.get_balance(player, "Credits");
+            log_info("Grant successful for %. New balance: %", {player->get_user_id(), after});
+            Notifier.notify(player, "Purchase successful! +1000 Credits");
+            return true;
+        }
+        case CREDITS_5000_ID: {
+            before := Economy.get_balance(player, "Credits");
+            log_info("Granting 5000 Credits to %. Current: %", {player->get_user_id(), before});
+            Economy.deposit_currency(player, "Credits", 5000);
+            after := Economy.get_balance(player, "Credits");
+            log_info("Grant successful for %. New balance: %", {player->get_user_id(), after});
+            Notifier.notify(player, "Purchase successful! +5000 Credits");
+            return true;
+        }
+    }
+
+    log_info("ao_purchase_handler: Unknown product ID %", {id});
+    return false;
+}
+
+save_player_towers :: proc(player: Player) {
+    Save.set_json(player, "towers_data", ref player.towers_data);
+}
+
+
+// ---------------------------------------------------------------------------------------------------------
+// SERVER LOBBY LOGIC
+// ---------------------------------------------------------------------------------------------------------
+
+ALL_PLAYERS: [..]Player;
+
+process_lobbies_v2 :: proc(dt: float) {
+    if !Game.is_server() return;
+    
+    // Process Join Requests and Leave Requests for all players
+    idx := 0;
+    while idx < ALL_PLAYERS.count {
+        p := ALL_PLAYERS[idx];
+        if p != null {
+            if p.request_lobby_join_mode != 0 {
+                request_join_lobby(p, p.request_lobby_join_mode);
+                p.request_lobby_join_mode = 0;
+            }
+            if p.request_lobby_leave {
+                leave_lobby(p);
+                p.request_lobby_leave = false;
+            }
+        }
+        idx += 1;
+    }
+
+    // Process Solo Lobby
+    if QUEUE_SOLO.count == 1 {
+        if STATE_SOLO == 0 { STATE_SOLO = 1; TIMER_SOLO = 5.0; }
+        else if STATE_SOLO == 1 {
+            TIMER_SOLO -= dt;
+            if TIMER_SOLO <= 0 { STATE_SOLO = 2; TIMER_SOLO = 3.0; }
+        } else if STATE_SOLO == 2 {
+            TIMER_SOLO -= dt;
+            if TIMER_SOLO <= 0 {
+                if GAME_ID_SOLO != "" {
+                    j := 0; while j < QUEUE_SOLO.count {
+                        save_player_towers(QUEUE_SOLO[j]);
+                        Server.transfer_player_to_game(QUEUE_SOLO[j], GAME_ID_SOLO);
+                        j += 1;
+                    }
+                }
+                while QUEUE_SOLO.count > 0 { remove_from_queue_no_reset(QUEUE_SOLO[0], ref QUEUE_SOLO); }
+                STATE_SOLO = 0; TIMER_SOLO = -1.0;
+            }
+        }
+    } else { STATE_SOLO = 0; TIMER_SOLO = -1.0; }
+    // Sync Solo
+    k0 := 0; while k0 < QUEUE_SOLO.count { p := QUEUE_SOLO[k0]; p.lobby_mode = LOBBY_MODE_SOLO; p.lobby_state = STATE_SOLO; p.lobby_timer = TIMER_SOLO; k0 += 1; }
+
+    // Process Co-Op Lobby
+    if QUEUE_COOP.count == 2 {
+        if STATE_COOP == 0 { STATE_COOP = 1; TIMER_COOP = 5.0; }
+        else if STATE_COOP == 1 {
+            TIMER_COOP -= dt;
+            if TIMER_COOP <= 0 { STATE_COOP = 2; TIMER_COOP = 3.0; }
+        } else if STATE_COOP == 2 {
+            TIMER_COOP -= dt;
+            if TIMER_COOP <= 0 {
+                if GAME_ID_COOP != "" {
+                    j := 0; while j < QUEUE_COOP.count {
+                        save_player_towers(QUEUE_COOP[j]);
+                        Server.transfer_player_to_game(QUEUE_COOP[j], GAME_ID_COOP);
+                        j += 1;
+                    }
+                }
+                while QUEUE_COOP.count > 0 { remove_from_queue_no_reset(QUEUE_COOP[0], ref QUEUE_COOP); }
+                STATE_COOP = 0; TIMER_COOP = -1.0;
+            }
+        }
+    } else { STATE_COOP = 0; TIMER_COOP = -1.0; }
+    // Sync Co-Op
+    k1 := 0; while k1 < QUEUE_COOP.count { p := QUEUE_COOP[k1]; p.lobby_mode = LOBBY_MODE_COOP; p.lobby_state = STATE_COOP; p.lobby_timer = TIMER_COOP; k1 += 1; }
+
+    // Process Tri-Op Lobby
+    if QUEUE_TRIO.count == 3 {
+        if STATE_TRIO == 0 { STATE_TRIO = 1; TIMER_TRIO = 5.0; }
+        else if STATE_TRIO == 1 {
+            TIMER_TRIO -= dt;
+            if TIMER_TRIO <= 0 { STATE_TRIO = 2; TIMER_TRIO = 3.0; }
+        } else if STATE_TRIO == 2 {
+            TIMER_TRIO -= dt;
+            if TIMER_TRIO <= 0 {
+                if GAME_ID_TRIO != "" {
+                    j := 0; while j < QUEUE_TRIO.count {
+                        save_player_towers(QUEUE_TRIO[j]);
+                        Server.transfer_player_to_game(QUEUE_TRIO[j], GAME_ID_TRIO);
+                        j += 1;
+                    }
+                }
+                while QUEUE_TRIO.count > 0 { remove_from_queue_no_reset(QUEUE_TRIO[0], ref QUEUE_TRIO); }
+                STATE_TRIO = 0; TIMER_TRIO = -1.0;
+            }
+        }
+    } else { STATE_TRIO = 0; TIMER_TRIO = -1.0; }
+    // Sync Tri-Op
+    k2 := 0; while k2 < QUEUE_TRIO.count { p := QUEUE_TRIO[k2]; p.lobby_mode = LOBBY_MODE_TRIO; p.lobby_state = STATE_TRIO; p.lobby_timer = TIMER_TRIO; k2 += 1; }
+
+    // Process Quad-Op Lobby
+    if QUEUE_QUAD.count == 4 {
+        if STATE_QUAD == 0 { STATE_QUAD = 1; TIMER_QUAD = 5.0; }
+        else if STATE_QUAD == 1 {
+            TIMER_QUAD -= dt;
+            if TIMER_QUAD <= 0 { STATE_QUAD = 2; TIMER_QUAD = 3.0; }
+        } else if STATE_QUAD == 2 {
+            TIMER_QUAD -= dt;
+            if TIMER_QUAD <= 0 {
+                if GAME_ID_QUAD != "" {
+                    j := 0; while j < QUEUE_QUAD.count {
+                        save_player_towers(QUEUE_QUAD[j]);
+                        Server.transfer_player_to_game(QUEUE_QUAD[j], GAME_ID_QUAD);
+                        j += 1;
+                    }
+                }
+                while QUEUE_QUAD.count > 0 { remove_from_queue_no_reset(QUEUE_QUAD[0], ref QUEUE_QUAD); }
+                STATE_QUAD = 0; TIMER_QUAD = -1.0;
+            }
+        }
+    } else { STATE_QUAD = 0; TIMER_QUAD = -1.0; }
+    // Sync Quad-Op
+    k3 := 0; while k3 < QUEUE_QUAD.count { p := QUEUE_QUAD[k3]; p.lobby_mode = LOBBY_MODE_QUAD; p.lobby_state = STATE_QUAD; p.lobby_timer = TIMER_QUAD; k3 += 1; }
+}
+
+
+remove_from_queue :: proc(p: Player, queue: ref [..]Player) {
+    i := 0;
+    while i < queue.count {
+        if queue[i] == p {
+            queue->unordered_remove_by_index(i);
+            p.lobby_mode = 0;
+            p.lobby_state = 0;
+            p.lobby_timer = -1.0;
+            return;
+        }
+        i += 1;
+    }
+}
+
+remove_from_queue_no_reset :: proc(p: Player, queue: ref [..]Player) {
+    i := 0;
+    while i < queue.count {
+        if queue[i] == p {
+            queue->unordered_remove_by_index(i);
+            return;
+        }
+        i += 1;
+    }
+}
+
+request_join_lobby :: proc(player: Player, mode: int) {
+    if !Game.is_server() return;
+
+    // Already in this lobby, ignore duplicate join presses.
+    if player.lobby_mode == mode return;
+
+    max_players := get_max_players_for_mode(mode);
+    if max_players <= 0 {
+        Notifier.notify(player, "Invalid lobby mode.");
+        return;
+    }
+
+    is_full := false;
+    if mode == LOBBY_MODE_SOLO is_full = QUEUE_SOLO.count >= max_players;
+    else if mode == LOBBY_MODE_COOP is_full = QUEUE_COOP.count >= max_players;
+    else if mode == LOBBY_MODE_TRIO is_full = QUEUE_TRIO.count >= max_players;
+    else if mode == LOBBY_MODE_QUAD is_full = QUEUE_QUAD.count >= max_players;
+
+    if is_full {
+        Notifier.notify(player, "That lobby is full. Try another mode.");
+        return;
+    }
+
+    leave_lobby(player);
+
+    if mode == LOBBY_MODE_SOLO { QUEUE_SOLO->append(player); }
+    else if mode == LOBBY_MODE_COOP { QUEUE_COOP->append(player); }
+    else if mode == LOBBY_MODE_TRIO { QUEUE_TRIO->append(player); }
+    else if mode == LOBBY_MODE_QUAD { QUEUE_QUAD->append(player); }
+}
+
+leave_lobby :: proc(player: Player) {
+    if !Game.is_server() return;
+
+    // Remove from ALL queues safely
+    remove_from_queue(player, ref QUEUE_SOLO);
+    remove_from_queue(player, ref QUEUE_COOP);
+    remove_from_queue(player, ref QUEUE_TRIO);
+    remove_from_queue(player, ref QUEUE_QUAD);
+
+    player.lobby_mode = 0;
+    player.lobby_state = 0;
+    player.lobby_timer = -1.0;
+}

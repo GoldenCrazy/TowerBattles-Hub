@@ -1,0 +1,81 @@
+3499bc0383a0dcae.png
+	size: 1268, 1268
+	filter: Linear, Linear
+shockwave/1
+	bounds: 784, 120, 442, 264
+	offsets: 1, 1, 444, 266
+	rotate: 90
+shockwave/2
+	bounds: 864, 573, 689, 323
+	offsets: 1, 1, 691, 325
+	rotate: 90
+shockwave/3
+	bounds: 6, 896, 852, 366
+	offsets: 1, 1, 854, 368
+shockwave/4
+	bounds: 6, 220, 772, 342
+	offsets: 1, 1, 774, 344
+shockwave/5
+	bounds: 6, 568, 802, 322
+	offsets: 1, 1, 804, 324
+trowel
+	bounds: 370, 126, 88, 222
+	offsets: 1, 1, 90, 223
+	rotate: 90
+zombie/arm_L
+	bounds: 370, 58, 62, 178
+	rotate: 90
+zombie/arm_R
+	bounds: 598, 138, 76, 176
+	rotate: 90
+zombie/body
+	bounds: 1054, 101, 124, 150
+zombie/bucket
+	bounds: 1054, 418, 141, 149
+	offsets: 1, 1, 143, 151
+zombie/hat_over
+	bounds: 1054, 257, 155, 124
+	offsets: 1, 9, 156, 133
+	rotate: 90
+zombie/hat_under
+	bounds: 1193, 939, 143, 63
+	offsets: 9, 0, 156, 133
+	rotate: 90
+zombie/head
+	bounds: 210, 48, 154, 166
+zombie/helmet
+	bounds: 6, 20, 198, 194
+	offsets: 1, 1, 200, 196
+zombie/hips
+	bounds: 451, 6, 72, 46
+	offsets: 1, 1, 74, 48
+zombie/leg_L_lower
+	bounds: 554, 54, 51, 66
+	offsets: 1, 1, 53, 68
+zombie/leg_L_upper
+	bounds: 1184, 193, 58, 89
+	offsets: 1, 1, 60, 91
+zombie/leg_R
+	bounds: 1184, 288, 74, 124
+zombie/mouth_inside
+	bounds: 1184, 117, 67, 70
+zombie/shadow
+	bounds: 1193, 1088, 174, 49
+	offsets: 1, 1, 176, 51
+	rotate: 90
+zombie/shoe
+	bounds: 1193, 618, 97, 56
+	offsets: 1, 1, 99, 58
+	rotate: 90
+zombie/shoe_R
+	bounds: 370, 6, 75, 46
+zombie/tie
+	bounds: 814, 785, 38, 105
+zombie/visor
+	bounds: 1193, 830, 103, 57
+	offsets: 1, 1, 105, 59
+	rotate: 90
+zombie/visor_cracked
+	bounds: 1193, 721, 103, 57
+	offsets: 1, 1, 105, 59
+	rotate: 90

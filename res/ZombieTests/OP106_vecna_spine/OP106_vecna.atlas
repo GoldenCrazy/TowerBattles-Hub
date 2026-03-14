@@ -1,0 +1,234 @@
+82ac3628edf99d0f.png
+	size: 2008, 2008
+	filter: Linear, Linear
+Vecna/arm_lower_l
+	bounds: 1123, 1741, 113, 204
+	offsets: 1, 1, 115, 206
+	rotate: 90
+Vecna/arm_lower_r
+	bounds: 1516, 1733, 121, 142
+	offsets: 1, 1, 123, 144
+	rotate: 90
+Vecna/arm_upper_l
+	bounds: 1198, 1597, 139, 241
+	offsets: 1, 1, 141, 243
+	rotate: 90
+Vecna/arm_upper_r
+	bounds: 2, 1462, 170, 255
+	offsets: 1, 1, 172, 257
+	rotate: 90
+Vecna/body
+	bounds: 2, 1113, 326, 356
+	rotate: 90
+Vecna/brows
+	bounds: 355, 1864, 135, 93
+	offsets: 1, 1, 137, 96
+Vecna/brows_laugh
+	bounds: 106, 1786, 132, 96
+	offsets: 1, 1, 134, 98
+Vecna/eye_hilight
+	bounds: 2, 1996, 70, 7
+	offsets: 1, 1, 72, 9
+Vecna/eye_pupils
+	bounds: 74, 1985, 72, 18
+	offsets: 1, 1, 74, 20
+Vecna/eyes
+	bounds: 448, 1959, 109, 44
+	offsets: 1, 1, 111, 46
+Vecna/eyes_laugh
+	bounds: 748, 1945, 111, 58
+	offsets: 1, 1, 113, 60
+Vecna/fist_l
+	bounds: 1875, 1700, 126, 128
+	offsets: 1, 1, 128, 130
+	rotate: 90
+Vecna/foot_l
+	bounds: 950, 1743, 171, 111
+	offsets: 1, 1, 173, 113
+Vecna/foot_r
+	bounds: 1329, 1738, 185, 116
+	offsets: 1, 1, 187, 118
+Vecna/hand_l
+	bounds: 457, 1748, 106, 151
+	offsets: 1, 1, 108, 153
+	rotate: 90
+Vecna/hand_r
+	bounds: 610, 1622, 124, 234
+	offsets: 1, 3, 126, 238
+	rotate: 90
+Vecna/head
+	bounds: 259, 1441, 212, 180
+	offsets: 1, 2, 214, 184
+Vecna/hit FX
+	bounds: 1660, 1710, 116, 213
+	offsets: 1, 1, 118, 215
+	rotate: 90
+Vecna/hit spark_1
+	bounds: 149, 1884, 91, 101
+	offsets: 1, 1, 93, 103
+	rotate: 90
+Vecna/hit spark_2
+	bounds: 252, 1879, 91, 101
+	offsets: 1, 1, 93, 103
+	rotate: 90
+Vecna/hit spark_3
+	bounds: 1333, 1931, 144, 72
+	offsets: 1, 1, 147, 74
+Vecna/hup
+	bounds: 240, 1758, 215, 104
+	offsets: 1, 1, 217, 107
+Vecna/jaw
+	bounds: 846, 1613, 157, 128
+	offsets: 1, 1, 159, 130
+Vecna/jaw_laugh
+	bounds: 1441, 1577, 159, 154
+	offsets: 1, 1, 161, 156
+Vecna/leg_lower_l
+	bounds: 209, 1634, 122, 205
+	offsets: 1, 1, 124, 207
+	rotate: 90
+Vecna/leg_lower_r
+	bounds: 2, 1667, 117, 205
+	offsets: 2, 1, 120, 207
+	rotate: 90
+Vecna/leg_upper_l
+	bounds: 1005, 1605, 134, 191
+	offsets: 1, 1, 137, 194
+	rotate: 90
+Vecna/leg_upper_r
+	bounds: 416, 1623, 123, 192
+	offsets: 1, 1, 125, 194
+	rotate: 90
+Vecna/middle_finger_r
+	bounds: 1240, 1934, 69, 91
+	offsets: 1, 1, 71, 93
+	rotate: 90
+Vecna/pinky_r
+	bounds: 1162, 1935, 76, 68
+	offsets: 1, 1, 78, 70
+Vecna/ring_finger_r
+	bounds: 1479, 1928, 89, 75
+	offsets: 1, 1, 91, 77
+Vecna/shadow
+	bounds: 1570, 1923, 398, 80
+	offsets: 1, 1, 400, 82
+Vecna/tentacle
+	bounds: 492, 1856, 1200, 65
+Vecna/thumb_l
+	bounds: 861, 1940, 63, 94
+	offsets: 1, 1, 65, 96
+	rotate: 90
+Vecna/thumb_r
+	bounds: 2, 1903, 80, 145
+	offsets: 1, 1, 83, 147
+	rotate: 90
+vecna_fire/ash
+	bounds: 957, 1937, 203, 66
+	offsets: 1, 1, 205, 68
+vecna_fire/fire_01
+	bounds: 148, 1985, 60, 18
+	offsets: 1, 1, 62, 20
+vecna_fire/fire_02
+	bounds: 210, 1977, 94, 26
+	offsets: 1, 1, 96, 28
+vecna_fire/fire_03
+	bounds: 306, 1972, 140, 31
+	offsets: 3, 1, 144, 33
+vecna_fire/fire_04
+	bounds: 559, 1948, 187, 55
+	offsets: 1, 1, 189, 57
+vecna_fire/fire_05
+	bounds: 1694, 1828, 302, 93
+	offsets: 1, 1, 304, 95
+vecna_fire/fire_06
+	bounds: 610, 1748, 338, 106
+	offsets: 1, 1, 340, 108
+vecna_fire/fire_07
+	bounds: 1602, 1548, 339, 150
+	offsets: 1, 1, 341, 152
+vecna_fire/fire_08
+	bounds: 473, 1433, 361, 187
+	offsets: 1, 1, 363, 189
+vecna_fire/fire_09
+	bounds: 1445, 1240, 411, 306
+	offsets: 1, 1, 413, 308
+vecna_fire/fire_10
+	bounds: 360, 1092, 459, 339
+	offsets: 1, 1, 461, 341
+vecna_fire/fire_11
+	bounds: 821, 993, 490, 399
+	offsets: 2, 1, 493, 401
+vecna_fire/fire_12
+	bounds: 1313, 787, 539, 451
+	offsets: 1, 1, 541, 453
+vecna_fire/fire_13
+	bounds: 2, 604, 534, 486
+	offsets: 1, 1, 536, 488
+vecna_fire/fire_14
+	bounds: 538, 448, 648, 543
+	offsets: 1, 1, 650, 545
+vecna_fire/fire_15
+	bounds: 1188, 188, 645, 597
+	offsets: 1, 1, 647, 599
+vecna_fire/glow
+	bounds: 836, 1394, 607, 181
+	offsets: 6, 3, 620, 187
+vecna_fire/skull
+	bounds: 2, 1808, 102, 93
+	offsets: 1, 1, 104, 95
+
+adeed808da104d76.png
+	size: 1772, 1772
+	filter: Linear, Linear
+vecna_fire/fire_16
+	bounds: 2, 490, 684, 671
+	offsets: 1, 1, 686, 673
+vecna_fire/fire_17
+	bounds: 688, 437, 684, 748
+	offsets: 1, 1, 686, 750
+	rotate: 90
+vecna_fire/fire_25
+	bounds: 788, 1123, 646, 981
+	offsets: 1, 1, 648, 983
+	rotate: 90
+vecna_fire/fire_26
+	bounds: 2, 1163, 606, 784
+	offsets: 1, 1, 608, 786
+	rotate: 90
+
+a36eb6c651ee66bb.png
+	size: 1832, 1832
+	filter: Linear, Linear
+vecna_fire/fire_18
+	bounds: 2, 1087, 740, 811
+	offsets: 8, 1, 749, 813
+	rotate: 90
+vecna_fire/fire_19
+	bounds: 2, 50, 928, 1124
+	offsets: 1, 1, 930, 1125
+	rotate: 90
+vecna_fire/fire_24
+	bounds: 815, 980, 847, 1012
+	offsets: 1, 1, 849, 1014
+	rotate: 90
+
+2ebf59ddbd52f150.png
+	size: 1992, 1992
+	filter: Linear, Linear
+vecna_fire/fire_20
+	bounds: 2, 840, 962, 1148
+	offsets: 1, 1, 964, 1150
+vecna_fire/fire_21
+	bounds: 966, 2, 978, 997
+	offsets: 1, 1, 980, 998
+	rotate: 90
+vecna_fire/fire_23
+	bounds: 966, 982, 995, 1006
+	offsets: 1, 1, 997, 1007
+
+33dc0a4cc650745f.png
+	size: 1004, 1004
+	filter: Linear, Linear
+vecna_fire/fire_22
+	bounds: 2, 2, 989, 998
+	offsets: 1, 1, 991, 1000

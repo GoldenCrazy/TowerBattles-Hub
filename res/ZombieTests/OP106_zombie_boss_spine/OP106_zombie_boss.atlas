@@ -1,0 +1,226 @@
+47ed2fcc3203693f.png
+	size: 1988, 1988
+	filter: Linear, Linear
+Dust/Bigger dust particle (1)
+	bounds: 1805, 196, 81, 71
+	offsets: 1, 1, 83, 73
+Dust/dust particle
+	bounds: 1805, 196, 81, 71
+	offsets: 1, 1, 83, 73
+Dust/Bigger dust particle (2)
+	bounds: 1725, 1700, 282, 113
+	offsets: 1, 1, 284, 115
+	rotate: 90
+Dust/dust particle 2
+	bounds: 1725, 1700, 282, 113
+	offsets: 1, 1, 284, 115
+	rotate: 90
+Dust/Bigger dust particle (3)
+	bounds: 1290, 789, 218, 161
+	offsets: 1, 1, 220, 163
+Dust/dust particle 3
+	bounds: 1290, 789, 218, 161
+	offsets: 1, 1, 220, 163
+Dust/Bigger dust particle (4)
+	bounds: 1725, 1461, 108, 106
+	offsets: 1, 1, 110, 108
+Dust/Bigger dust particle (5)
+	bounds: 1725, 1573, 121, 104
+	offsets: 1, 1, 123, 106
+	rotate: 90
+King/ArmL_dead
+	bounds: 1514, 779, 196, 171
+	offsets: 1, 1, 198, 173
+King/ArmLowerR_dead
+	bounds: 1638, 585, 188, 129
+	offsets: 1, 1, 190, 131
+	rotate: 90
+King/ArmUpperR_dead
+	bounds: 1638, 429, 161, 150
+	offsets: 1, 1, 163, 152
+King/Body
+	bounds: 969, 546, 376, 315
+	offsets: 0, 0, 389, 315
+	rotate: 90
+King/Body_dead
+	bounds: 969, 238, 295, 302
+King/FootB_dead
+	bounds: 1481, 6, 93, 70
+	offsets: 1, 1, 95, 72
+	rotate: 90
+King/FootL_dead
+	bounds: 1624, 37, 67, 73
+	offsets: 1, 1, 69, 75
+	rotate: 90
+King/HandL_dead
+	bounds: 1716, 803, 150, 145
+	offsets: 1, 1, 152, 147
+	rotate: 90
+King/HandR_dead
+	bounds: 1270, 188, 151, 143
+	offsets: 1, 1, 153, 145
+	rotate: 90
+King/HeadChunk_A
+	bounds: 1595, 110, 102, 62
+	offsets: 1, 1, 104, 64
+King/HeadChunk_B
+	bounds: 1557, 16, 83, 61
+	offsets: 1, 1, 85, 63
+	rotate: 90
+King/HeadChunk_C
+	bounds: 1703, 89, 94, 83
+	offsets: 1, 1, 96, 85
+King/HeadChunk_D
+	bounds: 1905, 383, 82, 77
+	offsets: 1, 1, 84, 79
+	rotate: 90
+King/HeadChunk_E
+	bounds: 1891, 560, 91, 81
+	offsets: 1, 1, 93, 83
+King/HeadChunk_F
+	bounds: 1905, 471, 83, 77
+	offsets: 1, 1, 85, 79
+	rotate: 90
+King/HeadChunk_G
+	bounds: 1905, 313, 64, 77
+	offsets: 1, 1, 66, 79
+	rotate: 90
+King/Head_dead
+	bounds: 1846, 982, 82, 133
+	offsets: 1, 1, 84, 135
+	rotate: 90
+King/LegL_dead
+	bounds: 1045, 13, 108, 61
+	offsets: 1, 1, 110, 63
+King/LegR_dead
+	bounds: 1812, 273, 86, 63
+	offsets: 1, 1, 88, 65
+King/Shadow
+	bounds: 1844, 1684, 298, 76
+	offsets: 1, 1, 300, 78
+	rotate: 90
+King/armTonedA_lowerL_top
+	bounds: 1617, 301, 122, 189
+	offsets: 1, 1, 124, 191
+	rotate: 90
+King/armTonedA_lowerR
+	bounds: 1712, 1283, 121, 172
+	offsets: 1, 1, 123, 173
+King/armTonedA_upperL_top
+	bounds: 1270, 345, 195, 143
+	offsets: 1, 1, 197, 145
+	rotate: 90
+King/armTonedA_upperR
+	bounds: 1419, 341, 192, 127
+	offsets: 1, 1, 194, 129
+King/armTonedB_lowerL_bot
+	bounds: 1712, 1106, 171, 127
+	offsets: 1, 1, 173, 129
+	rotate: 90
+King/armTonedB_lowerR
+	bounds: 1435, 474, 197, 118
+	offsets: 1, 1, 199, 120
+King/armTonedB_upperL_top
+	bounds: 969, 80, 152, 241
+	offsets: 1, 1, 157, 243
+	rotate: 90
+King/armTonedB_upperR
+	bounds: 1290, 548, 139, 235
+	offsets: 1, 1, 141, 237
+King/arm_lowerL_bot
+	bounds: 1867, 838, 85, 138
+	offsets: 1, 1, 87, 140
+King/arm_lowerR
+	bounds: 1846, 1070, 89, 136
+	offsets: 1, 1, 91, 138
+	rotate: 90
+King/arm_upperL_top
+	bounds: 1604, 178, 117, 195
+	rotate: 90
+King/arm_upperR
+	bounds: 1216, 52, 130, 175
+	offsets: 1, 1, 132, 177
+	rotate: 90
+King/crown
+	bounds: 1805, 521, 120, 80
+	offsets: 1, 1, 122, 82
+	rotate: 90
+King/footB_L
+	bounds: 1805, 431, 94, 84
+	offsets: 1, 2, 96, 88
+King/footB_R
+	bounds: 1812, 342, 83, 87
+	offsets: 1, 1, 85, 88
+	rotate: 90
+King/footL
+	bounds: 1926, 1897, 85, 49
+	offsets: 1, 1, 87, 51
+	rotate: 90
+King/footR
+	bounds: 1926, 1811, 80, 48
+	offsets: 1, 1, 82, 50
+	rotate: 90
+King/handA_closedL_top
+	bounds: 1773, 647, 135, 150
+	offsets: 1, 1, 137, 152
+King/handA_closedR
+	bounds: 1839, 1292, 133, 116
+	offsets: 1, 1, 135, 118
+King/handB_closedL_bot
+	bounds: 1712, 959, 128, 141
+	offsets: 1, 1, 130, 143
+King/handB_closedR
+	bounds: 1839, 1414, 132, 130
+	offsets: 1, 1, 134, 132
+King/handL_bot
+	bounds: 1481, 105, 108, 83
+	offsets: 1, 1, 110, 85
+King/handR
+	bounds: 1397, 68, 114, 78
+	offsets: 1, 1, 116, 80
+	rotate: 90
+King/head
+	bounds: 1435, 598, 197, 175
+	offsets: 1, 1, 199, 177
+King/head_exploded
+	bounds: 1419, 194, 179, 141
+	offsets: 1, 1, 181, 143
+King/leg_lowerL
+	bounds: 1703, 22, 67, 61
+	offsets: 1, 1, 69, 63
+King/leg_lower_R
+	bounds: 1926, 1747, 58, 45
+	rotate: 90
+King/leg_upperL
+	bounds: 1159, 14, 49, 60
+	offsets: 1, 1, 51, 62
+King/leg_upperR
+	bounds: 969, 6, 68, 70
+	offsets: 1, 1, 70, 72
+	rotate: 90
+King/mouth
+	bounds: 1845, 1550, 128, 137
+	offsets: 1, 1, 130, 139
+	rotate: 90
+roar soundwave/sound wave 1
+	bounds: 1845, 1165, 121, 121
+	offsets: 1, 1, 123, 123
+roar soundwave/sound wave 2
+	bounds: 1189, 1464, 530, 518
+	offsets: 1, 1, 532, 520
+roar soundwave/sound wave 2.2
+	bounds: 1189, 956, 517, 502
+	offsets: 2, 1, 521, 504
+roar soundwave/sound wave 3
+	bounds: 6, 1005, 966, 977
+	offsets: 1, 1, 968, 979
+roar soundwave/sound wave 3.2(1)
+	bounds: 6, 47, 957, 952
+	offsets: 1, 1, 959, 956
+roar soundwave/sound wave 3.2
+	bounds: 6, 47, 957, 952
+	offsets: 1, 1, 959, 956
+shockwave (1)
+	bounds: 978, 928, 1054, 205
+	offsets: 1, 1, 1056, 207
+	rotate: 90

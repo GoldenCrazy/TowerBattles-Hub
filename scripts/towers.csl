@@ -1,0 +1,154 @@
+import "core:ao"
+
+// Tower Definition
+Tower_Type :: struct {
+    id: string;
+    name: string;
+    description: string;
+    cost: s64;
+    damage_text: string;
+    range_text: string;
+    placement_text: string;
+    assetId: string;
+    startingCost: s64;
+    // We can add more specific stats later or link to actual prefabs
+}
+
+// Global list of all available towers
+ALL_TOWERS: [..]Tower_Type;
+
+// Initialize the tower list
+init_towers :: proc() {
+    ALL_TOWERS = .{};
+
+    ALL_TOWERS->append({
+        id = "scout",
+        name = "Scout",
+        description = "A basic ground tower with a pistol.",
+        cost = 250,
+        damage_text = "Low",
+        range_text = "Medium",
+        placement_text = "Ground",
+        assetId = "",
+        startingCost = 250
+    });
+
+    ALL_TOWERS->append({
+        id = "fragger",
+        name = "Fragger",
+        description = "Throws grenades that deal splash damage.",
+        cost = 100,
+        damage_text = "Medium (Splash)",
+        range_text = "Short",
+        placement_text = "Ground",
+        assetId = "",
+        startingCost = 350
+    });
+
+    ALL_TOWERS->append({
+        id = "sniper",
+        name = "Sniper",
+        description = "Long range tower with high damage but slow fire rate.",
+        cost = 100,
+        damage_text = "High",
+        range_text = "Long",
+        placement_text = "Ground", // Usually cliff, but simplifying for now
+        assetId = "",
+        startingCost = 450
+    });
+
+    ALL_TOWERS->append({
+        id = "shotgunner",
+        name = "Shotgunner",
+        description = "Close range tower with shotgun",
+        cost = 100,
+        damage_text = "High",
+        range_text = "Short",
+        placement_text = "Ground", 
+        assetId = "",
+        startingCost = 300
+    });
+
+    ALL_TOWERS->append({
+        id = "farm",
+        name = "Farm",
+        description = "Generates money each wave.",
+        cost = 500,
+        damage_text = "None",
+        range_text = "None",
+        placement_text = "Ground",
+        assetId = "",
+        startingCost = 300
+    });
+
+    ALL_TOWERS->append({
+        id = "soldier",
+        name = "Soldier",
+        description = "Burst fire ground unit.",
+        cost = 500,
+        damage_text = "Medium",
+        range_text = "Medium",
+        placement_text = "Ground",
+        assetId = "",
+        startingCost = 450
+    });
+
+    ALL_TOWERS->append({
+        id = "mortar",
+        name = "Mortar",
+        description = "Deals splash damage.",
+        cost = 800,
+        damage_text = "Medium (Splash)",
+        range_text = "Medium",
+        placement_text = "Ground",
+        assetId = "mortar_7605b286c5e4d96c.png",
+        startingCost = 800
+    });
+
+    ALL_TOWERS->append({
+        id = "dj",
+        name = "DJ",
+        description = "Boosts nearby towers' fire rate and can also discount upgrade prices to all towers within its range",
+        cost = 1400,
+        damage_text = "Support Tower",
+        range_text = "Far",
+        placement_text = "Ground",
+        assetId = "DJ_Table.png.prefab",
+        startingCost = 950
+    });
+
+
+    ALL_TOWERS->append({
+        id = "turret",
+        name = "Turret",
+        description = "Long range tower with medium damage and fire rate.",
+        cost = 5400,
+        damage_text = "Medium",
+        range_text = "Long",
+        placement_text = "Ground",
+        assetId = "turret_f78d0a45198c386e.png",
+        startingCost = 6250
+    });
+    
+    // Add more placeholders to test scrolling if needed
+}
+
+get_tower_by_id :: proc(id: string) -> Tower_Type {
+    if ALL_TOWERS.count == 0 {
+        log_info("get_tower_by_id: ALL_TOWERS.count is 0");
+        return {};
+    }
+    i := 0;
+    while i < ALL_TOWERS.count {
+        if ALL_TOWERS[i].id == id return ALL_TOWERS[i];
+        i += 1;
+    }
+    return {}; // Return empty if not found
+}
+
+// Player Data for Towers
+Player_Towers :: struct {
+    owned_ids: [..]string @ao_serialize;
+    equipped_ids: [..]string @ao_serialize;
+    version: s64 @ao_serialize;
+}

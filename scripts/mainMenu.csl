@@ -1,0 +1,874 @@
+import "core:ao"
+
+// Shop Cache - Using simple primitives to avoid crashy engine handles in global scope
+SHOP_NAMES:   [4]string;
+SHOP_PRICES:  [4]s64;
+SHOP_IDS:     [4]string;
+SHOP_DESCS:   [4]string;
+CACHE_LOADED: bool;
+SHOP_ICONS:   [4]string;
+
+MENU_MODE_SURVIVAL_QUEUE :: 6;
+
+// Main menu drawing
+
+
+draw_main_menu :: proc(player: Player) {
+    log_info("draw_main_menu called");
+    if player == null {
+        log_info("Player is null in draw_main_menu");
+        return;
+    }
+    screen := UI.get_safe_screen_rect();
+
+    // Fullscreen black background
+    UI.quad(screen, core_globals.white_sprite, {0, 0, 0, 1});
+
+    // Centered vertical button column
+    column := screen->center_rect()->grow(150, 250, 150, 250);
+
+    bs := UI.default_button_settings();
+    ts := UI.default_text_settings();
+
+    bs.sprite = get_asset(Texture_Asset, "$AO/new/modal/buttons_2/button_2.png");
+    bs.press_scaling = 0.35;
+
+    ts.size = 36;
+    ts.halign = .CENTER;
+    ts.valign = .CENTER;
+
+    // Force Lobby Screen if in a lobby
+    if player.lobby_mode != 0 {
+        player.menuMode = 5;
+    } else if player.menuMode == 5 && player.lobby_state != 2 {
+        player.menuMode = 1;
+    }
+
+    if player.menuMode == 0 {
+        // Main Menu
+        play := column->cut_top(74);
+        column->cut_top(20);
+
+        towers := column->cut_top(74);
+        column->cut_top(20);
+
+        shop := column->cut_top(74);
+
+        // Play button hides the menu
+        bs_play := bs;
+        bs_play.sprite = get_asset(Texture_Asset, "$AO/new/modal/buttons_2/button_5.png"); // Blue
+        if UI.button(play, bs_play, ts, "Play").clicked {
+            player.menuMode = 1;
+        }
+
+        // Towers button logs click
+        bs_towers := bs;
+        bs_towers.sprite = get_asset(Texture_Asset, "$AO/new/modal/buttons_2/button_1.png"); // Orange
+        if UI.button(towers, bs_towers, ts, "Towers").clicked {
+            player.menuMode = 3; // Switch to Towers Menu
+        }
+
+        // Shop button switches to Shop Menu
+        if UI.button(shop, bs, ts, "Shop").clicked {
+            player.menuMode = 4;
+        }
+    } else if player.menuMode == 1 {
+        // Primary mode selection screen with a centered rounded panel
+        title_rect := screen->cut_top(150);
+        ts_title := ts;
+        ts_title.size = 84;
+        ts_title.halign = .CENTER;
+        ts_title.valign = .CENTER;
+        ts_title.do_outline = true;
+        ts_title.outline_thickness = 4;
+        ts_title.outline_color = {0, 0, 0, 0.65};
+        UI.text(title_rect, ts_title, "Select a Mode");
+
+        screen->cut_top(30);
+
+        panel_rect := screen->center_rect()->grow(220, 720, 220, 720)->offset(0, 80);
+        rounded_panel := get_asset(Texture_Asset, "$AO/new/modal/buttons_2/button_8.png");
+        UI.quad(panel_rect, rounded_panel, {0.12, 0.12, 0.18, 0.92});
+
+        buttons_area := panel_rect->inset(60)->inset(0, 40, 0, 40);
+
+        bs_mode := bs;
+        bs_mode.sprite = get_asset(Texture_Asset, "$AO/new/modal/buttons_2/button_5.png");
+        bs_mode.press_scaling = 0.35;
+
+        ts_mode := ts;
+        ts_mode.size = 40;
+        ts_mode.halign = .CENTER;
+        ts_mode.valign = .CENTER;
+        ts_mode.word_wrap = true;
+        ts_mode.do_autofit = true;
+        ts_mode.autofit_min_size = 22;
+        ts_mode.autofit_max_size = 56;
+
+        third: f32 = 1.0 / 3.0;
+        versus_rect := buttons_area->subrect(0.0, 0.0, third, 1.0)->inset(10);
+        survival_rect := buttons_area->subrect(third, 0.0, third * 2.0, 1.0)->inset(10);
+        event_rect := buttons_area->subrect(third * 2.0, 0.0, 1.0, 1.0)->inset(10);
+
+        bs_disabled := bs_mode;
+        bs_disabled.sprite = get_asset(Texture_Asset, "$AO/new/modal/buttons_2/button_8.png"); // Grey
+        bs_disabled.color_multiplier = {0.6, 0.6, 0.6, 1};
+
+        UI.button(versus_rect, bs_disabled, ts_mode, "Versus Mode (Coming Soon)");
+
+        bs_survival := bs_mode;
+        bs_survival.sprite = get_asset(Texture_Asset, "$AO/new/modal/buttons_2/button_2.png"); // Green
+        if UI.button(survival_rect, bs_survival, ts_mode, "Survival Mode").clicked {
+            player.menuMode = MENU_MODE_SURVIVAL_QUEUE;
+        }
+
+        UI.button(event_rect, bs_disabled, ts_mode, "Event Mode (Coming Soon)");
+
+        // Back button to return to the landing page
+        back_row := UI.get_safe_screen_rect()->inset(28)->cut_bottom(80);
+        back_btn_rect := back_row->cut_left(220);
+        bs_back := bs;
+        bs_back.sprite = get_asset(Texture_Asset, "$AO/new/modal/buttons_2/button_3.png"); // Red
+        if UI.button(back_btn_rect, bs_back, ts, "Back").clicked {
+            player.menuMode = 0;
+        }
+    } else if player.menuMode == MENU_MODE_SURVIVAL_QUEUE {
+        // Mode Selection - New 4 Card Layout
+
+        // Big centered title
+        title_rect := screen->cut_top(140);
+        ts_title := ts;
+        ts_title.size = 72;
+        ts_title.halign = .CENTER;
+        ts_title.valign = .CENTER;
+        UI.text(title_rect, ts_title, "Survival Mode");
+
+        screen->cut_top(20);
+        
+        // 2x2 Grid for Modes
+        // Solo, Co-Op
+        // Trio, Quad
+        
+        grid_area := screen->inset(100);
+        
+        ROW_HEIGHT :: 300.0;
+        SPACING :: 20.0;
+        
+        // Row 1
+        row1 := grid_area->cut_top(ROW_HEIGHT);
+        grid_area->cut_top(SPACING);
+        
+        // Row 2
+        row2 := grid_area->cut_top(ROW_HEIGHT);
+        
+        // Mode Cards
+        draw_mode_card :: proc(rect: Rect, name: string, players_str: string, mode_id: int, p: Player, bs: Button_Settings, ts: Text_Settings, queue_count: int, queue_names: [4]string, max_players: int) {
+
+            UI.push_id("mode_card_%", {mode_id});
+            defer UI.pop_id();
+
+            // Rounded dark card background
+            rounded := get_asset(Texture_Asset, "$AO/new/modal/buttons_2/button_8.png");
+            UI.quad(rect, rounded, {0.35, 0.35, 0.35, 0.95});
+            
+            content := rect->inset(20);
+            
+            // Title
+            t_rect := content->cut_top(50);
+            ts_t := ts; 
+            ts_t.size = 32;
+            ts_t.halign = .CENTER;
+            ts_t.valign = .CENTER;
+            UI.text(t_rect, ts_t, name);
+            
+            // Subtitle
+            inf_rect := content->cut_top(30);
+            ts_sub := ts;
+            ts_sub.size = 20;
+            ts_sub.color = {0.7, 0.7, 0.7, 1};
+            ts_sub.halign = .CENTER;
+            ts_sub.valign = .CENTER;
+            UI.text(inf_rect, ts_sub, players_str);
+
+            // Join Button
+            btn_rect := content->cut_bottom(60);
+            
+            bs_join := bs;
+            bs_join.sprite = get_asset(Texture_Asset, "$AO/new/modal/buttons_2/button_4.png");
+
+            UI.push_id("join_btn");
+            defer UI.pop_id();
+
+            if UI.button(btn_rect, bs_join, ts, "JOIN").clicked {
+                p.request_lobby_join_mode = mode_id;
+            }
+
+            // Player slots in remaining space
+            slot_height := content->height() / max_players.(f32);
+            s := 0;
+            while s < max_players {
+                slot := content->cut_top(slot_height);
+                
+                ts_slot := ts;
+                ts_slot.size = 18;
+                ts_slot.halign = .CENTER;
+                ts_slot.valign = .CENTER;
+                
+                if s < queue_count {
+                    ts_slot.color = {0.92, 0.92, 0.92, 1}; // Neutral light text for filled
+                    UI.text(slot, ts_slot, queue_names[s]);
+                } else {
+                    ts_slot.color = {0.4, 0.4, 0.4, 1}; // Gray for empty
+                    UI.text(slot, ts_slot, "Empty");
+                }
+                s += 1;
+            }
+        }
+        
+ // Solo
+    solo_names: [4]string;
+    i := 0; while i < QUEUE_SOLO.count && i < 4 { solo_names[i] = QUEUE_SOLO[i]->get_username(); i += 1; }
+    r1_c1 := row1->cut_left(row1->width() / 2.0)->inset(10);
+    draw_mode_card(r1_c1, "Solo", "1 Player", LOBBY_MODE_SOLO, player, bs, ts, QUEUE_SOLO.count, solo_names, 1);
+
+    // Co-Op
+    coop_names: [4]string;
+    i = 0; while i < QUEUE_COOP.count && i < 4 { coop_names[i] = QUEUE_COOP[i]->get_username(); i += 1; }
+    r1_c2 := row1->inset(10);
+    draw_mode_card(r1_c2, "Co-Op", "2 Players", LOBBY_MODE_COOP, player, bs, ts, QUEUE_COOP.count, coop_names, 2);
+
+    // Trio
+    trio_names: [4]string;
+    i = 0; while i < QUEUE_TRIO.count && i < 4 { trio_names[i] = QUEUE_TRIO[i]->get_username(); i += 1; }
+    r2_c1 := row2->cut_left(row2->width() / 2.0)->inset(10);
+    draw_mode_card(r2_c1, "Tri-Op", "3 Players", LOBBY_MODE_TRIO, player, bs, ts, QUEUE_TRIO.count, trio_names, 3);
+
+    // Quad
+    quad_names: [4]string;
+    i = 0; while i < QUEUE_QUAD.count && i < 4 { quad_names[i] = QUEUE_QUAD[i]->get_username(); i += 1; }
+    r2_c2 := row2->inset(10);
+    draw_mode_card(r2_c2, "Quad-Op", "4 Players", LOBBY_MODE_QUAD, player, bs, ts, QUEUE_QUAD.count, quad_names, 4);
+
+        // Back button near bottom-left
+        back_row := UI.get_safe_screen_rect()->inset(28)->cut_bottom(80);
+        back_btn_rect := back_row->cut_left(220);
+        bs_back := bs;
+        bs_back.sprite = get_asset(Texture_Asset, "$AO/new/modal/buttons_2/button_3.png"); // Red
+        if UI.button(back_btn_rect, bs_back, ts, "Back").clicked {
+            player.menuMode = 1;
+        }
+
+    } else if player.menuMode == 5 {
+        // LOBBY WAITING SCREEN
+        
+        // Layout:
+        // Title: Survival [Mode]
+        // List of players
+        // Status / Countdown
+        // Leave Button
+        
+        screen = screen->inset(100);
+        
+        // Header
+        header := screen->cut_top(180);
+        UI.quad(header, core_globals.white_sprite, {0.08, 0.08, 0.14, 0.75});
+
+        title_h := header->cut_top(110);
+        ts_h := ts;
+        ts_h.size = 84;
+        ts_h.halign = .CENTER;
+        ts_h.valign = .CENTER;
+        UI.text(title_h, ts_h, "Survival");
+
+        sub_h := header->cut_top(60);
+        ts_sub := ts;
+        ts_sub.size = 36;
+        ts_sub.halign = .CENTER;
+        ts_sub.valign = .CENTER;
+        ts_sub.color = {0.8, 0.8, 0.8, 1};
+        
+        mode_name := "Unknown";
+        max_p := 0;
+        if player.lobby_mode == LOBBY_MODE_SOLO { mode_name = "Solo"; max_p = 1; }
+        else if player.lobby_mode == LOBBY_MODE_COOP { mode_name = "Co-Op"; max_p = 2; }
+        else if player.lobby_mode == LOBBY_MODE_TRIO { mode_name = "Tri-Op"; max_p = 3; }
+        else if player.lobby_mode == LOBBY_MODE_QUAD { mode_name = "Quad-Op"; max_p = 4; }
+        
+        UI.text(sub_h, ts_sub, mode_name);
+        
+        screen->cut_top(40);
+        
+        // Get the queue based on mode
+        count := 0;
+        lobby_p_names: [4]string;
+        
+        if player.lobby_mode == LOBBY_MODE_SOLO {
+            count = QUEUE_SOLO.count;
+            i := 0; while i < QUEUE_SOLO.count && i < 4 { lobby_p_names[i] = QUEUE_SOLO[i]->get_username(); i += 1; }
+        } else if player.lobby_mode == LOBBY_MODE_COOP {
+            count = QUEUE_COOP.count;
+            i := 0; while i < QUEUE_COOP.count && i < 4 { lobby_p_names[i] = QUEUE_COOP[i]->get_username(); i += 1; }
+        } else if player.lobby_mode == LOBBY_MODE_TRIO {
+            count = QUEUE_TRIO.count;
+            i := 0; while i < QUEUE_TRIO.count && i < 4 { lobby_p_names[i] = QUEUE_TRIO[i]->get_username(); i += 1; }
+        } else if player.lobby_mode == LOBBY_MODE_QUAD {
+            count = QUEUE_QUAD.count;
+            i := 0; while i < QUEUE_QUAD.count && i < 4 { lobby_p_names[i] = QUEUE_QUAD[i]->get_username(); i += 1; }
+        }
+        
+        // Display Players
+        p_list_rect := screen->cut_top(300);
+        
+        ts_lbl := ts;
+        ts_lbl.size = 36;
+        ts_lbl.halign = .CENTER;
+        p_header := p_list_rect->cut_top(50);
+        UI.text(p_header, ts_lbl, "Players");
+        UI.quad(p_header->cut_bottom(2), core_globals.white_sprite, {1,1,1,1});
+        
+        k := 0;
+        while k < max_p {
+            row := p_list_rect->cut_top(50);
+            p_list_rect->cut_top(10);
+            
+            p_name := "Empty";
+            if k < count {
+                p_name = lobby_p_names[k];
+            }
+            
+            ts_row := ts;
+            ts_row.size = 28;
+            ts_row.halign = .CENTER;
+            if k >= count ts_row.color = {0.5, 0.5, 0.5, 1};
+            
+            UI.text(row, ts_row, p_name);
+            k += 1;
+        }
+        
+        screen->cut_top(50);
+        
+        // Status / Timer
+        status_rect := screen->cut_top(80);
+        ts_stat := ts;
+        ts_stat.size = 48;
+        ts_stat.halign = .CENTER;
+        
+        if player.lobby_state == 0 {
+            UI.text(status_rect, ts_stat, "Waiting for lobby to fill..");
+        } else if player.lobby_state == 1 {
+            // Countdown
+            t := player.lobby_timer.(int); // Rounds down?
+            UI.text(status_rect, ts_stat, "Starting... %", {t});
+        } else if player.lobby_state == 2 {
+            UI.text(status_rect, ts_stat, "Loading Game...");
+        }
+        
+ // Leave Button (Stable, official pattern)
+    leave_rect := screen->cut_bottom(74);
+
+        bs_leave := UI.default_button_settings();
+        bs_leave.sprite = get_asset(Texture_Asset, "$AO/new/modal/buttons_2/button_3.png"); // Red
+        bs_leave.press_scaling = 0.35;
+
+        ts_leave := UI.default_text_settings();
+        ts_leave.halign = .CENTER;
+        ts_leave.valign = .CENTER;
+
+        if player.lobby_state == 2 {
+            bs_leave.color_multiplier = {0.6, 0.6, 0.6, 0.8};
+            UI.button(leave_rect, bs_leave, ts_leave, "Loading...");
+        } else {
+            if UI.button(leave_rect, bs_leave, ts_leave, "Leave").clicked {
+                player.request_lobby_leave = true;
+                if Game.is_server() {
+                    leave_lobby(player);
+                }
+                player.menuMode = MENU_MODE_SURVIVAL_QUEUE;
+            }
+        }
+        
+    } else if player.menuMode == 2 {
+        // Loading Screen
+        loading_rect := screen->center_rect()->cut_top(100);
+        UI.text(loading_rect, ts, "Loading Game...");
+    } else if player.menuMode == 3 {
+        // Towers Menu
+        
+        // Layout: Top Bar (Title + Currency), Left Panel (Grid), Right Panel (Details)
+        
+        // Add top margin
+        screen->cut_top(60);
+        
+        // Top Bar
+        top_bar := screen->cut_top(80);
+        screen->cut_top(20); // Spacing
+        
+        // Centered "Towers" Title
+        title_rect := top_bar->center_rect();
+        ts_title := ts;
+        ts_title.size = 48;
+        ts_title.halign = .CENTER;
+        ts_title.valign = .CENTER;
+        UI.text(title_rect, ts_title, "Towers");
+        
+        // credits := Economy.get_balance(player, "Credits");
+        // UI.text(currency_rect, ts_currency, "Credits: %", {credits});
+        
+        // Panels: Left (Equipped), Center (Tower Selection), Right (Details)
+        // Move side panels closer to the middle by increasing outer cuts
+        screen->cut_left(150);
+        screen->cut_right(150);
+        
+        equipped_panel := screen->cut_left(250);
+        screen->cut_left(40);
+        
+        details_panel := screen->cut_right(500);
+        screen->cut_right(40);
+        
+        tower_selection_panel := screen; 
+        
+        // Draw Equipped Towers Panel (Left)
+        equipped_header := equipped_panel->cut_top(60);
+        ts_header := ts;
+        ts_header.size = 28;
+        ts_header.halign = .CENTER;
+        ts_header.valign = .CENTER;
+        UI.text(equipped_header, ts_header, "Equipped");
+        
+        // Draw equipped tower slots (5 slots)
+        EQUIPPED_SLOT_SIZE :: 80.0;
+        EQUIPPED_SLOT_SPACING :: 10.0;
+        
+        eq_i := 0;
+        while eq_i < 5 {
+            slot_rect := equipped_panel->cut_top(EQUIPPED_SLOT_SIZE);
+            equipped_panel->cut_top(EQUIPPED_SLOT_SPACING);
+            
+            // Check if this slot has a tower
+            if player.towers_data.equipped_ids.count == 0 {
+                // Not necessarily an error if no towers are equipped yet, but logging for trace
+                // log_info("equipped_ids.count is 0");
+            }
+            if eq_i < player.towers_data.equipped_ids.count {
+                equipped_tower_id := player.towers_data.equipped_ids[eq_i];
+                equipped_tower := get_tower_by_id(equipped_tower_id);
+                
+                if equipped_tower.id != "" {
+                    // Draw tower slot (non-interactive)
+                    UI.quad(slot_rect, core_globals.white_sprite, {0.2, 0.4, 0.2, 0.8}); // Greenish background
+                    ts_slot := ts;
+                    ts_slot.size = 20;
+                    ts_slot.halign = .CENTER;
+                    ts_slot.valign = .CENTER;
+                    UI.text(slot_rect, ts_slot, equipped_tower.name);
+                }
+            } else {
+                // Empty slot (non-interactive)
+                UI.quad(slot_rect, core_globals.white_sprite, {0.15, 0.15, 0.15, 0.6}); // Dark gray
+                ts_empty := ts;
+                ts_empty.size = 18;
+                ts_empty.halign = .CENTER;
+                ts_empty.valign = .CENTER;
+                ts_empty.color = {0.5, 0.5, 0.5, 1};
+                UI.text(slot_rect, ts_empty, "Empty");
+            }
+            
+            eq_i += 1;
+        }
+        
+        // Draw Tower Selection Grid (Center)
+        selection_header := tower_selection_panel->cut_top(60);
+        UI.text(selection_header, ts_header, "Available");
+        
+        tower_selection_panel->cut_top(20);
+        
+        // Grid Configuration
+        NUM_COLS :: 3;
+        ITEM_SPACING :: 10.0;
+        ITEM_HEIGHT :: 140.0;
+        
+        selected_tower_id := Save.get_string(player, "selected_tower_id", "");
+        
+        idx := 0;
+        if ALL_TOWERS.count == 0 {
+            log_info("ALL_TOWERS.count is 0");
+        }
+        while idx < ALL_TOWERS.count {
+            // Row container
+            row_rect := tower_selection_panel->cut_top(ITEM_HEIGHT);
+            tower_selection_panel->cut_top(ITEM_SPACING);
+            
+            col := 0;
+            while col < NUM_COLS && idx < ALL_TOWERS.count {
+                divisor: f32 = 1.0;
+                if col == 0 divisor = 3.0;
+                else if col == 1 divisor = 2.0;
+                else if col == 2 divisor = 1.0;
+                
+                cell_rect := row_rect->cut_left(row_rect->width() / divisor);
+                if col < NUM_COLS - 1 row_rect->cut_left(ITEM_SPACING); 
+                
+                tower := ALL_TOWERS[idx];
+                
+                UI.push_id("grid_%", {tower.id});
+                defer UI.pop_id();
+                
+                is_selected := selected_tower_id == tower.id;
+                
+                // Cell Button Base
+                bs_cell := bs;
+                bs_cell.sprite = core_globals.white_sprite;
+                if is_selected {
+                    bs_cell.color_multiplier = {0.3, 0.4, 0.6, 0.8}; // Highlight color
+                } else {
+                    bs_cell.color_multiplier = {0.1, 0.1, 0.1, 0.7}; // Background
+                }
+                
+                if UI.button(cell_rect, bs_cell, ts, "").clicked {
+                    Save.set_string(player, "selected_tower_id", tower.id);
+                    selected_tower_id = tower.id;
+                }
+                
+                // Grid Cell Content: Image + Name
+                cell_content := cell_rect->inset(5);
+                
+                if tower.assetId != "" {
+                    img_rect := cell_content->cut_top(cell_content->height() - 30);
+                    tex := get_asset(Texture_Asset, tower.assetId);
+                    null_tex: Texture_Asset;
+                    if tex != null_tex {
+                        UI.quad(img_rect->fit_aspect(tex->get_aspect()), tex, {1, 1, 1, 1});
+                    }
+                }
+                
+                ts_idx := ts;
+                ts_idx.size = 18;
+                ts_idx.halign = .CENTER;
+                ts_idx.valign = .BOTTOM;
+                UI.text(cell_content, ts_idx, tower.name);
+
+                idx += 1;
+                col += 1;
+            }
+        }
+        
+        // Draw Details Panel
+        if selected_tower_id != "" {
+            tower_opt := get_tower_by_id(selected_tower_id);
+            if tower_opt.id != "" {
+                tower := tower_opt;
+                
+                // Main Details Container
+                details_bg := details_panel->cut_top(900);
+                UI.quad(details_bg, core_globals.white_sprite, {0.05, 0.05, 0.1, 0.95}); // Deep dark blueish
+                
+                // Split Layout: Top (Blue), Bottom (Dark)
+                top_part := details_bg->cut_top(400);
+                bottom_part := details_bg;
+                
+                // Top Part: Blue Header + Image
+                UI.quad(top_part, core_globals.white_sprite, {0.2, 0.3, 0.5, 0.4}); // Blue overlay
+                
+                // Title
+                title_rect := top_part->cut_top(70)->inset(15);
+                ts_big := ts;
+                ts_big.size = 52;
+                ts_big.halign = .LEFT;
+                ts_big.valign = .TOP;
+                UI.text(title_rect, ts_big, tower.name);
+                
+                // Image
+                if tower.assetId != "" {
+                    tex := get_asset(Texture_Asset, tower.assetId);
+                    null_tex: Texture_Asset;
+                    if tex != null_tex {
+                        UI.quad(top_part->inset(20)->fit_aspect(tex->get_aspect()), tex, {1, 1, 1, 1});
+                    }
+                }
+                
+                // Bottom Part: Stats + Actions
+                bottom_part = bottom_part->inset(20);
+
+                // Credits box above description/stats
+                credits_rect := bottom_part->cut_top(50);
+                bottom_part->cut_top(10);
+                UI.quad(credits_rect, core_globals.white_sprite, {0.1, 0.2, 0.3, 0.5});
+                
+                player_credits := Economy.get_balance(player, "Credits");
+                ts_credits := ts;
+                ts_credits.size = 24;
+                ts_credits.halign = .CENTER;
+                ts_credits.valign = .CENTER;
+                ts_credits.color = {1, 0.9, 0.4, 1}; // Golden color
+                UI.text(credits_rect, ts_credits, "Your Credits: %", {player_credits});
+                
+                // Separator Line
+                UI.quad(bottom_part->cut_top(2), core_globals.white_sprite, {1, 1, 1, 0.2});
+                bottom_part->cut_top(15);
+
+                // Description
+                ts_desc := ts;
+                ts_desc.size = 22;
+                ts_desc.color = {0.8, 0.8, 0.8, 1};
+                desc_rect := bottom_part->cut_top(60);
+                UI.text(desc_rect, ts_desc, tower.description);
+                bottom_part->cut_top(15);
+                
+                // Stats Settings
+                ts_label := ts;
+                ts_label.size = 26;
+                ts_label.color = {0.6, 0.7, 0.9, 1}; // Light blue labels
+                
+                ts_value := ts;
+                ts_value.size = 26;
+                ts_value.halign = .RIGHT;
+                
+                // Cost
+                r_cost := bottom_part->cut_top(40);
+                bottom_part->cut_top(5);
+                UI.text(r_cost, ts_label, "Starting Cost:");
+                ts_v_cost := ts_value;
+                ts_v_cost.color = {0.2, 1, 0.2, 1}; // Green
+                UI.text(r_cost, ts_v_cost, "$ %", {tower.startingCost});
+                
+                // Damage
+                r_dmg := bottom_part->cut_top(40);
+                bottom_part->cut_top(5);
+                UI.text(r_dmg, ts_label, "Damage:");
+                UI.text(r_dmg, ts_value, tower.damage_text);
+                
+                // Range
+                r_range := bottom_part->cut_top(40);
+                bottom_part->cut_top(5);
+                UI.text(r_range, ts_label, "Range:");
+                UI.text(r_range, ts_value, tower.range_text);
+                
+                // Type
+                r_type := bottom_part->cut_top(40);
+                bottom_part->cut_top(30); // Moved slightly up (was 60)
+                UI.text(r_type, ts_label, "Placement:");
+                UI.text(r_type, ts_value, tower.placement_text);
+                
+                // Action Button at bottom
+                // Use cut_bottom
+                action_rect := bottom_part->cut_bottom(80);
+                
+                is_owned := false;
+                j := 0;
+                if player.towers_data.owned_ids.count == 0 {
+                    log_info("owned_ids.count is 0");
+                } else {
+                    while j < player.towers_data.owned_ids.count {
+                         if player.towers_data.owned_ids[j] == tower.id is_owned = true;
+                         j += 1;
+                    }
+                }
+                
+                is_equipped := false;
+                equipped_index := -1;
+                i_eq := 0;
+                while i_eq < player.towers_data.equipped_ids.count {
+                    if player.towers_data.equipped_ids[i_eq] == tower.id {
+                        is_equipped = true;
+                        equipped_index = i_eq;
+                    }
+                    i_eq += 1;
+                }
+                
+                bs_action := bs;
+                bs_action.sprite = get_asset(Texture_Asset, "$AO/new/modal/buttons_2/button_5.png"); // Blue
+                
+                if is_owned {
+                    if is_equipped {
+                        if UI.button(action_rect, bs_action, ts, "Unequip").clicked {
+                            player.towers_data.equipped_ids->ordered_remove_by_index(equipped_index);
+                            save_player_towers(player);
+                        }
+                    } else {
+                        if player.towers_data.equipped_ids.count < 5 {
+                            if UI.button(action_rect, bs_action, ts, "Equip").clicked {
+                                player.towers_data.equipped_ids->append(tower.id);
+                                save_player_towers(player);
+                            }
+                        } else {
+                            bs_full := bs_action;
+                            bs_full.color_multiplier = {0.5, 0.5, 0.5, 1};
+                            UI.button(action_rect, bs_full, ts, "Slots Full");
+                        }
+                    }
+                } else {
+                    can_afford := Economy.can_withdraw_currency(player, "Credits", tower.cost);
+                    bs_buy := bs_action;
+                    if !can_afford bs_buy.color_multiplier = {0.5, 0.5, 0.5, 1};
+                    
+                    if UI.button(action_rect, bs_buy, ts, "Buy % Credits", {tower.cost}).clicked {
+                        if can_afford {
+                            Economy.withdraw_currency(player, "Credits", tower.cost);
+                            player.towers_data.owned_ids->append(tower.id);
+                            save_player_towers(player);
+                        }
+                    }
+                }
+            }
+        }
+
+        // Back button near bottom-left
+        back_row := UI.get_safe_screen_rect()->inset(28)->cut_bottom(80);
+        back_btn_rect := back_row->cut_left(220);
+        bs_back := bs;
+        bs_back.sprite = get_asset(Texture_Asset, "$AO/new/modal/buttons_2/button_3.png"); // Red
+        if UI.button(back_btn_rect, bs_back, ts, "Back").clicked {
+            player.menuMode = 0;
+        }
+    } else if player.menuMode == 4 {
+        // Shop Menu
+        
+        // Add top margin
+        screen->cut_top(60);
+        
+        // Top Bar
+        top_bar := screen->cut_top(80);
+        screen->cut_top(20); // Spacing
+        
+        // Centered "Shop" Title
+        title_rect := top_bar->center_rect();
+        ts_title := ts;
+        ts_title.size = 48;
+        ts_title.halign = .CENTER;
+        ts_title.valign = .CENTER;
+        UI.text(title_rect, ts_title, "Shop");
+        
+        // Shop Content
+        screen = screen->inset(100);
+        
+        if !CACHE_LOADED {
+            SHOP_IDS[0] = "6989738f5fa423bdefe5dede";
+            SHOP_IDS[1] = "698975843fbc0230b7f548cd";
+            SHOP_IDS[2] = "6989759a5fa423bdefe5df20";
+            SHOP_IDS[3] = "698975ad7bc024d7494c432d";
+
+            SHOP_ICONS[0] = "shop/CreditsPack1.png";
+            SHOP_ICONS[1] = "shop/CreditsPack2.png";
+            SHOP_ICONS[2] = "shop/CreditsPack3.png";
+            SHOP_ICONS[3] = "shop/CreditsPack4.png";
+
+            i := 0;
+            while i < 4 {
+                p := Purchasing.get_product(SHOP_IDS[i]);
+                SHOP_NAMES[i] = p.name;
+                SHOP_PRICES[i] = p.price;
+                SHOP_DESCS[i] = p.description;
+                i += 1;
+            }
+            CACHE_LOADED = true;
+        }
+        
+        // Draw Credit Packs
+        NUM_COLS :: 2;
+        ITEM_SPACING :: 20.0;
+        
+        idx := 0;
+        while idx < 4 {
+            row_rect := screen->cut_top(280); // More height for icons
+            screen->cut_top(ITEM_SPACING);
+            
+            col := 0;
+            while col < NUM_COLS && idx < 4 {
+                divisor: f32 = 1.0;
+                if col == 0 divisor = 2.0;
+                
+                cell_rect := row_rect->cut_left(row_rect->width() / divisor);
+                cell_rect = cell_rect->inset(ITEM_SPACING / 2.0);
+                
+                // Use cached simple data
+                pid := SHOP_IDS[idx];
+                name := SHOP_NAMES[idx];
+                price := SHOP_PRICES[idx];
+                desc := SHOP_DESCS[idx];
+                
+                // If ID is empty, it hasn't loaded yet; skip drawing this card
+                if pid == "" {
+                    idx += 1;
+                    col += 1;
+                    continue;
+                }
+                
+                // Rounded gray card background
+                rounded_shop := get_asset(Texture_Asset, "$AO/new/modal/buttons_2/button_8.png");
+                UI.quad(cell_rect, rounded_shop, {0.35, 0.35, 0.35, 0.95});
+                
+                content := cell_rect->inset(15);
+                
+                // Layout: Left (Icon) + Right (Info)
+                icon_rect := content->cut_left(content->height()); // Square icon
+                content->cut_left(15); // Padding
+                
+                null_tex: Texture_Asset;
+                // Product Icon - Strictly local to avoid WebP loader crash
+                icon_path := SHOP_ICONS[idx];
+                icon_to_draw: Texture_Asset;
+                if icon_path != "" {
+                    icon_to_draw = get_asset(Texture_Asset, icon_path);
+                }
+
+                if icon_to_draw != null_tex {
+                    UI.quad(icon_rect->inset(10), icon_to_draw, {1.0, 1.0, 1.0, 1.0});
+                } else {
+                    // Fallback visual for missing icons
+                    UI.quad(icon_rect->inset(10), core_globals.white_sprite, {0.2, 0.2, 0.25, 1.0});
+                    
+                    ts_p := ts;
+                    ts_p.size = 20;
+                    ts_p.halign = .CENTER;
+                    ts_p.valign = .CENTER;
+                    UI.text(icon_rect, ts_p, "CREDITS");
+                }
+                
+                // Product Name
+                name_rect := content->cut_top(40);
+                ts_name := ts;
+                ts_name.size = 28;
+                ts_name.halign = .LEFT;
+                UI.text(name_rect, ts_name, name);
+                
+                // Price (Sparks)
+                price_rect := content->cut_top(30);
+                ts_price := ts;
+                ts_price.size = 22;
+                ts_price.color = {1, 0.9, 0.4, 1}; // Gold
+                UI.text(price_rect, ts_price, "% Sparks", {price});
+                
+                // Description (brief)
+                desc_rect := content->cut_top(40);
+                ts_desc_s := ts;
+                ts_desc_s.size = 18;
+                ts_desc_s.color = {0.8, 0.8, 0.8, 1};
+                ts_desc_s.halign = .LEFT;
+                UI.text(desc_rect, ts_desc_s, desc);
+                
+                // Buy Button
+                btn_rect := content->cut_bottom(60);
+                bs_buy := bs;
+                bs_buy.sprite = get_asset(Texture_Asset, "$AO/new/modal/buttons_2/button_5.png"); // Blue
+                
+                // Use exactly the label requested: "Purchase [Name]"
+                if UI.button(btn_rect, bs_buy, ts, "Purchase %", {name}).clicked {
+                    log_info("Shop UI: User clicked Purchase for product % (ID: %)", {name, pid});
+                    Purchasing.prompt_purchase(player, pid);
+                }
+                
+                idx += 1;
+                col += 1;
+            }
+        }
+
+        // Back button near bottom-left
+        back_row := UI.get_safe_screen_rect()->inset(28)->cut_bottom(80);
+        back_btn_rect := back_row->cut_left(220);
+        bs_back := bs;
+        bs_back.sprite = get_asset(Texture_Asset, "$AO/new/modal/buttons_2/button_3.png"); // Red
+        if UI.button(back_btn_rect, bs_back, ts, "Back").clicked {
+            player.menuMode = 0;
+        }
+    }
+}

@@ -1,0 +1,247 @@
+9a66b7403bfa9987.png
+	size: 844, 844
+	filter: Linear, Linear
+Regular and Runner/Arm_L_bot
+	bounds: 476, 756, 81, 51
+	offsets: 1, 1, 83, 53
+	rotate: 90
+Regular and Runner/Arm_L_bot_RUNNER
+	bounds: 476, 669, 81, 51
+	offsets: 1, 1, 83, 53
+	rotate: 90
+Regular and Runner/Arm_L_top_RUNNER
+	bounds: 758, 306, 63, 57
+	offsets: 1, 1, 65, 59
+Regular and Runner/Arm_L_top_SKIN_A
+	bounds: 684, 304, 63, 57
+	offsets: 1, 1, 65, 59
+Regular and Runner/Arm_L_top_SKIN_B
+	bounds: 684, 691, 68, 62
+	offsets: 1, 1, 70, 64
+Regular and Runner/Arm_L_top_SKIN_C
+	bounds: 684, 623, 68, 62
+	offsets: 1, 1, 70, 64
+Regular and Runner/Arm_L_top_SKIN_D
+	bounds: 684, 555, 68, 62
+	offsets: 1, 1, 70, 64
+Regular and Runner/Arm_R_bot
+	bounds: 447, 519, 82, 46
+	offsets: 1, 1, 84, 48
+	rotate: 90
+Regular and Runner/Arm_R_bot_RUNNER
+	bounds: 499, 519, 82, 46
+	offsets: 1, 1, 84, 48
+	rotate: 90
+Regular and Runner/Arm_R_top_RUNNER
+	bounds: 684, 241, 63, 57
+	offsets: 1, 1, 65, 59
+Regular and Runner/Arm_R_top_SKIN_A
+	bounds: 684, 178, 63, 57
+	offsets: 1, 1, 65, 59
+Regular and Runner/Arm_R_top_SKIN_B
+	bounds: 684, 431, 68, 58
+	offsets: 1, 1, 70, 60
+Regular and Runner/Arm_R_top_SKIN_C
+	bounds: 610, 407, 68, 58
+	offsets: 1, 1, 70, 60
+Regular and Runner/Arm_R_top_SKIN_D
+	bounds: 684, 367, 68, 58
+	offsets: 1, 1, 70, 60
+Regular and Runner/Body_RUNNER_A
+	bounds: 189, 132, 112, 143
+Regular and Runner/Body_RUNNER_B
+	bounds: 307, 132, 112, 143
+Regular and Runner/Body_SKIN_A
+	bounds: 369, 18, 108, 143
+	rotate: 90
+Regular and Runner/Body_SKIN_B
+	bounds: 325, 300, 99, 140
+	offsets: 1, 1, 101, 142
+Regular and Runner/Body_SKIN_C
+	bounds: 322, 518, 119, 153
+Regular and Runner/Body_SKIN_D
+	bounds: 351, 684, 119, 153
+Regular and Runner/Chunk_A
+	bounds: 551, 564, 54, 70
+	offsets: 1, 1, 56, 71
+Regular and Runner/Chunk_A_RUNNER
+	bounds: 682, 495, 54, 70
+	offsets: 1, 1, 56, 71
+	rotate: 90
+Regular and Runner/Chunk_B
+	bounds: 611, 228, 81, 60
+	offsets: 1, 1, 83, 62
+	rotate: 90
+Regular and Runner/Chunk_B_RUNNER
+	bounds: 753, 240, 81, 60
+	offsets: 1, 1, 83, 62
+Regular and Runner/Chunk_C
+	bounds: 684, 109, 63, 51
+	offsets: 1, 1, 65, 53
+	rotate: 90
+Regular and Runner/Chunk_C_RUNNER
+	bounds: 684, 109, 63, 51
+	offsets: 1, 1, 65, 53
+	rotate: 90
+Regular and Runner/Chunk_D
+	bounds: 518, 6, 44, 41
+	offsets: 1, 1, 46, 43
+Regular and Runner/Chunk_D_RUNNER
+	bounds: 568, 6, 44, 41
+	offsets: 1, 1, 46, 43
+Regular and Runner/Chunk_E
+	bounds: 758, 430, 75, 55
+	offsets: 1, 1, 77, 57
+Regular and Runner/Chunk_E_RUNNER
+	bounds: 758, 369, 75, 55
+	offsets: 1, 1, 77, 57
+Regular and Runner/Chunk_F
+	bounds: 447, 607, 78, 56
+	offsets: 1, 1, 80, 58
+Regular and Runner/Chunk_F_RUNNER
+	bounds: 758, 707, 78, 56
+	offsets: 1, 1, 80, 58
+Regular and Runner/Chunk_G
+	bounds: 109, 443, 52, 37
+	offsets: 1, 2, 54, 40
+Regular and Runner/Chunk_G_RUNNER
+	bounds: 167, 443, 52, 37
+	offsets: 1, 2, 54, 40
+Regular and Runner/Dress_SKIN_B
+	bounds: 62, 486, 131, 168
+Regular and Runner/Hand_L
+	bounds: 534, 783, 54, 71
+	offsets: 1, 1, 56, 73
+	rotate: 90
+Regular and Runner/Hand_L_RUNNER
+	bounds: 758, 491, 76, 63
+	offsets: 1, 1, 78, 65
+Regular and Runner/Hand_L_down_RUNNER
+	bounds: 534, 723, 54, 71
+	offsets: 1, 1, 56, 73
+	rotate: 90
+Regular and Runner/Hand_R_RUNNER
+	bounds: 679, 12, 89, 73
+	offsets: 1, 1, 91, 75
+	rotate: 90
+Regular and Runner/Hand_R_down_RUNNER
+	bounds: 758, 769, 68, 78
+	offsets: 1, 1, 70, 80
+	rotate: 90
+Regular and Runner/Hand_R_zombie
+	bounds: 684, 759, 68, 78
+	offsets: 1, 1, 70, 80
+Regular and Runner/Head_RUNNER_A
+	bounds: 425, 164, 130, 98
+	rotate: 90
+Regular and Runner/Head_RUNNER_B
+	bounds: 62, 660, 177, 143
+	offsets: 1, 1, 179, 145
+	rotate: 90
+Regular and Runner/Head_SKIN_A
+	bounds: 430, 315, 126, 98
+	rotate: 90
+Regular and Runner/Head_SKIN_B
+	bounds: 189, 281, 156, 130
+	rotate: 90
+Regular and Runner/Head_SKIN_C
+	bounds: 211, 677, 160, 134
+	rotate: 90
+Regular and Runner/Head_SKIN_D
+	bounds: 199, 488, 166, 117
+	offsets: 1, 1, 168, 119
+	rotate: 90
+Regular and Runner/Head_exploded
+	bounds: 529, 211, 98, 76
+	offsets: 1, 1, 100, 78
+	rotate: 90
+Regular and Runner/Head_exploded_RUNNER
+	bounds: 602, 107, 98, 76
+	offsets: 1, 1, 100, 78
+	rotate: 90
+Regular and Runner/Leg_L_bot
+	bounds: 6, 7, 47, 67
+	offsets: 1, 1, 49, 69
+	rotate: 90
+Regular and Runner/Leg_L_top_RUNNER_A
+	bounds: 611, 778, 59, 67
+	rotate: 90
+Regular and Runner/Leg_L_top_SKIN_A
+	bounds: 611, 715, 57, 67
+	offsets: 1, 1, 59, 69
+	rotate: 90
+Regular and Runner/Leg_L_top_SKIN_C
+	bounds: 611, 652, 57, 67
+	offsets: 1, 1, 59, 69
+	rotate: 90
+Regular and Runner/Leg_L_top_SKIN_D
+	bounds: 611, 589, 57, 67
+	offsets: 1, 1, 59, 69
+	rotate: 90
+Regular and Runner/Leg_R_bot
+	bounds: 559, 498, 45, 60
+	offsets: 1, 1, 47, 63
+Regular and Runner/Leg_R_bot_RUNNER
+	bounds: 559, 432, 45, 60
+	offsets: 1, 1, 47, 63
+Regular and Runner/Leg_R_top_RUNNER_A
+	bounds: 382, 447, 53, 65
+	offsets: 2, 1, 56, 66
+Regular and Runner/Leg_R_top_RUNNER_B
+	bounds: 441, 447, 53, 65
+	offsets: 2, 1, 56, 66
+Regular and Runner/Leg_R_top_SKIN_A
+	bounds: 500, 448, 53, 65
+	offsets: 2, 1, 56, 66
+Regular and Runner/Leg_R_top_SKIN_C
+	bounds: 611, 530, 53, 65
+	offsets: 2, 1, 56, 66
+	rotate: 90
+Regular and Runner/Leg_R_top_SKIN_D
+	bounds: 611, 471, 53, 65
+	offsets: 2, 1, 56, 66
+	rotate: 90
+Regular and Runner/Mouth
+	bounds: 533, 640, 77, 72
+	rotate: 90
+Regular and Runner/Mouth_RUNNER
+	bounds: 758, 629, 77, 72
+Regular and Runner/Shadow
+	bounds: 79, 8, 138, 46
+Regular and Runner/Visor
+	bounds: 534, 315, 86, 53
+	offsets: 1, 1, 88, 55
+	rotate: 90
+Regular and Runner/Visor_RUNNER
+	bounds: 593, 315, 86, 53
+	offsets: 1, 1, 88, 55
+	rotate: 90
+VFX/Stunned/stunned_ring
+	bounds: 225, 446, 151, 36
+	offsets: 1, 1, 153, 38
+VFX/Stunned/stunned_star
+	bounds: 62, 442, 41, 38
+	offsets: 1, 1, 43, 40
+blood_puddle
+	bounds: 6, 60, 375, 177
+	offsets: 1, 1, 377, 179
+	rotate: 90
+spear
+	bounds: 6, 441, 50, 396
+spurt1
+	bounds: 758, 560, 77, 63
+	offsets: 1, 1, 79, 65
+spurt2
+	bounds: 223, 6, 120, 80
+	offsets: 1, 1, 122, 82
+	rotate: 90
+spurt3
+	bounds: 518, 53, 105, 78
+	offsets: 1, 1, 107, 80
+	rotate: 90
+spurt4
+	bounds: 618, 6, 55, 95
+	offsets: 1, 1, 57, 97
+spurt5
+	bounds: 309, 16, 54, 110
+	offsets: 1, 1, 56, 112
